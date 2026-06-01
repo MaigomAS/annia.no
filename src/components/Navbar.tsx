@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
 import { copy, navigation } from '../i18n/translations'
 import { LanguageSwitch } from './LanguageSwitch'
+import { LogoMark } from './LogoMark'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -15,7 +16,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-midnight/75 backdrop-blur-2xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label={t(copy.nav.aria)}>
         <NavLink to="/" className="flex items-center gap-3" aria-label={t(copy.nav.home)}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora">A</span>
+          <LogoMark />
           <span className="text-lg font-semibold tracking-[0.24em] text-bone">ANNiA</span>
         </NavLink>
         <div className="hidden items-center gap-1 lg:flex">
