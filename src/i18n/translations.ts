@@ -281,6 +281,12 @@ export const copy = {
     platform: { es: 'Plataforma', en: 'Platform' },
     activation: { es: 'Activación', en: 'Activation' },
     ecosystem: { es: 'Explorador de ecosistema', en: 'Ecosystem Explorer' },
+    social: {
+      groupAria: { es: 'Canales sociales de ANNiA', en: 'ANNiA social channels' },
+      instagram: { es: 'Visitar ANNiA en Instagram', en: 'Visit ANNiA on Instagram' },
+      linkedin: { es: 'Visitar ANNiA en LinkedIn', en: 'Visit ANNiA on LinkedIn' },
+      whatsappAria: { es: 'Contactar a ANNiA por WhatsApp', en: 'Contact ANNiA on WhatsApp' },
+    },
     copyright: { es: '© 2026 ANNiA. Plataforma estratégica de ecosistema en desarrollo.', en: '© 2026 ANNiA. Strategic ecosystem platform in development.' },
   },
 }
