@@ -1,4 +1,4 @@
-import { Blocks, Compass, Handshake, Layers3, ShieldCheck, Workflow } from 'lucide-react'
+import { Blocks, Handshake, Layers3 } from 'lucide-react'
 import { ChallengeCard } from '../components/ChallengeCard'
 import { CTAButton } from '../components/CTAButton'
 import { EcosystemNode } from '../components/EcosystemNode'
@@ -8,11 +8,11 @@ import { Hero } from '../components/Hero'
 import { ImageCard } from '../components/ImageCard'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
+import { OperateConstellation } from '../components/OperateConstellation'
 import { useI18n } from '../i18n/I18nProvider'
 import { localizeChallenge, localizeEcosystemNode, localizePartner } from '../i18n/localize'
 import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners } from '../i18n/translations'
 
-const operateIcons = [Compass, Workflow, ShieldCheck]
 const featureIcons = [Layers3, Handshake, Blocks]
 
 export function Home() {
@@ -34,13 +34,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <SectionHeader eyebrow={t(copy.home.operate.eyebrow)} title={t(copy.home.operate.title)} description={t(copy.home.operate.description)} />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">{copy.home.operate.cards.map((item, index) => <FeatureCard key={t(item.title)} icon={operateIcons[index]} title={t(item.title)} description={t(item.description)} />)}</div>
-        <GlassPanel className="mt-8 p-6">
-          <div className="grid gap-4 md:grid-cols-5">{copy.home.operate.timeline.map((item, index) => <div key={t(item)} className="relative rounded-2xl border border-white/10 bg-slateNordic/20 p-4"><p className="text-sm text-auroraViolet">0{index + 1}</p><p className="mt-2 font-semibold text-bone">{t(item)}</p></div>)}</div>
-        </GlassPanel>
-      </section>
+      <OperateConstellation />
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
