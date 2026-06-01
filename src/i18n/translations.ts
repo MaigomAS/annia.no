@@ -158,6 +158,42 @@ export const copy = {
         { title: { es: 'Componer coaliciones piloto', en: 'Compose pilot coalitions' }, description: { es: 'Reunir decisores, talento, operadores y capital alrededor de briefs operativos compartidos.', en: 'Bring together decision-makers, talent, operators and capital around shared operating briefs.' } },
         { title: { es: 'Validar rutas', en: 'Validate pathways' }, description: { es: 'Convertir exploración en pilotos, compras, casos de inversión y modelos de gobernanza.', en: 'Convert exploration into pilots, procurement routes, investment cases and governance models.' } },
       ],
+      core: {
+        title: { es: 'Piloto', en: 'Pilot' },
+        subtitle: { es: 'Aplicado', en: 'Applied' },
+      },
+      feedback: {
+        title: { es: 'Retroalimentación continua', en: 'Continuous feedback' },
+        description: {
+          es: 'Aprendizaje del sistema que mejora cada ciclo de decisión.',
+          en: 'System learning that improves every decision cycle.',
+        },
+      },
+      governance: {
+        title: { es: 'Gobernanza adaptativa', en: 'Adaptive governance' },
+        description: {
+          es: 'Reglas claras, flexibles y alineadas al contexto de cada sistema.',
+          en: 'Clear, flexible rules aligned with the context of each system.',
+        },
+      },
+      diagram: [
+        {
+          title: { es: 'Señal estratégica', en: 'Strategic signal' },
+          description: { es: 'Retos con relevancia ejecutiva y sistémica.', en: 'Challenges with executive and systemic relevance.' },
+        },
+        {
+          title: { es: 'Coalición', en: 'Coalition' },
+          description: { es: 'Alineación de actores y objetivos comunes.', en: 'Alignment of actors and shared objectives.' },
+        },
+        {
+          title: { es: 'Capital', en: 'Capital' },
+          description: { es: 'Recursos y mecanismos para viabilizar y acelerar.', en: 'Resources and mechanisms to enable and accelerate.' },
+        },
+        {
+          title: { es: 'Escala', en: 'Scale' },
+          description: { es: 'De pilotos validados a impacto sostenible.', en: 'From validated pilots to sustainable impact.' },
+        },
+      ],
       timeline: [
         { es: 'Definición del reto', en: 'Challenge framing' },
         { es: 'Conexión de aliados', en: 'Partner matching' },
