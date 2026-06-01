@@ -9,13 +9,13 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const [showPartnerInvite, setShowPartnerInvite] = useState(false)
   const { t } = useI18n()
-  const linkClass = ({ isActive }: { isActive: boolean }) => `rounded-full px-3 py-2 text-sm transition ${isActive ? 'bg-white/10 text-bone' : 'text-steel hover:text-bone'}`
+  const linkClass = ({ isActive }: { isActive: boolean }) => `rounded-full px-3 py-2 text-sm transition ${isActive ? 'bg-auroraViolet/15 text-bone ring-1 ring-auroraViolet/35' : 'text-steel hover:bg-slateNordic/30 hover:text-bone'}`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-midnight/70 backdrop-blur-2xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-midnight/75 backdrop-blur-2xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label={t(copy.nav.aria)}>
         <NavLink to="/" className="flex items-center gap-3" aria-label={t(copy.nav.home)}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyanMist/40 bg-cyanMist/10 text-sm font-bold text-cyanMist">A</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora">A</span>
           <span className="text-lg font-semibold tracking-[0.24em] text-bone">ANNiA</span>
         </NavLink>
         <div className="hidden items-center gap-1 lg:flex">
@@ -24,7 +24,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitch />
           <button
-            className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-bone transition hover:border-cyanMist/50 hover:bg-white/12"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-bone transition hover:border-auroraViolet/45 hover:bg-auroraViolet/12"
             onClick={() => setShowPartnerInvite(!showPartnerInvite)}
             aria-expanded={showPartnerInvite}
             aria-controls="partner-invite"
@@ -43,7 +43,7 @@ export function Navbar() {
         <div id="mobile-menu" className="border-t border-white/10 px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
             {navigation.map((link) => <NavLink key={link.to} to={link.to} className={linkClass} onClick={() => setOpen(false)}>{t(link.label)}</NavLink>)}
-            <div className="pt-2"><a className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-bone transition hover:border-cyanMist/50 hover:bg-white/12" href="https://annia.no/systemthinking/" target="_blank" rel="noreferrer">{t(copy.nav.partnerInvitePrimary)}</a></div>
+            <div className="pt-2"><a className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-bone transition hover:border-auroraViolet/45 hover:bg-auroraViolet/12" href="https://annia.no/systemthinking/" target="_blank" rel="noreferrer">{t(copy.nav.partnerInvitePrimary)}</a></div>
           </div>
         </div>
       ) : null}
@@ -55,10 +55,10 @@ export function Navbar() {
               <p className="mt-1 text-sm text-steel">{t(copy.nav.partnerInviteDescription)}</p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <a className="group inline-flex items-center gap-2 rounded-full border border-cyanMist/60 bg-cyanMist px-5 py-3 text-sm font-semibold text-midnight shadow-glow transition hover:bg-arctic" href="https://annia.no/systemthinking/">{t(copy.nav.partnerInvitePrimary)}</a>
-              <a className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-bone transition hover:border-cyanMist/50 hover:bg-white/12" href="https://annia.no/systemthinking/" target="_blank" rel="noreferrer">{t(copy.nav.partnerInviteSecondary)}</a>
+              <a className="group inline-flex items-center gap-2 rounded-full border border-auroraViolet/70 bg-aurora-action bg-[length:140%_140%] px-5 py-3 text-sm font-semibold text-midnight shadow-aurora transition hover:bg-[position:100%_50%]" href="https://annia.no/systemthinking/">{t(copy.nav.partnerInvitePrimary)}</a>
+              <a className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-bone transition hover:border-auroraViolet/45 hover:bg-auroraViolet/12" href="https://annia.no/systemthinking/" target="_blank" rel="noreferrer">{t(copy.nav.partnerInviteSecondary)}</a>
               <button
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-bone transition hover:border-cyanMist/50 hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-cyanMist/70"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-bone transition hover:border-auroraViolet/45 hover:bg-auroraViolet/12 focus:outline-none focus:ring-2 focus:ring-auroraViolet/70"
                 type="button"
                 onClick={() => setShowPartnerInvite(false)}
                 aria-label={t(copy.nav.partnerInviteClose)}

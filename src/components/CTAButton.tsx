@@ -10,9 +10,9 @@ type CTAButtonProps = {
 
 export function CTAButton({ children, to = '/', variant = 'primary' }: CTAButtonProps) {
   const styles = {
-    primary: 'border-cyanMist/60 bg-cyanMist text-midnight shadow-glow hover:bg-arctic',
-    secondary: 'border-white/15 bg-white/8 text-bone hover:border-cyanMist/50 hover:bg-white/12',
-    ghost: 'border-transparent bg-transparent text-arctic hover:border-white/10 hover:bg-white/5',
+    primary: 'border-auroraViolet/70 bg-aurora-action bg-[length:140%_140%] text-midnight shadow-aurora hover:border-arctic hover:bg-[position:100%_50%]',
+    secondary: 'border-white/15 bg-white/8 text-bone hover:border-auroraViolet/50 hover:bg-slateNordic/35',
+    ghost: 'border-transparent bg-transparent text-arctic hover:border-auroraViolet/40 hover:bg-auroraViolet/12',
   }
 
   return (

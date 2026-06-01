@@ -55,7 +55,7 @@ export function Footer() {
         <div><p className="text-xl font-semibold tracking-[0.24em] text-bone">ANNiA</p><p className="mt-4 max-w-md leading-7 text-steel">{t(copy.footer.description)}</p></div>
         <div><p className="font-semibold text-bone">{t(copy.footer.platform)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/spring-challenges">{t(copy.home.spring.eyebrow)}</Link><Link to="/ecosystem">{t(copy.footer.ecosystem)}</Link><Link to="/insights">{t(copy.insightsPage.eyebrow)}</Link></div></div>
         <div><p className="font-semibold text-bone">{t(copy.footer.activation)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/contact">{t(copy.home.collaboration.apply)}</Link><Link to="/contact">{t(copy.home.collaboration.submit)}</Link><Link to="/contact">{t(copy.home.collaboration.join)}</Link></div></div>
-        <div className="flex rounded-full border border-white/10 bg-gradient-to-r from-cyanMist/10 via-white/[0.06] to-lichen/10 p-2 shadow-glow lg:justify-self-end" role="group" aria-label={t(copy.footer.social.groupAria)}>
+        <div className="flex rounded-full border border-white/10 bg-gradient-to-r from-auroraViolet/10 via-white/[0.06] to-cyanMist/10 p-2 shadow-glow lg:justify-self-end" role="group" aria-label={t(copy.footer.social.groupAria)}>
           {socialLinks.map(({ href, labelKey, name, Icon, hoverClass }) => (
             <a
               key={href}
@@ -64,7 +64,7 @@ export function Footer() {
               rel="noreferrer"
               aria-label={t(labelKey)}
               title={name}
-              className={`mx-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-steel shadow-panel transition duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyanMist/70 ${hoverClass}`}
+              className={`mx-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-steel shadow-panel transition duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-auroraViolet/70 ${hoverClass}`}
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </a>

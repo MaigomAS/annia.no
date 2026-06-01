@@ -5,7 +5,7 @@
 
 :root {
   color-scheme: dark;
-  background: #061018;
+  background: #030914;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,7 +19,8 @@ body {
 }
 
 ::selection {
-  background: rgba(111, 231, 245, 0.28);
+  background: rgba(178, 108, 255, 0.34);
+  color: #030914;
 }
 
 button,
@@ -28,4 +29,17 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+@layer utilities {
+  .annia-orb {
+    background:
+      radial-gradient(circle at 28% 24%, rgba(178, 108, 255, 0.2), transparent 18%),
+      radial-gradient(circle at 70% 60%, rgba(91, 168, 245, 0.18), transparent 28%),
+      linear-gradient(140deg, rgba(46, 74, 104, 0.72), rgba(3, 9, 20, 0.2));
+  }
+
+  .old-annia-accent {
+    background: linear-gradient(90deg, #6fd6ff, #5ba8f5, #7195ff, #b26cff, #d77bff);
+  }
 }
