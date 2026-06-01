@@ -43,7 +43,7 @@ async function fetchText(url) {
   const response = await fetch(url, {
     headers: {
       'accept-language': 'en-US,en;q=0.9',
-      'user-agent': 'Mozilla/5.0 (compatible; ANNIA Podcast Feed Bot; +https://annia.no)',
+      'user-agent': 'Mozilla/5.0 (compatible; ANNiA Podcast Feed Bot; +https://annia.no)',
     },
   })
 

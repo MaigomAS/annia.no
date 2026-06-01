@@ -1,6 +1,6 @@
-# ANNIA product-facing website
+# ANNiA product-facing website
 
-Premium, Nordic, Web 2.0-inspired frontend for ANNIA: a strategic collaboration infrastructure connecting people, institutions, territories, talent, capital and applied innovation.
+Premium, Nordic, Web 2.0-inspired frontend for ANNiA: a strategic collaboration infrastructure connecting people, institutions, territories, talent, capital and applied innovation.
 
 ## Stack
 
@@ -53,7 +53,7 @@ npm run preview
 
 ## Editing content
 
-Most platform content is intentionally data-driven so the ANNIA team can replace copy, images and logos without changing card components:
+Most platform content is intentionally data-driven so the ANNiA team can replace copy, images and logos without changing card components:
 
 - `src/data/challenges.ts`
 - `src/data/partners.ts`
