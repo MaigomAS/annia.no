@@ -82,6 +82,7 @@ export const copy = {
     },
     partnerInvitePrimary: { es: 'Explorar evento', en: 'Explore event' },
     partnerInviteSecondary: { es: 'Abrir en nueva ventana', en: 'Open in new window' },
+    partnerInviteClose: { es: 'Cerrar eventos importantes', en: 'Close key events' },
     languageLabel: { es: 'Idioma', en: 'Language' },
     autoLabel: { es: 'Detección inteligente', en: 'Smart detection' },
   },
