@@ -6,7 +6,6 @@ import { EcosystemNode } from '../components/EcosystemNode'
 import { FeatureCard } from '../components/FeatureCard'
 import { GlassPanel } from '../components/GlassPanel'
 import { Hero } from '../components/Hero'
-import { ImageCard } from '../components/ImageCard'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
 import { StatCard } from '../components/StatCard'
@@ -16,6 +15,11 @@ import { copy, localizedChallenges, localizedEcosystemNodes, localizedInsights, 
 
 const operateIcons = [Compass, Workflow, ShieldCheck]
 const featureIcons = [Layers3, Handshake, Blocks]
+const featureNodePositions = [
+  'lg:left-0 lg:top-8 lg:h-52 lg:w-52 xl:h-56 xl:w-56',
+  'lg:right-4 lg:top-0 lg:h-56 lg:w-56 xl:h-60 xl:w-60',
+  'lg:bottom-4 lg:left-[32%] lg:h-56 lg:w-56 xl:h-60 xl:w-60',
+]
 
 export function Home() {
   const { locale, t } = useI18n()
@@ -27,30 +31,47 @@ export function Home() {
   return (
     <>
       <Hero />
-      <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-16">
-        <div className="grid items-start gap-6 lg:grid-cols-[.78fr_1.22fr] xl:gap-8">
-          <SectionHeader
-            eyebrow={t(copy.home.what.eyebrow)}
-            title={t(copy.home.what.title)}
-            description={t(copy.home.what.description)}
-            density="compact"
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
-            {copy.home.features.map((feature, index) => (
-              <FeatureCard
-                key={t(feature.title)}
-                icon={featureIcons[index]}
-                title={t(feature.title)}
-                description={t(feature.description)}
-                density="compact"
-              />
-            ))}
-            <ImageCard
-              image="/assets/hero/fjord-network.svg"
-              eyebrow={t(copy.home.imageCard.eyebrow)}
-              title={t(copy.home.imageCard.title)}
-              density="compact"
-            />
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-18">
+        <div className="grid items-center gap-10 lg:grid-cols-[.82fr_1.18fr]">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-xs font-semibold normal-case tracking-[0.32em] text-auroraViolet">{t(copy.home.what.eyebrow)}</p>
+            <h2 className="text-3xl font-semibold leading-[1.02] tracking-[-0.045em] text-bone md:text-5xl">{t(copy.home.what.title)}</h2>
+            <p className="mt-5 max-w-xl text-base leading-7 text-steel md:text-lg">{t(copy.home.what.description)}</p>
+          </div>
+
+          <div className="relative min-h-[34rem] overflow-hidden rounded-[2.5rem] border border-white/10 bg-grid bg-[length:26px_26px] px-4 py-6 shadow-panel sm:px-6 lg:min-h-[30rem] lg:px-8">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_18%,rgba(91,168,245,.20),transparent_28%),radial-gradient(circle_at_78%_20%,rgba(178,108,255,.18),transparent_24%),linear-gradient(135deg,rgba(11,34,54,.44),rgba(3,9,20,.08))]" />
+            <svg className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-50 lg:block" aria-hidden="true">
+              <line x1="24%" y1="31%" x2="72%" y2="27%" stroke="#6FD6FF" strokeDasharray="5 8" strokeWidth="1" />
+              <line x1="72%" y1="27%" x2="50%" y2="70%" stroke="#B26CFF" strokeDasharray="5 8" strokeWidth="1" />
+              <line x1="50%" y1="70%" x2="24%" y2="31%" stroke="#6FD6FF" strokeDasharray="5 8" strokeWidth="1" />
+            </svg>
+            <div className="relative grid gap-4 sm:grid-cols-3 lg:block">
+              {copy.home.features.map((feature, index) => {
+                const Icon = featureIcons[index]
+
+                return (
+                  <motion.article
+                    key={t(feature.title)}
+                    whileHover={{ y: -5, scale: 1.02 }}
+                    className={`flex aspect-square flex-col justify-center rounded-full border border-cyanMist/20 bg-white/[0.065] p-5 text-center shadow-glow backdrop-blur-xl transition hover:border-auroraViolet/40 sm:p-4 lg:absolute lg:p-6 ${featureNodePositions[index]}`}
+                  >
+                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-midnight/50 text-cyanMist">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <h3 className="text-sm font-semibold leading-snug text-bone md:text-base">{t(feature.title)}</h3>
+                    <p className="mx-auto mt-2 max-w-[11rem] text-xs leading-5 text-steel line-clamp-3">{t(feature.description)}</p>
+                  </motion.article>
+                )
+              })}
+            </div>
+            <div className="absolute left-1/2 top-1/2 hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-auroraViolet/30 bg-midnight/70 text-xs font-semibold tracking-[0.28em] text-auroraSky shadow-aurora lg:flex">
+              ANNiA
+            </div>
+            <div className="relative mt-5 rounded-full border border-white/10 bg-midnight/55 px-5 py-4 backdrop-blur-xl sm:mt-6 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0 lg:max-w-md">
+              <p className="text-[0.65rem] uppercase tracking-[0.32em] text-auroraViolet">{t(copy.home.imageCard.eyebrow)}</p>
+              <p className="mt-1 text-sm font-semibold leading-6 text-bone md:text-base">{t(copy.home.imageCard.title)}</p>
+            </div>
           </div>
         </div>
       </section>
