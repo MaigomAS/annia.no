@@ -278,15 +278,13 @@ export const copy = {
       es: 'Una infraestructura nórdica de colaboración estratégica para innovación aplicada, sostenibilidad y transformación territorial.',
       en: 'A Nordic strategic collaboration infrastructure for applied innovation, sustainability and territorial transformation.',
     },
-    platform: { es: 'Plataforma', en: 'Platform' },
-    activation: { es: 'Activación', en: 'Activation' },
-    ecosystem: { es: 'Explorador de ecosistema', en: 'Ecosystem Explorer' },
     social: {
       groupAria: { es: 'Canales sociales de ANNiA', en: 'ANNiA social channels' },
       instagram: { es: 'Visitar ANNiA en Instagram', en: 'Visit ANNiA on Instagram' },
       linkedin: { es: 'Visitar ANNiA en LinkedIn', en: 'Visit ANNiA on LinkedIn' },
       whatsappAria: { es: 'Contactar a ANNiA por WhatsApp', en: 'Contact ANNiA on WhatsApp' },
     },
+    socialInvite: { es: 'Escríbenos o síguenos para abrir nuevas conversaciones.', en: 'Write to us or follow us to start new conversations.' },
     copyright: { es: '© 2026 ANNiA. Plataforma estratégica de ecosistema en desarrollo.', en: '© 2026 ANNiA. Strategic ecosystem platform in development.' },
   },
 }
