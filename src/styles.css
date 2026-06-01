@@ -42,6 +42,150 @@ textarea {
   .old-annia-accent {
     background: linear-gradient(90deg, #6fd6ff, #5ba8f5, #7195ff, #b26cff, #d77bff);
   }
+
+
+  .annia-brand-mark {
+    position: relative;
+    display: inline-flex;
+    height: 3rem;
+    width: 3rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 1px solid rgba(178, 108, 255, 0.6);
+    background:
+      radial-gradient(circle at 38% 34%, rgba(111, 214, 255, 0.18), transparent 22%),
+      radial-gradient(circle at 62% 62%, rgba(178, 108, 255, 0.22), transparent 34%),
+      linear-gradient(145deg, rgba(3, 9, 20, 0.98), rgba(17, 27, 43, 0.88));
+    box-shadow: 0 0 26px rgba(178, 108, 255, 0.32), inset 0 0 20px rgba(91, 168, 245, 0.1);
+  }
+
+  .annia-brand-mark::before,
+  .annia-brand-mark::after {
+    position: absolute;
+    content: '';
+    inset: 0.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(111, 214, 255, 0.38);
+    opacity: 0.78;
+    animation: annia-brand-ring 5.4s linear infinite;
+  }
+
+  .annia-brand-mark::after {
+    inset: 0.6rem;
+    border-color: rgba(178, 108, 255, 0.46);
+    animation-duration: 4.2s;
+    animation-direction: reverse;
+  }
+
+  .annia-brand-halo {
+    position: absolute;
+    inset: -28%;
+    background: conic-gradient(from 90deg, transparent 0 16%, rgba(111, 214, 255, 0.48) 22%, transparent 32% 56%, rgba(178, 108, 255, 0.58) 66%, transparent 78% 100%);
+    opacity: 0.42;
+    animation: annia-brand-spin 7.5s linear infinite;
+  }
+
+  .annia-brand-glyph {
+    position: relative;
+    z-index: 1;
+    height: 2.45rem;
+    width: 2.45rem;
+    overflow: visible;
+  }
+
+  .annia-brand-orbit {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 10 11;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .annia-brand-orbit-a {
+    stroke: rgba(178, 108, 255, 0.72);
+    stroke-width: 2.1;
+    animation: annia-brand-spin 6.8s linear infinite;
+  }
+
+  .annia-brand-orbit-b {
+    stroke: rgba(111, 214, 255, 0.58);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 8;
+    animation: annia-brand-spin 4.8s linear infinite reverse;
+  }
+
+  .annia-brand-core {
+    fill: rgba(3, 9, 20, 0.68);
+    stroke: rgba(247, 248, 250, 0.08);
+  }
+
+  .annia-brand-symbol {
+    animation: annia-brand-breathe 3.8s ease-in-out infinite;
+  }
+
+  .annia-brand-axis {
+    fill: none;
+    stroke: url('#annia-glyph-gradient');
+    stroke-linecap: square;
+    stroke-width: 5.8;
+  }
+
+  .annia-brand-wing {
+    fill: url('#annia-glyph-gradient');
+    stroke: rgba(247, 248, 250, 0.18);
+    stroke-linejoin: miter;
+    stroke-width: 0.7;
+  }
+
+  .annia-brand-chevron {
+    fill: #c7e6ff;
+    opacity: 0.9;
+  }
+
+  .annia-brand-spark {
+    fill: #f7f8fa;
+    opacity: 0.88;
+    filter: drop-shadow(0 0 5px rgba(111, 214, 255, 0.95));
+    animation: annia-brand-twinkle 2.6s ease-in-out infinite;
+  }
+
+  .annia-brand-spark-b {
+    animation-delay: -1.2s;
+  }
+
+  @keyframes annia-brand-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes annia-brand-ring {
+    0%, 100% { transform: scale(0.94) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.08) rotate(180deg); opacity: 0.95; }
+  }
+
+  @keyframes annia-brand-breathe {
+    0%, 100% { opacity: 0.82; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @keyframes annia-brand-twinkle {
+    0%, 100% { opacity: 0.32; transform: scale(0.75); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .annia-brand-mark::before,
+    .annia-brand-mark::after,
+    .annia-brand-halo,
+    .annia-brand-orbit-a,
+    .annia-brand-orbit-b,
+    .annia-brand-symbol,
+    .annia-brand-spark {
+      animation: none;
+    }
+  }
 }
 
 @layer utilities {
