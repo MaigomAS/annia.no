@@ -24,62 +24,55 @@ function InstagramLogo(props: SVGProps<SVGSVGElement>) {
 
 const socialLinks = [
   {
-    href: 'https://www.linkedin.com/company/annia-no/',
-    labelKey: copy.footer.social.linkedin,
-    name: 'LinkedIn',
-    Icon: LinkedInLogo,
-  },
-  {
     href: 'https://www.instagram.com/annia.no/',
     labelKey: copy.footer.social.instagram,
     name: 'Instagram',
     Icon: InstagramLogo,
+    hoverClass: 'hover:border-pink-300/70 hover:bg-pink-400/20 hover:text-pink-100',
+  },
+  {
+    href: 'https://www.linkedin.com/company/annia-no/',
+    labelKey: copy.footer.social.linkedin,
+    name: 'LinkedIn',
+    Icon: LinkedInLogo,
+    hoverClass: 'hover:border-sky-300/70 hover:bg-sky-500/20 hover:text-sky-100',
+  },
+  {
+    href: 'https://wa.me/4741348586',
+    labelKey: copy.footer.social.whatsappAria,
+    name: 'WhatsApp',
+    Icon: MessageCircle,
+    hoverClass: 'hover:border-emerald-300/70 hover:bg-emerald-400/20 hover:text-emerald-100',
   },
 ]
-
-const whatsappLink = 'https://wa.me/4741348586'
 
 export function Footer() {
   const { t } = useI18n()
 
   return (
     <footer className="border-t border-white/10 px-5 py-12 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_.8fr_.8fr]">
+      <div className="mx-auto grid max-w-7xl items-start gap-8 md:grid-cols-[1.2fr_.8fr_.8fr] lg:grid-cols-[1.2fr_.7fr_.7fr_auto]">
         <div>
           <p className="text-xl font-semibold tracking-[0.24em] text-bone">ANNIA</p>
           <p className="mt-4 max-w-md leading-7 text-steel">{t(copy.footer.description)}</p>
-          <div className="mt-7 rounded-3xl border border-white/10 bg-white/[0.03] p-4 shadow-panel">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyanMist">{t(copy.footer.social.title)}</p>
-            <p className="mt-2 text-sm leading-6 text-steel">{t(copy.footer.social.description)}</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {socialLinks.map(({ href, labelKey, name, Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={t(labelKey)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-bone transition hover:border-cyanMist/60 hover:bg-cyanMist/10 hover:text-cyanMist focus:outline-none focus:ring-2 focus:ring-cyanMist/70"
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  {name}
-                </a>
-              ))}
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={t(copy.footer.social.whatsappAria)}
-                className="inline-flex items-center gap-2 rounded-full border border-lichen/40 bg-lichen/15 px-4 py-2 text-sm font-semibold text-bone transition hover:border-lichen hover:bg-lichen/25 focus:outline-none focus:ring-2 focus:ring-lichen/70"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                {t(copy.footer.social.whatsapp)}
-              </a>
-            </div>
-          </div>
         </div>
         <div><p className="font-semibold text-bone">{t(copy.footer.platform)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/spring-challenges">{t(copy.home.spring.eyebrow)}</Link><Link to="/ecosystem">{t(copy.footer.ecosystem)}</Link><Link to="/insights">{t(copy.insightsPage.eyebrow)}</Link></div></div>
         <div><p className="font-semibold text-bone">{t(copy.footer.activation)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/contact">{t(copy.home.collaboration.apply)}</Link><Link to="/contact">{t(copy.home.collaboration.submit)}</Link><Link to="/contact">{t(copy.home.collaboration.join)}</Link></div></div>
+        <div className="flex rounded-full border border-white/10 bg-gradient-to-r from-cyanMist/10 via-white/[0.06] to-lichen/10 p-2 shadow-glow lg:justify-self-end" role="group" aria-label={t(copy.footer.social.groupAria)}>
+          {socialLinks.map(({ href, labelKey, name, Icon, hoverClass }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t(labelKey)}
+              title={name}
+              className={`mx-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-steel shadow-panel transition duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyanMist/70 ${hoverClass}`}
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
       <p className="mx-auto mt-10 max-w-7xl text-sm text-steel">{t(copy.footer.copyright)}</p>
     </footer>

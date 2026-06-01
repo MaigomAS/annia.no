@@ -281,14 +281,9 @@ export const copy = {
     activation: { es: 'Activación', en: 'Activation' },
     ecosystem: { es: 'Explorador de ecosistema', en: 'Ecosystem Explorer' },
     social: {
-      title: { es: 'Explora nuestras redes', en: 'Explore our social channels' },
-      description: {
-        es: 'Síguenos en LinkedIn e Instagram o abre una conversación inmediata por WhatsApp.',
-        en: 'Follow us on LinkedIn and Instagram or start an immediate WhatsApp conversation.',
-      },
+      groupAria: { es: 'Redes sociales de ANNIA', en: 'ANNIA social channels' },
       linkedin: { es: 'Explorar ANNIA en LinkedIn', en: 'Explore ANNIA on LinkedIn' },
       instagram: { es: 'Explorar ANNIA en Instagram', en: 'Explore ANNIA on Instagram' },
-      whatsapp: { es: 'WhatsApp inmediato', en: 'Instant WhatsApp' },
       whatsappAria: { es: 'Iniciar una conversación por WhatsApp con ANNIA', en: 'Start a WhatsApp conversation with ANNIA' },
     },
     copyright: { es: '© 2026 ANNIA. Plataforma estratégica de ecosistema en desarrollo.', en: '© 2026 ANNIA. Strategic ecosystem platform in development.' },
