@@ -54,9 +54,17 @@ export function Navbar() {
               <p className="text-sm font-semibold text-bone">{t(copy.nav.partnerInviteTitle)}</p>
               <p className="mt-1 text-sm text-steel">{t(copy.nav.partnerInviteDescription)}</p>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <a className="group inline-flex items-center gap-2 rounded-full border border-cyanMist/60 bg-cyanMist px-5 py-3 text-sm font-semibold text-midnight shadow-glow transition hover:bg-arctic" href="https://annia.no/systemthinking/">{t(copy.nav.partnerInvitePrimary)}</a>
               <a className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-bone transition hover:border-cyanMist/50 hover:bg-white/12" href="https://annia.no/systemthinking/" target="_blank" rel="noreferrer">{t(copy.nav.partnerInviteSecondary)}</a>
+              <button
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-bone transition hover:border-cyanMist/50 hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-cyanMist/70"
+                type="button"
+                onClick={() => setShowPartnerInvite(false)}
+                aria-label={t(copy.nav.partnerInviteClose)}
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
