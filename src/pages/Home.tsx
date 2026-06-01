@@ -41,7 +41,7 @@ export function Home() {
         <SectionHeader eyebrow={t(copy.home.operate.eyebrow)} title={t(copy.home.operate.title)} description={t(copy.home.operate.description)} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">{copy.home.operate.cards.map((item, index) => <FeatureCard key={t(item.title)} icon={operateIcons[index]} title={t(item.title)} description={t(item.description)} />)}</div>
         <GlassPanel className="mt-8 p-6">
-          <div className="grid gap-4 md:grid-cols-5">{copy.home.operate.timeline.map((item, index) => <div key={t(item)} className="relative rounded-2xl border border-white/10 bg-slateNordic/20 p-4"><p className="text-sm text-auroraGold">0{index + 1}</p><p className="mt-2 font-semibold text-bone">{t(item)}</p></div>)}</div>
+          <div className="grid gap-4 md:grid-cols-5">{copy.home.operate.timeline.map((item, index) => <div key={t(item)} className="relative rounded-2xl border border-white/10 bg-slateNordic/20 p-4"><p className="text-sm text-auroraViolet">0{index + 1}</p><p className="mt-2 font-semibold text-bone">{t(item)}</p></div>)}</div>
         </GlassPanel>
       </section>
 
@@ -55,9 +55,9 @@ export function Home() {
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <SectionHeader eyebrow={t(copy.home.explorer.eyebrow)} title={t(copy.home.explorer.title)} align="center" />
         <GlassPanel className="relative mt-10 min-h-[36rem] overflow-hidden p-6">
-          <div className="absolute inset-10 rounded-full border border-auroraGold/10" />
+          <div className="absolute inset-10 rounded-full border border-auroraViolet/10" />
           <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyanMist/10 blur-3xl" />
-          <svg className="absolute inset-0 h-full w-full opacity-50" aria-hidden="true"><line x1="46%" y1="40%" x2="12%" y2="24%" stroke="#D7B15B" strokeWidth="1" /><line x1="46%" y1="40%" x2="68%" y2="16%" stroke="#D7B15B" strokeWidth="1" /><line x1="46%" y1="40%" x2="78%" y2="62%" stroke="#D7B15B" strokeWidth="1" /><line x1="46%" y1="40%" x2="22%" y2="70%" stroke="#D7B15B" strokeWidth="1" /><line x1="46%" y1="40%" x2="46%" y2="82%" stroke="#D7B15B" strokeWidth="1" /></svg>
+          <svg className="absolute inset-0 h-full w-full opacity-50" aria-hidden="true"><line x1="46%" y1="40%" x2="12%" y2="24%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="68%" y2="16%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="78%" y2="62%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="22%" y2="70%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="46%" y2="82%" stroke="#B26CFF" strokeWidth="1" /></svg>
           {ecosystemNodes.map((node) => <EcosystemNode key={node.label} node={node} />)}
         </GlassPanel>
       </section>
@@ -74,7 +74,7 @@ export function Home() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-3">
-          {insights.map((insight) => <motion.article key={insight.title} whileHover={{ y: -6 }} className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.055]"><img src={insight.image} alt="" className="h-48 w-full object-cover opacity-80" /><div className="p-6"><p className="text-xs uppercase tracking-[0.24em] text-auroraGold">{insight.eyebrow}</p><h3 className="mt-3 text-xl font-semibold text-bone">{insight.title}</h3><p className="mt-3 leading-7 text-steel">{insight.excerpt}</p></div></motion.article>)}
+          {insights.map((insight) => <motion.article key={insight.title} whileHover={{ y: -6 }} className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.055]"><img src={insight.image} alt="" className="h-48 w-full object-cover opacity-80" /><div className="p-6"><p className="text-xs uppercase tracking-[0.24em] text-auroraViolet">{insight.eyebrow}</p><h3 className="mt-3 text-xl font-semibold text-bone">{insight.title}</h3><p className="mt-3 leading-7 text-steel">{insight.excerpt}</p></div></motion.article>)}
         </div>
       </section>
 
