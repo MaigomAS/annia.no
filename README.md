@@ -61,6 +61,10 @@ Most platform content is intentionally data-driven so the ANNIA team can replace
 - `src/data/insights.ts`
 - `src/data/stats.ts`
 
+## Spring Challenges operations
+
+The Spring Challenges portfolio is generated from structured challenge data and now supports a three-card carousel plus keyword search. See `docs/spring-challenges-operations.md` for the current editing checklist and the proposed future private UI for adding, closing and prioritizing challenges.
+
 ## Future platform TODOs
 
 - Add authentication and user accounts for partners, talent and administrators.
