@@ -42,4 +42,58 @@ textarea {
   .old-annia-accent {
     background: linear-gradient(90deg, #6fd6ff, #5ba8f5, #7195ff, #b26cff, #d77bff);
   }
+
+  .platform-stack-layer {
+    position: relative;
+    margin-inline: auto;
+    width: min(100%, 58rem);
+    border: 1px solid rgba(91, 168, 245, 0.22);
+    border-radius: 1.5rem;
+    background:
+      linear-gradient(90deg, rgba(3, 9, 20, 0.82), rgba(11, 34, 54, 0.72)),
+      radial-gradient(circle at 88% 50%, rgba(91, 168, 245, 0.14), transparent 32%);
+    box-shadow: inset 0 1px 0 rgba(247, 248, 250, 0.08), 0 18px 40px rgba(0, 0, 0, 0.18);
+    clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+  }
+
+  .platform-stack-layer::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    background-image: radial-gradient(rgba(111, 214, 255, 0.22) 1px, transparent 1px);
+    background-position: 100% 50%;
+    background-size: 14px 14px;
+    opacity: 0.16;
+    mask-image: linear-gradient(90deg, transparent 50%, black 100%);
+  }
+
+  .platform-stack-layer-core {
+    border-color: rgba(178, 108, 255, 0.55);
+    background:
+      linear-gradient(90deg, rgba(30, 10, 62, 0.86), rgba(11, 34, 54, 0.64)),
+      radial-gradient(circle at 14% 50%, rgba(178, 108, 255, 0.3), transparent 34%);
+    box-shadow: inset 0 1px 0 rgba(247, 248, 250, 0.12), 0 0 32px rgba(178, 108, 255, 0.18);
+  }
+
+  .platform-stack-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .platform-stack-layer {
+      clip-path: none;
+      border-radius: 1.25rem;
+    }
+
+    .platform-stack-inner {
+      align-items: flex-start;
+      padding: 1rem;
+    }
+  }
 }

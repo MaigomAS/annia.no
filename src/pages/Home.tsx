@@ -1,11 +1,10 @@
-import { Blocks, Compass, Handshake, Layers3, ShieldCheck, Workflow } from 'lucide-react'
+import { BarChart3, Compass, FlaskConical, Handshake, Hexagon, ShieldCheck, Target, Users, Workflow } from 'lucide-react'
 import { ChallengeCard } from '../components/ChallengeCard'
 import { CTAButton } from '../components/CTAButton'
 import { EcosystemNode } from '../components/EcosystemNode'
 import { FeatureCard } from '../components/FeatureCard'
 import { GlassPanel } from '../components/GlassPanel'
 import { Hero } from '../components/Hero'
-import { ImageCard } from '../components/ImageCard'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
 import { useI18n } from '../i18n/I18nProvider'
@@ -13,7 +12,8 @@ import { localizeChallenge, localizeEcosystemNode, localizePartner } from '../i1
 import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners } from '../i18n/translations'
 
 const operateIcons = [Compass, Workflow, ShieldCheck]
-const featureIcons = [Layers3, Handshake, Blocks]
+const stackIcons = [Users, Handshake, Hexagon, FlaskConical, BarChart3]
+const outcomeIcons = [Target, Users, ShieldCheck, BarChart3, Workflow]
 
 export function Home() {
   const { locale, t } = useI18n()
@@ -25,12 +25,58 @@ export function Home() {
     <>
       <Hero />
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+        <div className="grid items-center gap-12 lg:grid-cols-[.82fr_1.18fr]">
           <SectionHeader eyebrow={t(copy.home.what.eyebrow)} title={t(copy.home.what.title)} description={t(copy.home.what.description)} />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {copy.home.features.map((feature, index) => <FeatureCard key={t(feature.title)} icon={featureIcons[index]} title={t(feature.title)} description={t(feature.description)} />)}
-            <ImageCard image="/assets/hero/fjord-network.svg" eyebrow={t(copy.home.imageCard.eyebrow)} title={t(copy.home.imageCard.title)} />
-          </div>
+          <GlassPanel className="relative overflow-hidden p-5 md:p-7">
+            <div className="absolute -right-24 top-8 h-56 w-56 rounded-full bg-cyanMist/10 blur-3xl" aria-hidden="true" />
+            <div className="absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-auroraViolet/10 blur-3xl" aria-hidden="true" />
+            <div className="relative">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-auroraViolet">{t(copy.home.stack.eyebrow)}</p>
+                  <p className="mt-2 text-sm leading-6 text-steel">{t(copy.home.stack.description)}</p>
+                </div>
+                <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-arctic">{t(copy.home.stack.systemLabel)}</span>
+              </div>
+
+              <div className="space-y-3" aria-label={t(copy.home.stack.ariaLabel)}>
+                {copy.home.stack.layers.map((layer, index) => {
+                  const Icon = stackIcons[index]
+                  const isCore = layer.kind === 'core'
+
+                  return (
+                    <div key={t(layer.title)} className={`platform-stack-layer ${isCore ? 'platform-stack-layer-core' : ''}`}>
+                      <div className="platform-stack-inner">
+                        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${isCore ? 'border-auroraViolet/45 bg-auroraViolet/15 text-auroraViolet' : 'border-cyanMist/20 bg-cyanMist/10 text-cyanMist'}`}>
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-bone md:text-lg">{t(layer.title)}</h3>
+                            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-auroraViolet/80">{t(layer.tag)}</span>
+                          </div>
+                          <p className="mt-1 max-w-2xl text-sm leading-6 text-steel">{t(layer.description)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div className="mt-6 grid gap-3 rounded-[1.5rem] border border-white/10 bg-midnight/55 p-3 sm:grid-cols-5">
+                {copy.home.stack.outcomes.map((outcome, index) => {
+                  const Icon = outcomeIcons[index]
+
+                  return (
+                    <div key={t(outcome)} className="flex items-center gap-2 rounded-2xl bg-white/[0.04] px-3 py-3 text-sm font-medium text-arctic">
+                      <Icon className="h-4 w-4 shrink-0 text-auroraViolet" />
+                      <span>{t(outcome)}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </GlassPanel>
         </div>
       </section>
 

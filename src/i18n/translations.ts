@@ -146,6 +146,69 @@ export const copy = {
       eyebrow: { es: 'Dirección de plataforma', en: 'Platform direction' },
       title: { es: 'Inteligencia humana, industrial y territorial en un solo entorno operativo.', en: 'Human, industrial and territorial intelligence in one operating environment.' },
     },
+    stack: {
+      eyebrow: { es: 'Plataforma en capas', en: 'Layered platform' },
+      description: {
+        es: 'Una lectura simple: ANNiA ordena capacidades complementarias en una capa de coordinación que convierte acuerdos en ejecución.',
+        en: 'A simple read: ANNiA organizes complementary capabilities into a coordination layer that turns agreements into execution.',
+      },
+      systemLabel: { es: 'Sistema operativo', en: 'Operating system' },
+      ariaLabel: { es: 'Diagrama de ANNiA como plataforma con capas apiladas', en: 'Diagram of ANNiA as a stacked platform' },
+      layers: [
+        {
+          kind: 'standard',
+          title: { es: 'Ecosistema estratégico', en: 'Strategic ecosystem' },
+          tag: { es: 'Actores', en: 'Actors' },
+          description: {
+            es: 'Instituciones, territorios, empresas y capital alineados alrededor de prioridades comunes.',
+            en: 'Institutions, territories, companies and capital aligned around common priorities.',
+          },
+        },
+        {
+          kind: 'standard',
+          title: { es: 'Diplomacia de innovación', en: 'Innovation diplomacy' },
+          tag: { es: 'Acuerdos', en: 'Agreements' },
+          description: {
+            es: 'Convocatoria confiable para formar coaliciones y compromisos multiactor de largo plazo.',
+            en: 'Trusted convening to form coalitions and long-term multi-actor commitments.',
+          },
+        },
+        {
+          kind: 'core',
+          title: { es: 'ANNiA', en: 'ANNiA' },
+          tag: { es: 'Capa de coordinación', en: 'Coordination layer' },
+          description: {
+            es: 'Integra actores, datos e inteligencia para convertir prioridades compartidas en rutas ejecutables.',
+            en: 'Integrates actors, data and intelligence to turn shared priorities into executable pathways.',
+          },
+        },
+        {
+          kind: 'standard',
+          title: { es: 'Laboratorio ejecutivo', en: 'Executive lab' },
+          tag: { es: 'Pilotos', en: 'Pilots' },
+          description: {
+            es: 'Pilotos estructurados, productos de inteligencia y acompañamiento para líderes que ejecutan.',
+            en: 'Structured pilots, intelligence products and support for leaders who execute.',
+          },
+        },
+        {
+          kind: 'standard',
+          title: { es: 'Inteligencia sistémica', en: 'Systemic intelligence' },
+          tag: { es: 'Decisión', en: 'Decision' },
+          description: {
+            es: 'Lectura analítica y prospectiva para orientar decisiones con impacto medible.',
+            en: 'Analytical and foresight capability to guide decisions with measurable impact.',
+          },
+        },
+      ],
+      outcomes: [
+        { es: 'Pilotos aplicados', en: 'Applied pilots' },
+        { es: 'Decisiones informadas', en: 'Informed decisions' },
+        { es: 'Coaliciones sólidas', en: 'Solid coalitions' },
+        { es: 'Inversión movilizada', en: 'Mobilized investment' },
+        { es: 'Impacto sostenible', en: 'Sustainable impact' },
+      ],
+    },
     operate: {
       eyebrow: { es: 'Cómo operamos', en: 'How we operate' },
       title: { es: 'De la señal estratégica al piloto aplicado.', en: 'From strategic signal to applied pilot.' },
