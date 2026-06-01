@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Blocks, Compass, Handshake, Layers3, ShieldCheck, Workflow } from 'lucide-react'
 import { ChallengeCard } from '../components/ChallengeCard'
 import { CTAButton } from '../components/CTAButton'
@@ -9,10 +8,9 @@ import { Hero } from '../components/Hero'
 import { ImageCard } from '../components/ImageCard'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
-import { StatCard } from '../components/StatCard'
 import { useI18n } from '../i18n/I18nProvider'
-import { localizeChallenge, localizeEcosystemNode, localizeInsight, localizePartner, localizeText } from '../i18n/localize'
-import { copy, localizedChallenges, localizedEcosystemNodes, localizedInsights, localizedPartners, localizedStats } from '../i18n/translations'
+import { localizeChallenge, localizeEcosystemNode, localizePartner } from '../i18n/localize'
+import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners } from '../i18n/translations'
 
 const operateIcons = [Compass, Workflow, ShieldCheck]
 const featureIcons = [Layers3, Handshake, Blocks]
@@ -102,19 +100,8 @@ export function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <SectionHeader eyebrow={t(copy.home.preview.eyebrow)} title={t(copy.home.preview.title)} description={t(copy.home.preview.description)} />
-        <div className="mt-10 grid gap-5 md:grid-cols-4">{localizedStats.map((stat) => <StatCard key={stat.value} value={stat.value} label={localizeText(stat.label, locale)} />)}</div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <SectionHeader eyebrow={t(copy.home.partners.eyebrow)} title={t(copy.home.partners.title)} />
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{partners.map((partner) => <PartnerCard key={partner.name} partner={partner} />)}</div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-3">
-          {insights.map((insight) => <motion.article key={insight.title} whileHover={{ y: -6 }} className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.055]"><img src={insight.image} alt="" className="h-48 w-full object-cover opacity-80" /><div className="p-6"><p className="text-xs uppercase tracking-[0.24em] text-auroraViolet">{insight.eyebrow}</p><h3 className="mt-3 text-xl font-semibold text-bone">{insight.title}</h3><p className="mt-3 leading-7 text-steel">{insight.excerpt}</p></div></motion.article>)}
-        </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
