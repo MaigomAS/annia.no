@@ -74,7 +74,7 @@ export const navigation = [
 export const copy = {
   nav: {
     aria: { es: 'Navegación principal', en: 'Primary navigation' },
-    home: { es: 'Inicio de ANNIA', en: 'ANNIA home' },
+    home: { es: 'Inicio de ANNiA', en: 'ANNiA home' },
     partnerCta: { es: 'Eventos importantes', en: 'Key events' },
     partnerInviteTitle: { es: 'No te pierdas: System Thinking', en: 'Don’t miss: System Thinking' },
     partnerInviteDescription: {
@@ -91,12 +91,12 @@ export const copy = {
     eyebrow: { es: 'Infraestructura estratégica de colaboración', en: 'Strategic collaboration infrastructure' },
     title: { es: 'Conectando sistemas. Acelerando el cambio real.', en: 'Connecting systems. Accelerating real change.' },
     description: {
-      es: 'ANNIA es una infraestructura estratégica de colaboración que vincula personas, instituciones y territorios para impulsar innovación aplicada, sostenibilidad y transformación sistémica.',
-      en: 'ANNIA is a strategic collaboration infrastructure linking people, institutions and territories to drive applied innovation, sustainability and systemic transformation.',
+      es: 'ANNiA es una infraestructura estratégica de colaboración que vincula personas, instituciones y territorios para impulsar innovación aplicada, sostenibilidad y transformación sistémica.',
+      en: 'ANNiA is a strategic collaboration infrastructure linking people, institutions and territories to drive applied innovation, sustainability and systemic transformation.',
     },
     primaryCta: { es: 'Explorar el ecosistema', en: 'Explore the ecosystem' },
     secondaryCta: { es: 'Ver Retos Spring', en: 'View Spring Challenges' },
-    panelTitle: { es: 'Capa operativa ANNIA', en: 'ANNIA operating layer' },
+    panelTitle: { es: 'Capa operativa ANNiA', en: 'ANNiA operating layer' },
     live: { es: 'Vista en vivo', en: 'Live preview' },
     metrics: [
       { value: '18', label: { es: 'Pilotos activos', en: 'Active pilots' } },
@@ -112,11 +112,11 @@ export const copy = {
   },
   home: {
     what: {
-      eyebrow: { es: 'Qué es ANNIA', en: 'What is ANNIA' },
+      eyebrow: { es: 'Qué es ANNiA', en: 'What is ANNiA' },
       title: { es: 'Una capa seria de coordinación para el cambio sistémico.', en: 'A serious coordination layer for systemic change.' },
       description: {
-        es: 'ANNIA conecta actores, inteligencia y rutas operativas necesarias para mover la sostenibilidad y la transformación industrial de la intención a la ejecución.',
-        en: 'ANNIA connects the actors, intelligence and operational pathways needed to move sustainability and industrial transformation from intent to execution.',
+        es: 'ANNiA conecta actores, inteligencia y rutas operativas necesarias para mover la sostenibilidad y la transformación industrial de la intención a la ejecución.',
+        en: 'ANNiA connects the actors, intelligence and operational pathways needed to move sustainability and industrial transformation from intent to execution.',
       },
     },
     features: [
@@ -150,8 +150,8 @@ export const copy = {
       eyebrow: { es: 'Cómo operamos', en: 'How we operate' },
       title: { es: 'De la señal estratégica al piloto aplicado.', en: 'From strategic signal to applied pilot.' },
       description: {
-        es: 'ANNIA está diseñada como infraestructura: suficientemente repetible para escalar y suficientemente específica para sistemas reales complejos.',
-        en: 'ANNIA is designed as infrastructure: repeatable enough to scale, bespoke enough for complex real-world systems.',
+        es: 'ANNiA está diseñada como infraestructura: suficientemente repetible para escalar y suficientemente específica para sistemas reales complejos.',
+        en: 'ANNiA is designed as infrastructure: repeatable enough to scale, bespoke enough for complex real-world systems.',
       },
       cards: [
         { title: { es: 'Detectar demanda estratégica', en: 'Sense strategic demand' }, description: { es: 'Identificar retos institucionales, territoriales e industriales reales con relevancia ejecutiva.', en: 'Identify real institutional, territorial and industry challenges with executive-level relevance.' } },
@@ -170,8 +170,8 @@ export const copy = {
       eyebrow: { es: 'Retos Spring', en: 'Spring Challenges' },
       title: { es: 'Pilotos de innovación aplicada para retos del mundo real', en: 'Applied Innovation Pilots for Real-World Challenges' },
       description: {
-        es: 'Los Retos Spring son el primer mecanismo de activación de ANNIA: pilotos colaborativos donde empresas, instituciones y talento internacional exploran soluciones concretas para sostenibilidad, industria y transformación territorial.',
-        en: 'Spring Challenges are ANNIA’s first activation mechanism: collaborative innovation pilots where companies, institutions and international talent explore concrete solutions for sustainability, industry and territorial transformation.',
+        es: 'Los Retos Spring son el primer mecanismo de activación de ANNiA: pilotos colaborativos donde empresas, instituciones y talento internacional exploran soluciones concretas para sostenibilidad, industria y transformación territorial.',
+        en: 'Spring Challenges are ANNiA’s first activation mechanism: collaborative innovation pilots where companies, institutions and international talent explore concrete solutions for sustainability, industry and territorial transformation.',
       },
     },
     explorer: {
@@ -192,7 +192,7 @@ export const copy = {
     },
     collaboration: {
       eyebrow: { es: 'Iniciar una colaboración', en: 'Start a collaboration' },
-      title: { es: 'Trae un reto serio al entorno operativo de ANNIA.', en: 'Bring a serious challenge into the ANNIA operating environment.' },
+      title: { es: 'Trae un reto serio al entorno operativo de ANNiA.', en: 'Bring a serious challenge into the ANNiA operating environment.' },
       description: {
         es: 'Aplica como aliado, envía un reto o únete a la red de talento para los próximos Retos Spring.',
         en: 'Apply as a partner, submit a challenge, or join the talent network for upcoming Spring Challenges.',
@@ -221,16 +221,16 @@ export const copy = {
     nextAria: { es: 'Ver retos siguientes', en: 'View next challenges' },
     submitTitle: { es: 'Envía un reto estratégico para la próxima cohorte.', en: 'Submit a strategic challenge for the next cohort.' },
     submitDescription: {
-      es: 'ANNIA ayuda a dar forma a briefs de reto, coaliciones de aliados, equipos de talento y hojas de ruta piloto con gobernanza y rutas de capital creíbles.',
-      en: 'ANNIA helps shape challenge briefs, partner coalitions, talent teams and pilot roadmaps with credible governance and capital pathways.',
+      es: 'ANNiA ayuda a dar forma a briefs de reto, coaliciones de aliados, equipos de talento y hojas de ruta piloto con gobernanza y rutas de capital creíbles.',
+      en: 'ANNiA helps shape challenge briefs, partner coalitions, talent teams and pilot roadmaps with credible governance and capital pathways.',
     },
   },
   ecosystemPage: {
     eyebrow: { es: 'Ecosistema', en: 'Ecosystem' },
     title: { es: 'Una iniciativa de infraestructura futura para colaboración estratégica.', en: 'A future infrastructure initiative for strategic collaboration.' },
     description: {
-      es: 'ANNIA organiza inteligencia de ecosistema alrededor de actores, territorios, capacidades, oportunidades y misiones de innovación aplicada.',
-      en: 'ANNIA organizes ecosystem intelligence around actors, territories, capabilities, opportunities and applied innovation missions.',
+      es: 'ANNiA organiza inteligencia de ecosistema alrededor de actores, territorios, capacidades, oportunidades y misiones de innovación aplicada.',
+      en: 'ANNiA organizes ecosystem intelligence around actors, territories, capabilities, opportunities and applied innovation missions.',
     },
   },
   insightsPage: {
@@ -270,7 +270,7 @@ export const copy = {
   },
   notFound: {
     title: { es: 'Página no encontrada', en: 'Page not found' },
-    description: { es: 'Vuelve a la vista general de la plataforma ANNIA.', en: 'Return to the ANNIA platform overview.' },
+    description: { es: 'Vuelve a la vista general de la plataforma ANNiA.', en: 'Return to the ANNiA platform overview.' },
     cta: { es: 'Ir al inicio', en: 'Go home' },
   },
   footer: {
@@ -281,7 +281,7 @@ export const copy = {
     platform: { es: 'Plataforma', en: 'Platform' },
     activation: { es: 'Activación', en: 'Activation' },
     ecosystem: { es: 'Explorador de ecosistema', en: 'Ecosystem Explorer' },
-    copyright: { es: '© 2026 ANNIA. Plataforma estratégica de ecosistema en desarrollo.', en: '© 2026 ANNIA. Strategic ecosystem platform in development.' },
+    copyright: { es: '© 2026 ANNiA. Plataforma estratégica de ecosistema en desarrollo.', en: '© 2026 ANNiA. Strategic ecosystem platform in development.' },
   },
 }
 

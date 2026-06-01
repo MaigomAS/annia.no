@@ -16,7 +16,7 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label={t(copy.nav.aria)}>
         <NavLink to="/" className="flex items-center gap-3" aria-label={t(copy.nav.home)}>
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyanMist/40 bg-cyanMist/10 text-sm font-bold text-cyanMist">A</span>
-          <span className="text-lg font-semibold tracking-[0.24em] text-bone">ANNIA</span>
+          <span className="text-lg font-semibold tracking-[0.24em] text-bone">ANNiA</span>
         </NavLink>
         <div className="hidden items-center gap-1 lg:flex">
           {navigation.map((link) => <NavLink key={link.to} to={link.to} className={linkClass}>{t(link.label)}</NavLink>)}

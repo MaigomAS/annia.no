@@ -48,7 +48,7 @@ Checklist for new challenges:
 
 ## Future improvement: internal challenge manager UI
 
-A good next step is a private secondary UI for the ANNIA team to manage challenges visually. The public page should keep loading from the same normalized challenge structure, while the private UI edits that structure through an API or CMS.
+A good next step is a private secondary UI for the ANNiA team to manage challenges visually. The public page should keep loading from the same normalized challenge structure, while the private UI edits that structure through an API or CMS.
 
 Suggested fields for that future manager:
 
