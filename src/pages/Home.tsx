@@ -27,12 +27,30 @@ export function Home() {
   return (
     <>
       <Hero />
-      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
-          <SectionHeader eyebrow={t(copy.home.what.eyebrow)} title={t(copy.home.what.title)} description={t(copy.home.what.description)} />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {copy.home.features.map((feature, index) => <FeatureCard key={t(feature.title)} icon={featureIcons[index]} title={t(feature.title)} description={t(feature.description)} />)}
-            <ImageCard image="/assets/hero/fjord-network.svg" eyebrow={t(copy.home.imageCard.eyebrow)} title={t(copy.home.imageCard.title)} />
+      <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-16">
+        <div className="grid items-start gap-6 lg:grid-cols-[.78fr_1.22fr] xl:gap-8">
+          <SectionHeader
+            eyebrow={t(copy.home.what.eyebrow)}
+            title={t(copy.home.what.title)}
+            description={t(copy.home.what.description)}
+            density="compact"
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
+            {copy.home.features.map((feature, index) => (
+              <FeatureCard
+                key={t(feature.title)}
+                icon={featureIcons[index]}
+                title={t(feature.title)}
+                description={t(feature.description)}
+                density="compact"
+              />
+            ))}
+            <ImageCard
+              image="/assets/hero/fjord-network.svg"
+              eyebrow={t(copy.home.imageCard.eyebrow)}
+              title={t(copy.home.imageCard.title)}
+              density="compact"
+            />
           </div>
         </div>
       </section>
