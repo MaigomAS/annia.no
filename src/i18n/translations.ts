@@ -159,11 +159,11 @@ export const copy = {
         { title: { es: 'Validar rutas', en: 'Validate pathways' }, description: { es: 'Convertir exploración en pilotos, compras, casos de inversión y modelos de gobernanza.', en: 'Convert exploration into pilots, procurement routes, investment cases and governance models.' } },
       ],
       timeline: [
-        { es: 'Definición del reto', en: 'Challenge framing' },
-        { es: 'Conexión de aliados', en: 'Partner matching' },
-        { es: 'Sprint piloto', en: 'Pilot sprint' },
-        { es: 'Ruta de capital', en: 'Capital pathway' },
-        { es: 'Decisión de escala', en: 'Scale decision' },
+        { es: 'Señal estratégica', en: 'Strategic signal' },
+        { es: 'Coalición', en: 'Coalition' },
+        { es: 'Piloto', en: 'Pilot' },
+        { es: 'Capital', en: 'Capital' },
+        { es: 'Escala', en: 'Scale' },
       ],
     },
     spring: {

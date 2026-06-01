@@ -43,3 +43,54 @@ textarea {
     background: linear-gradient(90deg, #6fd6ff, #5ba8f5, #7195ff, #b26cff, #d77bff);
   }
 }
+
+@keyframes annia-flow-pulse-x {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  12%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes annia-flow-pulse-y {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  12%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .annia-flow-pulse-x,
+  .annia-flow-signal-x {
+    animation: annia-flow-pulse-x 9s ease-in-out infinite;
+  }
+
+  .annia-flow-pulse-y,
+  .annia-flow-signal-y {
+    animation: annia-flow-pulse-y 9s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .annia-flow-pulse-x,
+    .annia-flow-signal-x,
+    .annia-flow-pulse-y,
+    .annia-flow-signal-y {
+      animation: none;
+    }
+  }
+}
