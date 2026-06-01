@@ -6,6 +6,7 @@ import { FeatureCard } from '../components/FeatureCard'
 import { GlassPanel } from '../components/GlassPanel'
 import { Hero } from '../components/Hero'
 import { ImageCard } from '../components/ImageCard'
+import { OperatingFlow } from '../components/OperatingFlow'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
 import { useI18n } from '../i18n/I18nProvider'
@@ -37,9 +38,7 @@ export function Home() {
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <SectionHeader eyebrow={t(copy.home.operate.eyebrow)} title={t(copy.home.operate.title)} description={t(copy.home.operate.description)} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">{copy.home.operate.cards.map((item, index) => <FeatureCard key={t(item.title)} icon={operateIcons[index]} title={t(item.title)} description={t(item.description)} />)}</div>
-        <GlassPanel className="mt-8 p-6">
-          <div className="grid gap-4 md:grid-cols-5">{copy.home.operate.timeline.map((item, index) => <div key={t(item)} className="relative rounded-2xl border border-white/10 bg-slateNordic/20 p-4"><p className="text-sm text-auroraViolet">0{index + 1}</p><p className="mt-2 font-semibold text-bone">{t(item)}</p></div>)}</div>
-        </GlassPanel>
+        <OperatingFlow steps={copy.home.operate.timeline.map((item) => t(item))} />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
