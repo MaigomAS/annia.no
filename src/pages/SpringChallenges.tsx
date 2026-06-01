@@ -64,10 +64,10 @@ export function SpringChallenges() {
       <SectionHeader eyebrow={t(copy.springPage.header.eyebrow)} title={t(copy.springPage.header.title)} description={t(copy.springPage.header.description)} />
       <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_minmax(280px,360px)] lg:items-center">
         <div className="flex flex-wrap gap-3" aria-label={t(copy.springPage.filterAria)}>
-          {(['All', ...challengeCategories] as const).map((category) => <button key={category} onClick={() => { setActive(category); setActiveIndex(0) }} className={`rounded-full border px-4 py-2 text-sm transition ${active === category ? 'border-cyanMist bg-cyanMist text-midnight' : 'border-white/10 bg-white/5 text-steel hover:text-bone'}`}>{t(categoryLabels[category])}</button>)}
+          {(['All', ...challengeCategories] as const).map((category) => <button key={category} onClick={() => { setActive(category); setActiveIndex(0) }} className={`rounded-full border px-4 py-2 text-sm transition ${active === category ? 'border-auroraGold bg-auroraGold text-midnight' : 'border-white/10 bg-white/5 text-steel hover:text-bone'}`}>{t(categoryLabels[category])}</button>)}
         </div>
-        <label className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm text-steel focus-within:border-cyanMist/60 focus-within:text-bone">
-          <Search className="h-4 w-4 text-cyanMist" />
+        <label className="flex items-center gap-3 rounded-full border border-white/10 bg-slateNordic/20 px-4 py-3 text-sm text-steel focus-within:border-auroraGold/60 focus-within:text-bone">
+          <Search className="h-4 w-4 text-auroraGold" />
           <span className="sr-only">{t(copy.springPage.searchLabel)}</span>
           <input value={query} onChange={(event) => { setQuery(event.target.value); setActiveIndex(0) }} placeholder={t(copy.springPage.searchPlaceholder)} className="w-full bg-transparent text-bone placeholder:text-steel/70 focus:outline-none" />
         </label>
@@ -75,14 +75,14 @@ export function SpringChallenges() {
       <GlassPanel className="mt-8 overflow-hidden p-5 sm:p-6">
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyanMist">{t(copy.springPage.carouselEyebrow)}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-auroraGold">{t(copy.springPage.carouselEyebrow)}</p>
             <p className="mt-2 text-sm text-steel">{filtered.length ? t(copy.springPage.carouselCount).replace('{count}', String(filtered.length)) : t(copy.springPage.emptyState)}</p>
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => moveChallenges('previous')} disabled={!canNavigate} className="rounded-full border border-white/10 bg-white/5 p-3 text-bone transition hover:border-cyanMist/50 hover:text-cyanMist disabled:cursor-not-allowed disabled:opacity-35" aria-label={t(copy.springPage.previousAria)}>
+            <button type="button" onClick={() => moveChallenges('previous')} disabled={!canNavigate} className="rounded-full border border-white/10 bg-slateNordic/20 p-3 text-bone transition hover:border-auroraGold/50 hover:text-auroraGold disabled:cursor-not-allowed disabled:opacity-35" aria-label={t(copy.springPage.previousAria)}>
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => moveChallenges('next')} disabled={!canNavigate} className="rounded-full border border-white/10 bg-white/5 p-3 text-bone transition hover:border-cyanMist/50 hover:text-cyanMist disabled:cursor-not-allowed disabled:opacity-35" aria-label={t(copy.springPage.nextAria)}>
+            <button type="button" onClick={() => moveChallenges('next')} disabled={!canNavigate} className="rounded-full border border-white/10 bg-slateNordic/20 p-3 text-bone transition hover:border-auroraGold/50 hover:text-auroraGold disabled:cursor-not-allowed disabled:opacity-35" aria-label={t(copy.springPage.nextAria)}>
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>

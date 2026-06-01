@@ -173,7 +173,7 @@ export function Insights() {
         {!isLoadingPodcasts && podcastError && (
           <div className="grid gap-4">
             <p className="text-sm text-steel">{text.empty}</p>
-            <a href={PODCAST_CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex w-fit rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-bone hover:border-cyanMist/70">
+            <a href={PODCAST_CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex w-fit rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-bone hover:border-auroraGold/70">
               {text.seeAll}
             </a>
           </div>
@@ -201,7 +201,7 @@ export function Insights() {
               <div>
                 <div className="mb-3 flex items-center justify-between">
                   <p className="text-xs uppercase tracking-[0.2em] text-cyanMist">{text.latest}</p>
-                  <a href={PODCAST_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-sm font-medium text-bone hover:text-cyanMist">
+                  <a href={PODCAST_CHANNEL_URL} target="_blank" rel="noreferrer" className="text-sm font-medium text-bone hover:text-auroraGold">
                     {text.seeAll}
                   </a>
                 </div>
@@ -212,7 +212,7 @@ export function Insights() {
                       type="button"
                       onClick={() => setSelectedEpisode(episode)}
                       className={`grid w-full grid-cols-[96px_1fr] gap-3 rounded-2xl border p-2 text-left transition ${
-                        selectedEpisode.id === episode.id ? 'border-cyanMist/60 bg-cyanMist/10' : 'border-white/10 bg-midnight/60 hover:border-cyanMist/35'
+                        selectedEpisode.id === episode.id ? 'border-auroraGold/70 bg-auroraGold/10' : 'border-white/10 bg-midnight/60 hover:border-auroraGold/35'
                       }`}
                     >
                       <img src={episode.thumbnail} alt={episode.title} className="h-16 w-24 rounded-xl object-cover" loading="lazy" />
