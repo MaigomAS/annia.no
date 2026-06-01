@@ -113,7 +113,7 @@ export const copy = {
   home: {
     what: {
       eyebrow: { es: 'Qué es ANNiA', en: 'What is ANNiA' },
-      title: { es: 'Una capa seria de coordinación para el cambio sistémico.', en: 'A serious coordination layer for systemic change.' },
+      title: { es: 'Una capa seria de coordinación para la transformación industrial sistémica.', en: 'A serious coordination layer for systemic industrial transformation.' },
       description: {
         es: 'ANNiA conecta actores, inteligencia y rutas operativas necesarias para mover la sostenibilidad y la transformación industrial de la intención a la ejecución.',
         en: 'ANNiA connects the actors, intelligence and operational pathways needed to move sustainability and industrial transformation from intent to execution.',
