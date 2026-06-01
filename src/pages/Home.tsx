@@ -15,11 +15,53 @@ import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners }
 const operateIcons = [Compass, Workflow, ShieldCheck]
 const featureIcons = [Layers3, Handshake, Blocks]
 
+function OperatingFlow({ steps }: { steps: string[] }) {
+  return (
+    <GlassPanel className="relative mt-8 overflow-hidden p-6 md:p-8">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_26%,rgba(111,214,255,0.13),transparent_24%),radial-gradient(circle_at_82%_18%,rgba(178,108,255,0.14),transparent_22%)]" />
+      <div className="pointer-events-none absolute left-8 right-8 top-1/2 hidden h-px bg-gradient-to-r from-transparent via-arctic/25 to-transparent md:block" />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[8%] top-[calc(50%-3px)] hidden h-1.5 w-1.5 rounded-full bg-auroraSky shadow-[0_0_22px_rgba(111,214,255,0.9)] md:block"
+        animate={{ left: ['8%', '92%'], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <div className="relative grid gap-4 md:grid-cols-5">
+        {steps.map((item, index) => (
+          <motion.div
+            key={item}
+            className="group relative min-h-32 overflow-hidden rounded-2xl border border-white/10 bg-midnight/30 p-5 ring-1 ring-slateNordic/20"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ delay: index * 0.08, duration: 0.5 }}
+          >
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-auroraViolet to-transparent"
+              animate={{ opacity: [0.25, 0.9, 0.25] }}
+              transition={{ delay: index * 0.45, duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <div className="mb-8 flex items-center justify-between">
+              <span className="text-sm text-auroraViolet">0{index + 1}</span>
+              <span className="h-2 w-2 rounded-full bg-cyanMist/80 shadow-[0_0_18px_rgba(91,168,245,0.75)]" />
+            </div>
+            <p className="text-lg font-semibold leading-snug text-bone">{item}</p>
+            <div className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-aurora-action opacity-80 transition-transform duration-500 group-hover:scale-x-100" />
+          </motion.div>
+        ))}
+      </div>
+    </GlassPanel>
+  )
+}
+
 export function Home() {
   const { locale, t } = useI18n()
   const challenges = localizedChallenges.map((challenge) => localizeChallenge(challenge, locale))
   const ecosystemNodes = localizedEcosystemNodes.map((node) => localizeEcosystemNode(node, locale))
-  const partners = localizedPartners.slice(0, 4).map((partner) => localizePartner(partner, locale))
+  const insights = localizedInsights.map((insight) => localizeInsight(insight, locale))
+  const partners = localizedPartners.map((partner) => localizePartner(partner, locale))
+  const operateSteps = copy.home.operate.timeline.map((item) => t(item))
 
   return (
     <>
@@ -37,9 +79,7 @@ export function Home() {
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <SectionHeader eyebrow={t(copy.home.operate.eyebrow)} title={t(copy.home.operate.title)} description={t(copy.home.operate.description)} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">{copy.home.operate.cards.map((item, index) => <FeatureCard key={t(item.title)} icon={operateIcons[index]} title={t(item.title)} description={t(item.description)} />)}</div>
-        <GlassPanel className="mt-8 p-6">
-          <div className="grid gap-4 md:grid-cols-5">{copy.home.operate.timeline.map((item, index) => <div key={t(item)} className="relative rounded-2xl border border-white/10 bg-slateNordic/20 p-4"><p className="text-sm text-auroraViolet">0{index + 1}</p><p className="mt-2 font-semibold text-bone">{t(item)}</p></div>)}</div>
-        </GlassPanel>
+        <OperatingFlow steps={operateSteps} />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
