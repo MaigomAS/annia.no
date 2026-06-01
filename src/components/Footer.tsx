@@ -1,6 +1,5 @@
 import { MessageCircle } from 'lucide-react'
 import type { SVGProps } from 'react'
-import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
 import { copy } from '../i18n/translations'
 
@@ -51,27 +50,37 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/10 px-5 py-12 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_.8fr_.8fr]">
-        <div><p className="text-xl font-semibold tracking-[0.24em] text-bone">ANNiA</p><p className="mt-4 max-w-md leading-7 text-steel">{t(copy.footer.description)}</p></div>
-        <div><p className="font-semibold text-bone">{t(copy.footer.platform)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/spring-challenges">{t(copy.home.spring.eyebrow)}</Link><Link to="/ecosystem">{t(copy.footer.ecosystem)}</Link><Link to="/insights">{t(copy.insightsPage.eyebrow)}</Link></div></div>
-        <div><p className="font-semibold text-bone">{t(copy.footer.activation)}</p><div className="mt-4 grid gap-2 text-steel"><Link to="/contact">{t(copy.home.collaboration.apply)}</Link><Link to="/contact">{t(copy.home.collaboration.submit)}</Link><Link to="/contact">{t(copy.home.collaboration.join)}</Link></div></div>
-        <div className="flex rounded-full border border-white/10 bg-gradient-to-r from-auroraViolet/10 via-white/[0.06] to-cyanMist/10 p-2 shadow-glow lg:justify-self-end" role="group" aria-label={t(copy.footer.social.groupAria)}>
-          {socialLinks.map(({ href, labelKey, name, Icon, hoverClass }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t(labelKey)}
-              title={name}
-              className={`mx-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-steel shadow-panel transition duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-auroraViolet/70 ${hoverClass}`}
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </a>
-          ))}
+      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div>
+          <p className="max-w-2xl text-lg font-medium leading-8 text-bone md:text-xl">
+            {t(copy.footer.description)}
+          </p>
+          <p className="mt-5 text-sm leading-6 text-steel">{t(copy.footer.copyright)}</p>
+        </div>
+
+        <div className="md:justify-self-end md:text-right">
+          <div
+            className="inline-flex rounded-full border border-white/10 bg-gradient-to-r from-auroraViolet/10 via-white/[0.06] to-cyanMist/10 p-2 shadow-glow"
+            role="group"
+            aria-label={t(copy.footer.social.groupAria)}
+          >
+            {socialLinks.map(({ href, labelKey, name, Icon, hoverClass }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t(labelKey)}
+                title={name}
+                className={`mx-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-steel shadow-panel transition duration-200 hover:-translate-y-0.5 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-auroraViolet/70 ${hoverClass}`}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-steel md:ml-auto">{t(copy.footer.socialInvite)}</p>
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-7xl text-sm text-steel">{t(copy.footer.copyright)}</p>
     </footer>
   )
 }
