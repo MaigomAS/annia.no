@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Blocks, Compass, Handshake, Layers3, ShieldCheck, Workflow } from 'lucide-react'
 import { ChallengeCard } from '../components/ChallengeCard'
@@ -23,6 +24,7 @@ const featureNodePositions = [
 
 export function Home() {
   const { locale, t } = useI18n()
+  const [selectedFeatureIndex, setSelectedFeatureIndex] = useState<number | null>(null)
   const challenges = localizedChallenges.map((challenge) => localizeChallenge(challenge, locale))
   const ecosystemNodes = localizedEcosystemNodes.map((node) => localizeEcosystemNode(node, locale))
   const insights = localizedInsights.map((insight) => localizeInsight(insight, locale))
@@ -49,19 +51,50 @@ export function Home() {
             <div className="relative grid gap-4 sm:grid-cols-3 lg:block">
               {copy.home.features.map((feature, index) => {
                 const Icon = featureIcons[index]
+                const isSelected = selectedFeatureIndex === index
 
                 return (
-                  <motion.article
+                  <motion.button
                     key={t(feature.title)}
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className={`flex aspect-square flex-col justify-center rounded-full border border-cyanMist/20 bg-white/[0.065] p-5 text-center shadow-glow backdrop-blur-xl transition hover:border-auroraViolet/40 sm:p-4 lg:absolute lg:p-6 ${featureNodePositions[index]}`}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedFeatureIndex(isSelected ? null : index)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') {
+                        setSelectedFeatureIndex(null)
+                      }
+                    }}
+                    animate={{ scale: isSelected ? 1.08 : 1 }}
+                    whileHover={{ y: -5, scale: isSelected ? 1.08 : 1.02 }}
+                    className={`flex aspect-square cursor-pointer flex-col justify-center rounded-full border p-5 text-center shadow-glow backdrop-blur-xl transition focus:outline-none focus:ring-2 focus:ring-auroraViolet/70 sm:p-4 lg:absolute lg:p-6 ${featureNodePositions[index]} ${
+                      isSelected
+                        ? 'z-30 border-auroraViolet/60 bg-white/[0.11] lg:!h-[19rem] lg:!w-[19rem] xl:!h-[20rem] xl:!w-[20rem]'
+                        : 'z-10 border-cyanMist/20 bg-white/[0.065] hover:border-auroraViolet/40'
+                    }`}
                   >
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-midnight/50 text-cyanMist">
-                      <Icon className="h-4 w-4" />
+                    {isSelected ? (
+                      <span className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-midnight/70 text-sm text-steel">
+                        ×
+                      </span>
+                    ) : null}
+                    <div
+                      className={`mx-auto flex items-center justify-center rounded-full border border-white/10 bg-midnight/50 text-cyanMist ${
+                        isSelected ? 'mb-4 h-12 w-12' : 'mb-3 h-10 w-10'
+                      }`}
+                    >
+                      <Icon className={isSelected ? 'h-5 w-5' : 'h-4 w-4'} />
                     </div>
-                    <h3 className="text-sm font-semibold leading-snug text-bone md:text-base">{t(feature.title)}</h3>
-                    <p className="mx-auto mt-2 max-w-[11rem] text-xs leading-5 text-steel line-clamp-3">{t(feature.description)}</p>
-                  </motion.article>
+                    <h3 className={`${isSelected ? 'text-lg md:text-xl' : 'text-sm md:text-base'} font-semibold leading-snug text-bone`}>
+                      {t(feature.title)}
+                    </h3>
+                    <p
+                      className={`mx-auto mt-2 text-steel ${
+                        isSelected ? 'max-w-[15rem] text-sm leading-6' : 'max-w-[11rem] text-xs leading-5 line-clamp-2'
+                      }`}
+                    >
+                      {t(feature.description)}
+                    </p>
+                  </motion.button>
                 )
               })}
             </div>
