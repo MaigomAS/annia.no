@@ -154,3 +154,217 @@ textarea {
     }
   }
 }
+
+@layer utilities {
+  .ecosystem-platform {
+    background:
+      radial-gradient(circle at 50% 47%, rgba(91, 168, 245, 0.18), transparent 28%),
+      radial-gradient(circle at 38% 45%, rgba(178, 108, 255, 0.2), transparent 24%),
+      radial-gradient(circle at 82% 28%, rgba(111, 214, 255, 0.08), transparent 26%),
+      linear-gradient(128deg, rgba(3, 9, 20, 0.96), rgba(7, 21, 37, 0.98) 46%, rgba(10, 18, 44, 0.96));
+  }
+
+  .ecosystem-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.34;
+    background-image:
+      linear-gradient(rgba(111, 214, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(111, 214, 255, 0.055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 52%, black 0 46%, transparent 72%);
+    animation: ecosystem-grid-drift 18s linear infinite;
+  }
+
+  .ecosystem-wave {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    height: 18rem;
+    border-radius: 50%;
+    border-top: 1px solid rgba(91, 168, 245, 0.18);
+    opacity: 0.66;
+    transform: rotate(-6deg);
+    animation: ecosystem-wave-drift 9s ease-in-out infinite alternate;
+  }
+
+  .ecosystem-wave-a {
+    bottom: -7rem;
+    box-shadow: 0 -18px 90px rgba(91, 168, 245, 0.08);
+  }
+
+  .ecosystem-wave-b {
+    top: 18rem;
+    border-color: rgba(178, 108, 255, 0.16);
+    opacity: 0.42;
+    transform: rotate(10deg);
+    animation-delay: -3s;
+  }
+
+  .ecosystem-orbit {
+    position: absolute;
+    left: 46%;
+    top: 48%;
+    border-radius: 9999px;
+    border: 1px solid rgba(91, 168, 245, 0.16);
+    transform: translate(-50%, -50%) rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .ecosystem-orbit-a {
+    width: min(66rem, 88%);
+    height: 28rem;
+    animation: ecosystem-orbit-spin 28s linear infinite;
+  }
+
+  .ecosystem-orbit-b {
+    width: min(46rem, 66%);
+    height: 20rem;
+    border-color: rgba(178, 108, 255, 0.2);
+    animation: ecosystem-orbit-spin 22s linear infinite reverse;
+  }
+
+  .ecosystem-orbit-c {
+    width: min(58rem, 78%);
+    height: 24rem;
+    border-style: dashed;
+    border-color: rgba(111, 214, 255, 0.15);
+    animation: ecosystem-orbit-spin 18s linear infinite;
+  }
+
+  .ecosystem-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, rgba(7, 21, 37, 0.82), rgba(3, 9, 20, 0.48));
+    padding: 1rem;
+    box-shadow: 0 18px 54px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(18px);
+  }
+
+  @media (min-width: 1024px) {
+    .ecosystem-card {
+      grid-template-columns: 1fr;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .ecosystem-icon {
+    display: flex;
+    height: 5rem;
+    width: 5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(11, 34, 54, 0.56);
+  }
+
+  .ecosystem-icon-violet {
+    color: #b26cff;
+    box-shadow: 0 0 36px rgba(178, 108, 255, 0.22), inset 0 0 28px rgba(178, 108, 255, 0.08);
+  }
+
+  .ecosystem-icon-blue {
+    color: #6fd6ff;
+    box-shadow: 0 0 36px rgba(91, 168, 245, 0.22), inset 0 0 28px rgba(91, 168, 245, 0.08);
+  }
+
+  .ecosystem-core {
+    margin: 1.5rem auto 0;
+    max-width: 28rem;
+    border-radius: 3rem;
+    padding: 1px;
+    background: linear-gradient(125deg, rgba(215, 123, 255, 0.92), rgba(91, 168, 245, 0.94), rgba(111, 214, 255, 0.5));
+    box-shadow: 0 0 54px rgba(178, 108, 255, 0.28), 0 0 78px rgba(91, 168, 245, 0.2);
+    transform-style: preserve-3d;
+    animation: ecosystem-core-float 6s ease-in-out infinite;
+  }
+
+  .ecosystem-core::before,
+  .ecosystem-core::after {
+    content: '';
+    position: absolute;
+    inset: 1.1rem;
+    z-index: -1;
+    border-radius: 3rem;
+    border: 1px solid rgba(178, 108, 255, 0.24);
+    transform: translateY(1.1rem) scale(0.96);
+  }
+
+  .ecosystem-core::after {
+    inset: 2rem;
+    border-color: rgba(91, 168, 245, 0.2);
+    transform: translateY(2rem) scale(0.92);
+  }
+
+  .ecosystem-core-face {
+    border-radius: 3rem;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(111, 214, 255, 0.12), transparent 34%),
+      linear-gradient(145deg, rgba(10, 20, 45, 0.94), rgba(5, 13, 30, 0.94));
+    padding: 2.25rem;
+  }
+
+  .ecosystem-dash {
+    stroke-dasharray: 12 18;
+    animation: ecosystem-dash-flow 5.6s linear infinite;
+  }
+
+  .ecosystem-delay {
+    animation-delay: -2.2s;
+  }
+
+  .ecosystem-spark {
+    animation: ecosystem-spark-pulse 3.8s ease-in-out infinite;
+  }
+
+  @keyframes ecosystem-grid-drift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 42px 42px, 42px 42px; }
+  }
+
+  @keyframes ecosystem-wave-drift {
+    from { transform: translateY(0) rotate(-6deg) scaleX(1); }
+    to { transform: translateY(-1.4rem) rotate(-4deg) scaleX(1.04); }
+  }
+
+  @keyframes ecosystem-orbit-spin {
+    from { transform: translate(-50%, -50%) rotate(-12deg); }
+    to { transform: translate(-50%, -50%) rotate(348deg); }
+  }
+
+  @keyframes ecosystem-core-float {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(91, 168, 245, 0.18)); }
+    50% { filter: drop-shadow(0 0 34px rgba(178, 108, 255, 0.34)); }
+  }
+
+  @keyframes ecosystem-dash-flow {
+    to { stroke-dashoffset: -120; }
+  }
+
+  @keyframes ecosystem-spark-pulse {
+    0%, 100% { opacity: 0.42; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecosystem-grid,
+    .ecosystem-wave,
+    .ecosystem-orbit-a,
+    .ecosystem-orbit-b,
+    .ecosystem-orbit-c,
+    .ecosystem-core,
+    .ecosystem-dash,
+    .ecosystem-spark {
+      animation: none;
+    }
+  }
+}
