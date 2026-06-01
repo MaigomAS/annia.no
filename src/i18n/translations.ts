@@ -14,6 +14,7 @@ export type LocalizedChallenge = {
   image: string
   summary: LocalizedString
   outcomes: LocalizedString[]
+  keywords: LocalizedString[]
 }
 
 export type LocalizedEcosystemNode = {
@@ -210,6 +211,13 @@ export const copy = {
       },
     },
     filterAria: { es: 'Filtrar retos por categoría', en: 'Filter challenges by category' },
+    searchLabel: { es: 'Buscar retos por palabra clave', en: 'Search challenges by keyword' },
+    searchPlaceholder: { es: 'Buscar por keyword, territorio o resultado', en: 'Search keyword, territory or outcome' },
+    carouselEyebrow: { es: 'Explorador de retos', en: 'Challenge explorer' },
+    carouselCount: { es: '{count} retos detectados en el portafolio', en: '{count} challenges detected in the portfolio' },
+    emptyState: { es: 'No encontramos retos con esos filtros.', en: 'No challenges match those filters.' },
+    previousAria: { es: 'Ver retos anteriores', en: 'View previous challenges' },
+    nextAria: { es: 'Ver retos siguientes', en: 'View next challenges' },
     submitTitle: { es: 'Envía un reto estratégico para la próxima cohorte.', en: 'Submit a strategic challenge for the next cohort.' },
     submitDescription: {
       es: 'ANNIA ayuda a dar forma a briefs de reto, coaliciones de aliados, equipos de talento y hojas de ruta piloto con gobernanza y rutas de capital creíbles.',
@@ -294,6 +302,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Tesis de piloto con aliados', en: 'Partner pilot thesis' },
       { es: 'Hoja de ruta lista para inversión', en: 'Investment-ready roadmap' },
     ],
+    keywords: [
+      { es: 'economía circular', en: 'circular economy' },
+      { es: 'industria', en: 'industry' },
+      { es: 'proveedores', en: 'suppliers' },
+      { es: 'política pública', en: 'policy' },
+      { es: 'materiales', en: 'materials' },
+    ],
   },
   {
     id: 'territorial-resilience',
@@ -311,6 +326,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Dossier del reto', en: 'Challenge dossier' },
       { es: 'Diseño de piloto público-privado', en: 'Public-private pilot design' },
       { es: 'Marco de medición de impacto', en: 'Impact measurement frame' },
+    ],
+    keywords: [
+      { es: 'adaptación climática', en: 'climate adaptation' },
+      { es: 'municipios', en: 'municipalities' },
+      { es: 'costa', en: 'coastal' },
+      { es: 'resiliencia', en: 'resilience' },
+      { es: 'territorio', en: 'territory' },
     ],
   },
   {
@@ -330,6 +352,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Ruta de capital', en: 'Capital pathway' },
       { es: 'Clúster transfronterizo de aliados', en: 'Cross-border partner cluster' },
     ],
+    keywords: [
+      { es: 'puertos', en: 'ports' },
+      { es: 'descarbonización', en: 'decarbonisation' },
+      { es: 'energía azul', en: 'blue energy' },
+      { es: 'financiación de transición', en: 'transition finance' },
+      { es: 'tecnología', en: 'technology' },
+    ],
   },
   {
     id: 'ai-territorial-intelligence',
@@ -347,6 +376,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Modelo de datos', en: 'Data model' },
       { es: 'Principios de gobernanza', en: 'Governance principles' },
       { es: 'Tablero prototipo', en: 'Prototype dashboard' },
+    ],
+    keywords: [
+      { es: 'ia', en: 'ai' },
+      { es: 'datos', en: 'data' },
+      { es: 'mapeo de ecosistema', en: 'ecosystem mapping' },
+      { es: 'apoyo a decisiones', en: 'decision support' },
+      { es: 'oportunidades', en: 'opportunities' },
     ],
   },
   {
@@ -366,6 +402,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Briefing para inversionistas', en: 'Investor briefing' },
       { es: 'Mapa de financiación del piloto', en: 'Pilot financing map' },
     ],
+    keywords: [
+      { es: 'finanzas', en: 'finance' },
+      { es: 'compras públicas', en: 'procurement' },
+      { es: 'inversión', en: 'investment' },
+      { es: 'venture', en: 'venture' },
+      { es: 'capital', en: 'capital' },
+    ],
   },
   {
     id: 'talent-residency',
@@ -383,6 +426,13 @@ export const localizedChallenges: LocalizedChallenge[] = [
       { es: 'Perfiles de talento', en: 'Talent profiles' },
       { es: 'Red de mentores', en: 'Mentor network' },
       { es: 'Matchmaking reto-equipo', en: 'Challenge-team matchmaking' },
+    ],
+    keywords: [
+      { es: 'talento', en: 'talent' },
+      { es: 'residencia', en: 'residency' },
+      { es: 'mentores', en: 'mentors' },
+      { es: 'matchmaking', en: 'matchmaking' },
+      { es: 'equipos', en: 'teams' },
     ],
   },
 ]

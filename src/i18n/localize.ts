@@ -26,6 +26,7 @@ export function localizeChallenge(challenge: LocalizedChallenge, locale: Locale)
     timeframe: localizeText(challenge.timeframe, locale),
     summary: localizeText(challenge.summary, locale),
     outcomes: challenge.outcomes.map((outcome) => localizeText(outcome, locale)),
+    keywords: challenge.keywords.map((keyword) => localizeText(keyword, locale)),
   }
 }
 

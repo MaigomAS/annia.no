@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
 import { copy, navigation } from '../i18n/translations'
-import { CTAButton } from './CTAButton'
 import { LanguageSwitch } from './LanguageSwitch'
 
 export function Navbar() {

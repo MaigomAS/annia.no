@@ -10,6 +10,7 @@ export type Challenge = {
   image: string
   summary: string
   outcomes: string[]
+  keywords: string[]
 }
 
 export const challengeCategories: ChallengeCategory[] = [
@@ -32,6 +33,7 @@ export const challenges: Challenge[] = [
     image: '/assets/challenges/circular-industry.svg',
     summary: 'Map industrial side streams, supplier needs and policy pathways into executable circular economy pilots.',
     outcomes: ['Material flow intelligence', 'Partner pilot thesis', 'Investment-ready roadmap'],
+    keywords: ['circular economy', 'industry', 'suppliers', 'policy', 'materials'],
   },
   {
     id: 'territorial-resilience',
@@ -43,6 +45,7 @@ export const challenges: Challenge[] = [
     image: '/assets/challenges/territorial-resilience.svg',
     summary: 'Connect municipalities, researchers and talent to prototype adaptation solutions for climate-vulnerable territories.',
     outcomes: ['Challenge dossier', 'Public-private pilot design', 'Impact measurement frame'],
+    keywords: ['climate adaptation', 'municipalities', 'coastal', 'resilience', 'territory'],
   },
   {
     id: 'blue-energy',
@@ -54,6 +57,7 @@ export const challenges: Challenge[] = [
     image: '/assets/challenges/blue-energy.svg',
     summary: 'Advance port decarbonisation through demand aggregation, technology matching and shared transition finance.',
     outcomes: ['Technology shortlist', 'Capital pathway', 'Cross-border partner cluster'],
+    keywords: ['ports', 'decarbonisation', 'blue energy', 'transition finance', 'technology'],
   },
   {
     id: 'ai-territorial-intelligence',
@@ -65,6 +69,7 @@ export const challenges: Challenge[] = [
     image: '/assets/ecosystem/explorer.svg',
     summary: 'Create a decision-support layer for ecosystem mapping, opportunity discovery and challenge-market fit.',
     outcomes: ['Data model', 'Governance principles', 'Prototype dashboard'],
+    keywords: ['ai', 'data', 'ecosystem mapping', 'decision support', 'opportunities'],
   },
   {
     id: 'transition-capital',
@@ -76,6 +81,7 @@ export const challenges: Challenge[] = [
     image: '/assets/insights/report-3.svg',
     summary: 'Translate applied pilots into credible blended-finance, procurement and venture pathways.',
     outcomes: ['Capital readiness review', 'Investor briefing', 'Pilot financing map'],
+    keywords: ['finance', 'procurement', 'investment', 'venture', 'capital'],
   },
   {
     id: 'talent-residency',
@@ -87,5 +93,6 @@ export const challenges: Challenge[] = [
     image: '/assets/hero/fjord-network.svg',
     summary: 'Match high-signal international talent with institutional challenges and applied transformation projects.',
     outcomes: ['Talent profiles', 'Mentor network', 'Challenge-team matchmaking'],
+    keywords: ['talent', 'residency', 'mentors', 'matchmaking', 'teams'],
   },
 ]
