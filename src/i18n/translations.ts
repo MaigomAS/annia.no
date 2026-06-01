@@ -119,32 +119,62 @@ export const copy = {
         en: 'ANNiA connects the actors, intelligence and operational pathways needed to move sustainability and industrial transformation from intent to execution.',
       },
     },
-    features: [
-      {
-        title: { es: 'Plataforma estratégica de ecosistema', en: 'Strategic ecosystem platform' },
-        description: {
-          es: 'Una interfaz común para que instituciones, territorios, empresas, talento y capital coordinen misiones compartidas.',
-          en: 'A common interface for institutions, territories, companies, talent and capital to coordinate around shared missions.',
-        },
+    platformLayers: {
+      eyebrow: { es: 'Plataforma en capas', en: 'Layered platform' },
+      description: {
+        es: 'Una lectura simple: ANNiA ordena capacidades complementarias en una capa de coordinación que convierte acuerdos en ejecución.',
+        en: 'A simple reading: ANNiA organizes complementary capabilities into a coordination layer that turns agreements into execution.',
       },
-      {
-        title: { es: 'Diplomacia nórdica de innovación', en: 'Nordic innovation diplomacy' },
-        description: {
-          es: 'Un modelo confiable de convocatoria para alianzas transfronterizas, alineación público-privada y colaboración aplicada.',
-          en: 'A trusted convening model for cross-border partnerships, public-private alignment and applied collaboration.',
+      badge: { es: 'Sistema operativo', en: 'Operating system' },
+      layers: [
+        {
+          title: { es: 'Ecosistema estratégico', en: 'Strategic ecosystem' },
+          label: { es: 'Actores', en: 'Actors' },
+          description: {
+            es: 'Instituciones, territorios, empresas y capital alineados alrededor de prioridades comunes.',
+            en: 'Institutions, territories, companies and capital aligned around shared priorities.',
+          },
         },
-      },
-      {
-        title: { es: 'Laboratorio ejecutivo de sistemas', en: 'Executive systems lab' },
-        description: {
-          es: 'Pilotos estructurados, informes de decisión y productos de inteligencia diseñados para líderes que construyen infraestructura de futuro.',
-          en: 'Structured pilots, decision briefs and insight products designed for leaders building future infrastructure.',
+        {
+          title: { es: 'Diplomacia de innovación', en: 'Innovation diplomacy' },
+          label: { es: 'Acuerdos', en: 'Agreements' },
+          description: {
+            es: 'Convocatoria confiable para formar coaliciones y compromisos multiactor de largo plazo.',
+            en: 'Trusted convening to form coalitions and long-term multi-actor commitments.',
+          },
         },
-      },
-    ],
-    imageCard: {
-      eyebrow: { es: 'Dirección de plataforma', en: 'Platform direction' },
-      title: { es: 'Inteligencia humana, industrial y territorial en un solo entorno operativo.', en: 'Human, industrial and territorial intelligence in one operating environment.' },
+        {
+          title: { es: 'ANNiA', en: 'ANNiA' },
+          label: { es: 'Capa de coordinación', en: 'Coordination layer' },
+          description: {
+            es: 'Integra actores, datos e inteligencia para convertir prioridades compartidas en rutas ejecutables.',
+            en: 'Integrates actors, data and intelligence to convert shared priorities into executable pathways.',
+          },
+        },
+        {
+          title: { es: 'Laboratorio ejecutivo', en: 'Executive lab' },
+          label: { es: 'Pilotos', en: 'Pilots' },
+          description: {
+            es: 'Pilotos estructurados, productos de inteligencia y acompañamiento para líderes que ejecutan.',
+            en: 'Structured pilots, intelligence products and guidance for leaders who execute.',
+          },
+        },
+        {
+          title: { es: 'Inteligencia sistémica', en: 'Systemic intelligence' },
+          label: { es: 'Decisión', en: 'Decision' },
+          description: {
+            es: 'Lectura analítica y prospectiva para orientar decisiones con impacto medible.',
+            en: 'Analytical and foresight reading to guide decisions with measurable impact.',
+          },
+        },
+      ],
+      outcomes: [
+        { es: 'Pilotos aplicados', en: 'Applied pilots' },
+        { es: 'Decisiones informadas', en: 'Informed decisions' },
+        { es: 'Coaliciones sólidas', en: 'Durable coalitions' },
+        { es: 'Inversión movilizada', en: 'Mobilized investment' },
+        { es: 'Impacto sostenible', en: 'Sustainable impact' },
+      ],
     },
     operate: {
       eyebrow: { es: 'Cómo operamos', en: 'How we operate' },

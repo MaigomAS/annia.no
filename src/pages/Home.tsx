@@ -1,19 +1,94 @@
-import { Blocks, Handshake, Layers3 } from 'lucide-react'
+import { BarChart3, Beaker, Blocks, Handshake, Hexagon, Landmark, type LucideIcon, Network, Orbit, ShieldCheck, Target, Users } from 'lucide-react'
 import { ChallengeCard } from '../components/ChallengeCard'
 import { CTAButton } from '../components/CTAButton'
 import { EcosystemNode } from '../components/EcosystemNode'
-import { FeatureCard } from '../components/FeatureCard'
 import { GlassPanel } from '../components/GlassPanel'
 import { Hero } from '../components/Hero'
-import { ImageCard } from '../components/ImageCard'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
 import { OperateConstellation } from '../components/OperateConstellation'
 import { useI18n } from '../i18n/I18nProvider'
 import { localizeChallenge, localizeEcosystemNode, localizePartner } from '../i18n/localize'
-import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners } from '../i18n/translations'
+import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners, type LocalizedString } from '../i18n/translations'
 
-const featureIcons = [Layers3, Handshake, Blocks]
+const platformLayerIcons = [Users, Handshake, Hexagon, Beaker, BarChart3]
+const platformOutcomeIcons = [Target, Network, ShieldCheck, Landmark, Blocks]
+
+function LayeredPlatform() {
+  const { t } = useI18n()
+
+  return (
+    <GlassPanel className="relative overflow-hidden p-5 md:p-8">
+      <div className="absolute inset-0 bg-grid bg-[length:30px_30px] opacity-40" />
+      <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-auroraViolet/20 blur-3xl" />
+      <div className="absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-cyanMist/10 blur-3xl" />
+      <div className="relative">
+        <div className="flex flex-col gap-5 border-b border-white/10 pb-7">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.42em] text-auroraViolet">{t(copy.home.platformLayers.eyebrow)}</p>
+            <p className="mt-4 max-w-4xl text-base leading-8 text-steel md:text-lg">{t(copy.home.platformLayers.description)}</p>
+          </div>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.36em] text-arctic">
+            <Orbit className="h-4 w-4 text-cyanMist" />
+            {t(copy.home.platformLayers.badge)}
+          </div>
+        </div>
+
+        <div className="mt-8 space-y-4">
+          {copy.home.platformLayers.layers.map((layer, index) => {
+            const Icon = platformLayerIcons[index]
+            return <PlatformLayer key={t(layer.title)} layer={layer} icon={Icon} featured={index === 2} />
+          })}
+        </div>
+
+        <div className="mt-8 grid gap-3 rounded-[1.6rem] border border-white/8 bg-midnight/55 p-3 sm:grid-cols-2 lg:grid-cols-5">
+          {copy.home.platformLayers.outcomes.map((outcome, index) => {
+            const Icon = platformOutcomeIcons[index]
+            return (
+              <div key={t(outcome)} className="flex items-center gap-3 rounded-[1.2rem] bg-white/[0.045] px-4 py-3 text-sm font-semibold text-arctic">
+                <Icon className="h-5 w-5 shrink-0 text-auroraViolet" />
+                <span>{t(outcome)}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </GlassPanel>
+  )
+}
+
+type PlatformLayerProps = {
+  layer: {
+    title: LocalizedString
+    label: LocalizedString
+    description: LocalizedString
+  }
+  icon: LucideIcon
+  featured?: boolean
+}
+
+function PlatformLayer({ layer, icon: Icon, featured = false }: PlatformLayerProps) {
+  const { t } = useI18n()
+
+  return (
+    <article className={`group relative overflow-hidden border px-5 py-5 transition duration-300 [clip-path:polygon(4%_0,96%_0,100%_50%,96%_100%,4%_100%,0_50%)] md:px-9 ${featured ? 'border-auroraViolet/50 bg-gradient-to-r from-auroraViolet/24 via-inkBlue/95 to-fjord/85 shadow-aurora' : 'border-cyanMist/16 bg-gradient-to-r from-midnight/92 via-inkBlue/95 to-fjord/82 hover:border-cyanMist/35'}`}>
+      <div className="absolute inset-0 bg-grid bg-[length:22px_22px] opacity-20" />
+      <div className={`absolute inset-y-0 left-0 w-1 ${featured ? 'bg-auroraViolet' : 'bg-cyanMist/40'}`} />
+      <div className="relative flex gap-4 md:items-center md:gap-6">
+        <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${featured ? 'border-auroraViolet/60 bg-auroraViolet/16 text-auroraViolet' : 'border-cyanMist/30 bg-cyanMist/8 text-cyanMist'}`}>
+          <Icon className="h-6 w-6" />
+        </div>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <h3 className="text-xl font-extrabold uppercase tracking-[0.14em] text-bone md:text-2xl">{t(layer.title)}</h3>
+            <span className="text-xs font-bold uppercase tracking-[0.36em] text-auroraViolet">{t(layer.label)}</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-steel md:text-base">{t(layer.description)}</p>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export function Home() {
   const { locale, t } = useI18n()
@@ -25,12 +100,9 @@ export function Home() {
     <>
       <Hero />
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+        <div className="grid gap-10">
           <SectionHeader eyebrow={t(copy.home.what.eyebrow)} title={t(copy.home.what.title)} description={t(copy.home.what.description)} />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {copy.home.features.map((feature, index) => <FeatureCard key={t(feature.title)} icon={featureIcons[index]} title={t(feature.title)} description={t(feature.description)} />)}
-            <ImageCard image="/assets/hero/fjord-network.svg" eyebrow={t(copy.home.imageCard.eyebrow)} title={t(copy.home.imageCard.title)} />
-          </div>
+          <LayeredPlatform />
         </div>
       </section>
 
