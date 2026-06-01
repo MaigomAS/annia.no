@@ -93,7 +93,9 @@ function PlatformLayer({ layer, icon: Icon, featured = false }: PlatformLayerPro
 export function Home() {
   const { locale, t } = useI18n()
   const challenges = localizedChallenges.map((challenge) => localizeChallenge(challenge, locale))
-  const ecosystemNodes = localizedEcosystemNodes.map((node) => localizeEcosystemNode(node, locale))
+  const ecosystemNodes = localizedEcosystemNodes
+    .filter((node) => node.iconKey !== 'innovation')
+    .map((node) => localizeEcosystemNode(node, locale))
   const partners = localizedPartners.slice(0, 4).map((partner) => localizePartner(partner, locale))
 
   return (
@@ -116,11 +118,20 @@ export function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <SectionHeader eyebrow={t(copy.home.explorer.eyebrow)} title={t(copy.home.explorer.title)} align="center" />
+        <SectionHeader eyebrow={t(copy.home.explorer.eyebrow)} title={t(copy.home.explorer.title)} description={t(copy.home.explorer.description)} align="center" />
         <GlassPanel className="relative mt-10 min-h-[36rem] overflow-hidden p-6">
           <div className="absolute inset-10 rounded-full border border-auroraViolet/10" />
           <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyanMist/10 blur-3xl" />
-          <svg className="absolute inset-0 h-full w-full opacity-50" aria-hidden="true"><line x1="46%" y1="40%" x2="12%" y2="24%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="68%" y2="16%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="78%" y2="62%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="22%" y2="70%" stroke="#B26CFF" strokeWidth="1" /><line x1="46%" y1="40%" x2="46%" y2="82%" stroke="#B26CFF" strokeWidth="1" /></svg>
+          <div className="absolute left-1/2 top-8 z-10 -translate-x-1/2 rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.34em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl">
+            {t(copy.home.explorer.systemLabel)}
+          </div>
+          <svg className="absolute inset-0 h-full w-full opacity-60" aria-hidden="true"><line x1="50%" y1="50%" x2="12%" y2="24%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="68%" y2="16%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="78%" y2="62%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="22%" y2="70%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="46%" y2="82%" stroke="#8AA4FF" strokeWidth="1" /></svg>
+          <div className="absolute left-1/2 top-1/2 z-10 w-[min(78vw,18rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-auroraViolet/45 bg-gradient-to-br from-inkBlue/95 via-midnight/95 to-fjord/90 p-6 text-center shadow-aurora backdrop-blur-xl">
+            <Network className="mx-auto mb-3 h-8 w-8 text-auroraViolet" />
+            <h3 className="text-3xl font-semibold tracking-[-0.05em] text-bone">ANNiA</h3>
+            <p className="mt-2 text-xs font-bold uppercase tracking-[0.26em] text-cyanMist">{t(copy.home.explorer.coreLabel)}</p>
+            <p className="mt-4 text-sm font-semibold text-steel">{t(copy.home.explorer.coreSubLabel)}</p>
+          </div>
           {ecosystemNodes.map((node) => <EcosystemNode key={node.label} node={node} />)}
         </GlassPanel>
       </section>

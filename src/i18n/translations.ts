@@ -241,8 +241,15 @@ export const copy = {
       },
     },
     explorer: {
-      eyebrow: { es: 'Explorador de ecosistema', en: 'Ecosystem Explorer' },
-      title: { es: 'Un mapa vivo de personas, instituciones, territorios, talento, capital e innovación aplicada.', en: 'A living map of people, institutions, territories, talent, capital and applied innovation.' },
+      eyebrow: { es: 'Ecosistema', en: 'Ecosystem' },
+      title: { es: 'Un puente regenerativo entre ecosistemas nórdicos y latinoamericanos.', en: 'A regenerative bridge between Nordic and Latin American ecosystems.' },
+      description: {
+        es: 'ANNiA coordina talento, instituciones, territorios y capital entre Noruega y América Latina para convertir oportunidades compartidas en pilotos, capacidades e impacto duradero.',
+        en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
+      },
+      systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
+      coreLabel: { es: 'Capa de coordinación', en: 'Coordination Layer' },
+      coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
     },
     preview: {
       eyebrow: { es: 'Vista de plataforma', en: 'Platform preview' },
@@ -293,11 +300,14 @@ export const copy = {
   },
   ecosystemPage: {
     eyebrow: { es: 'Ecosistema', en: 'Ecosystem' },
-    title: { es: 'Una iniciativa de infraestructura futura para colaboración estratégica.', en: 'A future infrastructure initiative for strategic collaboration.' },
+    title: { es: 'Un puente regenerativo entre ecosistemas nórdicos y latinoamericanos.', en: 'A regenerative bridge between Nordic and Latin American ecosystems.' },
     description: {
-      es: 'ANNiA organiza inteligencia de ecosistema alrededor de actores, territorios, capacidades, oportunidades y misiones de innovación aplicada.',
-      en: 'ANNiA organizes ecosystem intelligence around actors, territories, capabilities, opportunities and applied innovation missions.',
+      es: 'ANNiA coordina talento, instituciones, territorios y capital entre Noruega y América Latina para convertir oportunidades compartidas en pilotos, capacidades e impacto duradero.',
+      en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
     },
+    systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
+    coreLabel: { es: 'Capa de coordinación', en: 'Coordination Layer' },
+    coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
   },
   insightsPage: {
     eyebrow: { es: 'Podcasts', en: 'Podcasts' },

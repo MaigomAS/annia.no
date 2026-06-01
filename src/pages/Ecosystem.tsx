@@ -25,7 +25,6 @@ const platformSignals = [
 
 export function Ecosystem() {
   const { locale, t } = useI18n()
-  const appliedInnovation = localizeEcosystemNode(localizedEcosystemNodes.find((node) => node.iconKey === 'innovation')!, locale)
   const satelliteNodes = localizedEcosystemNodes
     .filter((node) => node.iconKey !== 'innovation')
     .map((node) => localizeEcosystemNode(node, locale))
@@ -58,6 +57,9 @@ export function Ecosystem() {
         <div className="ecosystem-orbit ecosystem-orbit-a" />
         <div className="ecosystem-orbit ecosystem-orbit-b" />
         <div className="ecosystem-orbit ecosystem-orbit-c" />
+        <div className="absolute left-1/2 top-7 z-20 -translate-x-1/2 rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.34em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl">
+          {t(copy.ecosystemPage.systemLabel)}
+        </div>
 
         <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1200 660" aria-hidden="true">
           <defs>
@@ -116,12 +118,12 @@ export function Ecosystem() {
             <div className="ecosystem-core-face">
               <Network className="mx-auto mb-4 h-10 w-10 text-auroraViolet" />
               <h3 className="text-center text-3xl font-semibold leading-tight tracking-[-0.05em] text-bone sm:text-4xl">
-                {appliedInnovation?.label}
+                ANNiA
               </h3>
-              <p className="mt-3 text-center text-xs font-bold uppercase tracking-[0.22em] text-auroraViolet">
-                {locale === 'es' ? 'Núcleo de coordinación' : 'Coordination core'}
+              <p className="mt-3 text-center text-xs font-bold uppercase tracking-[0.22em] text-cyanMist">
+                {t(copy.ecosystemPage.coreLabel)}
               </p>
-              <p className="mx-auto mt-4 max-w-xs text-center text-sm leading-6 text-steel">{appliedInnovation?.description}</p>
+              <p className="mx-auto mt-4 max-w-xs text-center text-sm font-semibold leading-6 text-steel">{t(copy.ecosystemPage.coreSubLabel)}</p>
             </div>
           </div>
         </div>
