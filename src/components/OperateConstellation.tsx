@@ -5,9 +5,9 @@ import { copy } from '../i18n/translations'
 const cardIcons: LucideIcon[] = [Compass, UsersRound, ShieldCheck]
 const orbitIcons: LucideIcon[] = [Compass, UsersRound, LineChart, Layers3]
 const orbitPositions = [
-  'left-[15%] top-1/2 -translate-y-1/2 lg:left-[25%]',
+  'left-[8%] top-1/2 -translate-y-1/2 md:left-[12%] lg:left-[18%]',
   'left-1/2 top-[9%] -translate-x-1/2',
-  'right-[15%] top-1/2 -translate-y-1/2 lg:right-[25%]',
+  'right-[8%] top-1/2 -translate-y-1/2 md:right-[12%] lg:right-[18%]',
   'bottom-[21rem] left-1/2 -translate-x-1/2 md:bottom-[13.5rem]',
 ]
 
@@ -84,12 +84,12 @@ export function OperateConstellation() {
           {operate.diagram.map((node, index) => {
             const Icon = orbitIcons[index]
             return (
-              <article key={t(node.title)} className={`absolute z-10 max-w-[15rem] ${orbitPositions[index]}`}>
+              <article key={t(node.title)} className={`absolute z-10 max-w-[14rem] ${orbitPositions[index]}`}>
                 <div className="flex items-center gap-4">
                   <div className="operate-node flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-full border border-cyanMist/30 bg-inkBlue/80 shadow-[0_0_38px_rgba(91,168,245,.26)]">
                     <Icon className="h-8 w-8 text-auroraSky" aria-hidden="true" />
                   </div>
-                  <div className={index === 0 ? 'max-sm:hidden lg:-order-1 lg:text-right' : ''}>
+                  <div className={index === 0 ? 'hidden lg:-order-1 lg:block lg:text-right' : index === 2 ? 'hidden lg:block' : ''}>
                     <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-bone">{t(node.title)}</h3>
                     <p className="mt-2 text-sm leading-6 text-steel">{t(node.description)}</p>
                   </div>
