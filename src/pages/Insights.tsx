@@ -13,15 +13,40 @@ type PodcastEpisode = {
 
 const PODCAST_CHANNEL_URL = 'https://www.youtube.com/@ANNiA-Hub'
 const PODCAST_RSS_URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCQ4hR0xXP4OX9h4QRGVIX7Q'
+const SAME_ORIGIN_FEED_URL = '/api/youtube-feed'
 const RSS_PROXY_URLS = [
   `https://api.allorigins.win/raw?url=${encodeURIComponent(PODCAST_RSS_URL)}`,
   `https://r.jina.ai/http://www.youtube.com/feeds/videos.xml?channel_id=UCQ4hR0xXP4OX9h4QRGVIX7Q`,
 ]
-const UPLOADS_PLAYLIST_ID = 'UUQ4hR0xXP4OX9h4QRGVIX7Q'
+const STATIC_FALLBACK_EPISODES: PodcastEpisode[] = [
+  {
+    id: '9E36vFx4bYk',
+    title: 'Ep. 3: Strategic Crisis Management in LATAM: Industry, Culture, and Decision-Making',
+    published: '2026-06-01',
+    link: 'https://www.youtube.com/watch?v=9E36vFx4bYk',
+    thumbnail: 'https://i.ytimg.com/vi/9E36vFx4bYk/hqdefault.jpg',
+  },
+  {
+    id: 'g2LVhXqfBO0',
+    title: 'Ep. 2 – Leading in Complexity: Insights from Systemic Practice',
+    published: '2026-05-01',
+    link: 'https://www.youtube.com/watch?v=g2LVhXqfBO0',
+    thumbnail: 'https://i.ytimg.com/vi/g2LVhXqfBO0/hqdefault.jpg',
+  },
+]
 
 function extractTagValue(entry: string, tagName: string): string {
   const match = entry.match(new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`))
   return match?.[1]?.trim() ?? ''
+}
+
+function decodeXml(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
 }
 
 function parseYoutubeFeed(xml: string): PodcastEpisode[] {
@@ -32,13 +57,50 @@ function parseYoutubeFeed(xml: string): PodcastEpisode[] {
       const videoId = extractTagValue(entry, 'yt:videoId')
       return {
         id: videoId,
-        title: extractTagValue(entry, 'title'),
+        title: decodeXml(extractTagValue(entry, 'title')),
         published: extractTagValue(entry, 'published'),
         link: `https://www.youtube.com/watch?v=${videoId}`,
         thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       }
     })
     .filter((episode) => episode.id && episode.title)
+}
+
+function isPodcastEpisode(value: unknown): value is PodcastEpisode {
+  if (!value || typeof value !== 'object') return false
+  const episode = value as Record<string, unknown>
+  return typeof episode.id === 'string' && typeof episode.title === 'string' && typeof episode.link === 'string' && typeof episode.thumbnail === 'string' && typeof episode.published === 'string'
+}
+
+async function loadPodcastEpisodes(): Promise<PodcastEpisode[]> {
+  try {
+    const response = await fetch(SAME_ORIGIN_FEED_URL)
+    if (response.ok) {
+      const data: unknown = await response.json()
+      if (data && typeof data === 'object' && Array.isArray((data as { episodes?: unknown }).episodes)) {
+        const episodes = (data as { episodes: unknown[] }).episodes.filter(isPodcastEpisode)
+        if (episodes.length > 0) return episodes
+      }
+    }
+  } catch {
+    // Vite dev does not serve Vercel functions; continue with browser fallbacks.
+  }
+
+  for (const url of RSS_PROXY_URLS) {
+    try {
+      const response = await fetch(url)
+      if (!response.ok) continue
+      const xml = await response.text()
+      if (!xml.includes('<entry>')) continue
+
+      const episodes = parseYoutubeFeed(xml)
+      if (episodes.length > 0) return episodes
+    } catch {
+      continue
+    }
+  }
+
+  return STATIC_FALLBACK_EPISODES
 }
 
 export function Insights() {
@@ -53,20 +115,7 @@ export function Insights() {
 
     const loadEpisodes = async () => {
       try {
-        let xml = ''
-        for (const url of RSS_PROXY_URLS) {
-          try {
-            const response = await fetch(url)
-            if (!response.ok) continue
-            xml = await response.text()
-            if (xml.includes('<entry>')) break
-          } catch {
-            continue
-          }
-        }
-
-        if (!xml) throw new Error('Unable to load podcast feed')
-        const items = parseYoutubeFeed(xml).slice(0, 20)
+        const items = (await loadPodcastEpisodes()).slice(0, 20)
 
         if (isMounted) {
           setEpisodes(items)
@@ -74,7 +123,11 @@ export function Insights() {
           setPodcastError(items.length === 0)
         }
       } catch {
-        if (isMounted) setPodcastError(true)
+        if (isMounted) {
+          setEpisodes(STATIC_FALLBACK_EPISODES)
+          setSelectedEpisode(STATIC_FALLBACK_EPISODES[0] ?? null)
+          setPodcastError(false)
+        }
       } finally {
         if (isMounted) setIsLoadingPodcasts(false)
       }
@@ -94,7 +147,7 @@ export function Insights() {
             latest: 'Más recientes',
             seeAll: 'Ir al canal',
             loading: 'Cargando episodios…',
-            empty: 'No pudimos cargar el listado automático. Puedes reproducir el canal aquí o abrir YouTube.',
+            empty: 'No pudimos sincronizar el listado automático. Te dejamos los episodios disponibles y el acceso al canal.',
             playOnYoutube: 'Reproducir en YouTube',
             chooseEpisode: 'Selecciona un episodio para previsualizarlo.',
           }
@@ -102,7 +155,7 @@ export function Insights() {
             latest: 'Latest episodes',
             seeAll: 'Open channel',
             loading: 'Loading episodes…',
-            empty: 'We could not load the automatic feed. You can still play the channel stream here or open YouTube.',
+            empty: 'We could not sync the automatic feed. Here are the available episodes and the channel link.',
             playOnYoutube: 'Play on YouTube',
             chooseEpisode: 'Select an episode to preview it.',
           },
@@ -120,15 +173,6 @@ export function Insights() {
         {!isLoadingPodcasts && podcastError && (
           <div className="grid gap-4">
             <p className="text-sm text-steel">{text.empty}</p>
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-black">
-              <iframe
-                title="ANNIA Hub uploads"
-                src={`https://www.youtube.com/embed/videoseries?list=${UPLOADS_PLAYLIST_ID}`}
-                className="aspect-video w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
             <a href={PODCAST_CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex w-fit rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-bone hover:border-cyanMist/70">
               {text.seeAll}
             </a>
