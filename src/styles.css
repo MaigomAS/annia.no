@@ -256,6 +256,7 @@ textarea {
     }
   }
 
+
   .ecosystem-icon {
     display: flex;
     height: 5rem;
@@ -278,6 +279,8 @@ textarea {
   }
 
   .ecosystem-core {
+    position: relative;
+    z-index: 1;
     margin: 1.5rem auto 0;
     max-width: 28rem;
     border-radius: 3rem;
@@ -311,6 +314,62 @@ textarea {
       radial-gradient(circle at 50% 10%, rgba(111, 214, 255, 0.12), transparent 34%),
       linear-gradient(145deg, rgba(10, 20, 45, 0.94), rgba(5, 13, 30, 0.94));
     padding: 2.25rem;
+  }
+
+  @media (max-width: 1023px) {
+    .ecosystem-grid {
+      opacity: 0.22;
+      mask-image: linear-gradient(180deg, transparent, black 12%, black 88%, transparent);
+    }
+
+    .ecosystem-wave {
+      height: 12rem;
+      opacity: 0.34;
+    }
+
+    .ecosystem-orbit {
+      left: 50%;
+      top: 50%;
+      opacity: 0.28;
+    }
+
+    .ecosystem-orbit-a {
+      width: min(44rem, 138%);
+      height: 18rem;
+    }
+
+    .ecosystem-orbit-b {
+      width: min(33rem, 106%);
+      height: 14rem;
+    }
+
+    .ecosystem-orbit-c {
+      width: min(38rem, 120%);
+      height: 16rem;
+    }
+
+    .ecosystem-icon {
+      height: 4rem;
+      width: 4rem;
+      border-radius: 1.25rem;
+    }
+
+    .ecosystem-core {
+      order: -1;
+      margin-top: 0;
+      max-width: 100%;
+      border-radius: 2rem;
+    }
+
+    .ecosystem-core::before,
+    .ecosystem-core::after {
+      display: none;
+    }
+
+    .ecosystem-core-face {
+      border-radius: 2rem;
+      padding: 1.5rem;
+    }
   }
 
   .ecosystem-dash {

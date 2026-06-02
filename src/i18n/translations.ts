@@ -520,7 +520,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
 
 export const localizedEcosystemNodes: LocalizedEcosystemNode[] = [
   { label: { es: 'Personas', en: 'People' }, description: { es: 'Fundadores, operadores, investigadores y líderes cívicos.', en: 'Founders, operators, researchers and civic leaders.' }, iconKey: 'people', x: '12%', y: '24%' },
-  { label: { es: 'Instituciones', en: 'Institutions' }, description: { es: 'Organismos públicos, universidades y organizaciones ancla.', en: 'Public bodies, universities and anchor organizations.' }, iconKey: 'institutions', x: '68%', y: '16%' },
+  { label: { es: 'Instituciones', en: 'Institutions' }, description: { es: 'Organismos públicos, universidades y organizaciones ancla.', en: 'Public bodies, universities and anchor organizations.' }, iconKey: 'institutions', x: '68%', y: '26%' },
   { label: { es: 'Territorios', en: 'Territories' }, description: { es: 'Regiones y lugares con agendas concretas de transición.', en: 'Regions and places with concrete transition agendas.' }, iconKey: 'territories', x: '78%', y: '62%' },
   { label: { es: 'Talento', en: 'Talent' }, description: { es: 'Talento internacional activado alrededor de misiones reales.', en: 'International talent activated around real missions.' }, iconKey: 'talent', x: '22%', y: '70%' },
   { label: { es: 'Capital', en: 'Capital' }, description: { es: 'Financiación, compras y rutas de inversión.', en: 'Funding, procurement and investment pathways.' }, iconKey: 'capital', x: '46%', y: '82%' },
