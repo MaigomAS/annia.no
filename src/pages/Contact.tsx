@@ -90,12 +90,15 @@ export function Contact() {
   const [formStartedAt, setFormStartedAt] = useState(() => Date.now())
   const [status, setStatus] = useState<FormStatus>('idle')
   const [feedback, setFeedback] = useState('')
+  const defaultWhatsappMessage = useMemo(() => locale === 'en'
+    ? 'Hi, I am coming from the ANNiA contact page and would like to talk with the team.'
+    : 'Hola, vengo desde la página de contacto de ANNiA y quiero conversar con el equipo.', [locale])
+  const [isWhatsappComposerOpen, setIsWhatsappComposerOpen] = useState(false)
+  const [whatsappDrafts, setWhatsappDrafts] = useState<Record<string, string>>({})
 
   const selectedIntent = intentOptions.includes(form.intent) ? form.intent : intentOptions[0] ?? ''
-  const whatsappMessage = locale === 'en'
-    ? 'Hi, I am coming from the ANNiA contact page and would like to talk with the team.'
-    : 'Hola, vengo desde la página de contacto de ANNiA y quiero conversar con el equipo.'
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappDraft = whatsappDrafts[locale] ?? defaultWhatsappMessage
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappDraft)}`
 
   const updateField = (field: keyof ContactFormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -218,15 +221,53 @@ export function Contact() {
           </div>
 
           <div className="grid gap-3 lg:min-w-[34rem]">
-            <a
+            <button
               className="inline-flex items-center justify-center gap-2 rounded-full border border-cyanMist/40 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight shadow-glow transition hover:-translate-y-0.5 hover:bg-[position:100%_50%]"
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
+              type="button"
+              aria-expanded={isWhatsappComposerOpen}
+              onClick={() => setIsWhatsappComposerOpen((isOpen) => !isOpen)}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {t(copy.contactPage.whatsappCta)}
-            </a>
+            </button>
+
+            {isWhatsappComposerOpen && (
+              <div className="rounded-[1.75rem] border border-cyanMist/20 bg-midnight/70 p-4 shadow-panel">
+                <div className="mb-4 flex items-start gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-aurora-action text-midnight">
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-bone">{t(copy.contactPage.whatsappPanelTitle)}</p>
+                    <p className="text-xs text-cyanMist/80">{t(copy.contactPage.whatsappPanelStatus)}</p>
+                  </div>
+                </div>
+                <div className="mb-4 max-w-[85%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/10 px-4 py-3 text-sm leading-6 text-bone">
+                  {t(copy.contactPage.whatsappPanelIntro)}
+                </div>
+                <label className="grid gap-2 text-sm text-bone">
+                  {t(copy.contactPage.whatsappInputLabel)}
+                  <textarea
+                    className="min-h-28 rounded-2xl border border-white/10 bg-slateNordic/30 px-4 py-3 text-bone outline-none transition focus:border-auroraViolet"
+                    value={whatsappDraft}
+                    onChange={(event) => setWhatsappDrafts((drafts) => ({ ...drafts, [locale]: event.target.value }))}
+                  />
+                </label>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <a
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-cyanMist/40 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight transition hover:bg-[position:100%_50%]"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    {t(copy.contactPage.whatsappSend)}
+                  </a>
+                  <p className="text-xs leading-5 text-steel">{t(copy.contactPage.whatsappPrivacy)}</p>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 className="min-w-0 flex-1 rounded-full border border-white/10 bg-slateNordic/20 px-4 py-3 text-bone outline-none transition focus:border-auroraViolet"

@@ -342,8 +342,20 @@ export const copy = {
       es: 'Habla con el equipo de ANNiA por WhatsApp si quieres una respuesta rápida, o deja tu correo para recibir novedades, eventos y oportunidades del ecosistema.',
       en: 'Talk to the ANNiA team on WhatsApp if you want a quick response, or leave your email to receive ecosystem news, events and opportunities.',
     },
-    whatsappCta: { es: 'Conversar por WhatsApp', en: 'Chat on WhatsApp' },
-    whatsappNote: { es: 'Mensaje prellenado: vengo desde la web de ANNiA.', en: 'Prefilled message: I am coming from the ANNiA website.' },
+    whatsappCta: { es: 'Abrir chat ANNïA', en: 'Open ANNiA chat' },
+    whatsappNote: { es: 'Primero escribe aquí; al enviar abrimos WhatsApp con el contexto listo.', en: 'Write here first; when you send, we open WhatsApp with the context ready.' },
+    whatsappPanelTitle: { es: 'ANNïA Concierge', en: 'ANNïA Concierge' },
+    whatsappPanelStatus: { es: 'Canal directo · WhatsApp Business', en: 'Direct channel · WhatsApp Business' },
+    whatsappPanelIntro: {
+      es: 'Cuéntanos en una línea qué buscas y lo convertimos en un mensaje listo para el equipo.',
+      en: 'Tell us in one line what you need and we turn it into a ready message for the team.',
+    },
+    whatsappInputLabel: { es: 'Mensaje para iniciar la conversación', en: 'Message to start the conversation' },
+    whatsappSend: { es: 'Enviar por WhatsApp', en: 'Send on WhatsApp' },
+    whatsappPrivacy: {
+      es: 'La conversación final ocurre en WhatsApp; este paso solo prepara el mensaje dentro de ANNïA.',
+      en: 'The final conversation happens on WhatsApp; this step only prepares the message inside ANNiA.',
+    },
     emailPlaceholder: { es: 'Dirección de correo', en: 'Email address' },
     subscribe: { es: 'Recibir actualizaciones', en: 'Receive updates' },
     options: [
