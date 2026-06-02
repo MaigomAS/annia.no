@@ -106,7 +106,7 @@ function BrandMark() {
                 <img src={brandLogoSources[sourceIndex]} alt="ANNiA logo" className="h-[min(52vw,20rem)] w-[min(52vw,20rem)] object-contain" />
               )}
             </div>
-            <p className="annia-logo-signal mt-8 text-center text-xs font-semibold uppercase tracking-[0.38em] text-auroraSky sm:text-sm">
+            <p className="annia-logo-signal mt-8 text-center text-xs font-semibold tracking-[0.38em] text-auroraSky sm:text-sm">
               ANNiA is happening
             </p>
           </div>
