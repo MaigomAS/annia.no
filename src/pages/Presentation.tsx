@@ -150,22 +150,49 @@ function MiniCard({ card }: { card: Card }) {
 
 function OperatingLayerVisual() {
   const { locale } = useI18n()
-  const nodes = locale === 'es' ? ['Reto', 'Capacidades', 'Talento', 'Capital', 'Piloto', 'Decisión'] : ['Challenge', 'Capabilities', 'Talent', 'Capital', 'Pilot', 'Decision']
+  const nodes = (locale === 'es'
+    ? [
+        { label: 'Reto', x: 16, y: 22 },
+        { label: 'Capacidades', x: 82, y: 24 },
+        { label: 'Talento', x: 18, y: 78 },
+        { label: 'Capital', x: 82, y: 76 },
+        { label: 'Piloto', x: 50, y: 13 },
+        { label: 'Decisión', x: 50, y: 88 },
+      ]
+    : [
+        { label: 'Challenge', x: 16, y: 22 },
+        { label: 'Capabilities', x: 82, y: 24 },
+        { label: 'Talent', x: 18, y: 78 },
+        { label: 'Capital', x: 82, y: 76 },
+        { label: 'Pilot', x: 50, y: 13 },
+        { label: 'Decision', x: 50, y: 88 },
+      ])
 
   return (
     <div className="relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-white/10 bg-midnight/45 p-6">
       <div className="absolute inset-0 bg-grid bg-[length:26px_26px] opacity-20" />
+      <svg className="absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="annia-presentation-line" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor="#6FD6FF" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#B26CFF" stopOpacity="0.6" />
+          </linearGradient>
+        </defs>
+        {nodes.map((node) => <line key={node.label} x1="50" y1="50" x2={node.x} y2={node.y} stroke="url(#annia-presentation-line)" strokeWidth="0.35" />)}
+      </svg>
       <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-auroraViolet/45 bg-auroraViolet/15 shadow-aurora" />
-      <div className="relative z-10 grid h-full place-items-center">
-        <div className="rounded-[1.4rem] border border-cyanMist/35 bg-fjord/80 px-7 py-5 text-center shadow-aurora">
-          <Network className="mx-auto h-8 w-8 text-cyanMist" />
-          <p className="mt-3 text-2xl font-semibold text-bone">ANNiA</p>
-          <p className="mt-1 text-xs font-bold uppercase tracking-[0.24em] text-auroraViolet">Operating layer</p>
-        </div>
+      <div className="absolute left-1/2 top-1/2 z-10 w-[min(72%,19rem)] -translate-x-1/2 -translate-y-1/2 rounded-[1.4rem] border border-cyanMist/35 bg-fjord/90 px-7 py-5 text-center shadow-aurora backdrop-blur-xl">
+        <Network className="mx-auto h-8 w-8 text-cyanMist" />
+        <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-bone">ANNiA</p>
+        <p className="mt-2 text-xs font-bold uppercase tracking-[0.24em] text-auroraViolet">Operating layer</p>
       </div>
-      {nodes.map((node, nodeIndex) => (
-        <div key={node} className={`absolute rounded-full border border-white/10 bg-white/[0.07] px-4 py-2 text-xs font-semibold text-arctic ${['left-6 top-8', 'right-6 top-12', 'left-8 bottom-14', 'right-8 bottom-14', 'left-1/2 top-8 -translate-x-1/2', 'left-1/2 bottom-8 -translate-x-1/2'][nodeIndex]}`}>
-          {node}
+      {nodes.map((node) => (
+        <div
+          key={node.label}
+          className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/12 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-arctic backdrop-blur-md"
+          style={{ left: `${node.x}%`, top: `${node.y}%` }}
+        >
+          {node.label}
         </div>
       ))}
     </div>
