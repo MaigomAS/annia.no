@@ -324,8 +324,8 @@ export const copy = {
     eyebrow: { es: 'Contacto', en: 'Contact' },
     title: { es: 'Aplica, envía o únete a la red.', en: 'Apply, submit or join the network.' },
     description: {
-      es: 'Usa esta interfaz estática para expresar interés. Los flujos backend para cuentas, envíos, tableros y matchmaking quedan preparados como trabajo futuro de plataforma.',
-      en: 'Use this static interface to express interest. Backend workflows for accounts, submissions, dashboards and matchmaking are prepared as future platform work.',
+      es: 'Usa este formulario para expresar interés. Recibiremos tu mensaje en info@annia.no y te enviaremos una confirmación automática.',
+      en: 'Use this form to express interest. We will receive your message at info@annia.no and send you an automatic confirmation.',
     },
     name: { es: 'Nombre', en: 'Name' },
     namePlaceholder: { es: 'Tu nombre', en: 'Your name' },
@@ -337,6 +337,19 @@ export const copy = {
       en: 'Tell us about the strategic context, challenge or collaboration interest.',
     },
     send: { es: 'Enviar interés', en: 'Send interest' },
+    sending: { es: 'Enviando…', en: 'Sending…' },
+    successWithConfirmation: {
+      es: 'Gracias. Tu mensaje fue enviado y también te mandamos una confirmación por correo. Te contestaremos en breve.',
+      en: 'Thank you. Your message was sent and we also emailed you a confirmation. We will reply shortly.',
+    },
+    successNoConfirmation: {
+      es: 'Gracias. Tu mensaje fue enviado a ANNiA. No pudimos confirmar el envío automático a tu correo, pero te contestaremos en breve.',
+      en: 'Thank you. Your message was sent to ANNiA. We could not confirm the automatic email to you, but we will reply shortly.',
+    },
+    error: {
+      es: 'No se pudo enviar el mensaje. Por favor intenta de nuevo o escríbenos a info@annia.no.',
+      en: 'Could not send the message. Please try again or email us at info@annia.no.',
+    },
     newsletter: { es: 'Newsletter y actualizaciones ejecutivas', en: 'Newsletter and executive updates' },
     emailPlaceholder: { es: 'Dirección de correo', en: 'Email address' },
     subscribe: { es: 'Suscribirse', en: 'Subscribe' },
