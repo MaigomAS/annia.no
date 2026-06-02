@@ -119,14 +119,14 @@ export function Home() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <SectionHeader eyebrow={t(copy.home.explorer.eyebrow)} title={t(copy.home.explorer.title)} description={t(copy.home.explorer.description)} align="center" />
-        <GlassPanel className="relative mt-10 min-h-[36rem] overflow-hidden p-6">
+        <GlassPanel className="relative mt-10 grid gap-5 overflow-hidden p-5 sm:p-6 lg:min-h-[36rem] lg:block">
           <div className="absolute inset-10 rounded-full border border-auroraViolet/10" />
           <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyanMist/10 blur-3xl" />
-          <div className="absolute left-1/2 top-8 z-10 -translate-x-1/2 rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.34em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl">
+          <div className="relative z-30 mx-auto w-fit rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.26em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl sm:tracking-[0.34em] lg:absolute lg:left-1/2 lg:top-8 lg:-translate-x-1/2">
             {t(copy.home.explorer.systemLabel)}
           </div>
-          <svg className="absolute inset-0 h-full w-full opacity-60" aria-hidden="true"><line x1="50%" y1="50%" x2="12%" y2="24%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="68%" y2="16%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="78%" y2="62%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="22%" y2="70%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="46%" y2="82%" stroke="#8AA4FF" strokeWidth="1" /></svg>
-          <div className="absolute left-1/2 top-1/2 z-10 w-[min(78vw,18rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-auroraViolet/45 bg-gradient-to-br from-inkBlue/95 via-midnight/95 to-fjord/90 p-6 text-center shadow-aurora backdrop-blur-xl">
+          <svg className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-60 lg:block" aria-hidden="true"><line x1="50%" y1="50%" x2="12%" y2="24%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="68%" y2="26%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="78%" y2="62%" stroke="#6FD6FF" strokeWidth="1" /><line x1="50%" y1="50%" x2="22%" y2="70%" stroke="#B26CFF" strokeWidth="1" /><line x1="50%" y1="50%" x2="46%" y2="82%" stroke="#8AA4FF" strokeWidth="1" /></svg>
+          <div className="relative z-20 mx-auto w-full max-w-[18rem] rounded-[2rem] border border-auroraViolet/45 bg-gradient-to-br from-inkBlue/95 via-midnight/95 to-fjord/90 p-6 text-center shadow-aurora backdrop-blur-xl lg:absolute lg:left-1/2 lg:top-1/2 lg:w-[min(78vw,18rem)] lg:-translate-x-1/2 lg:-translate-y-1/2">
             <Network className="mx-auto mb-3 h-8 w-8 text-auroraViolet" />
             <h3 className="text-3xl font-semibold tracking-[-0.05em] text-bone">ANNiA</h3>
             <p className="mt-2 text-xs font-bold uppercase tracking-[0.26em] text-cyanMist">{t(copy.home.explorer.coreLabel)}</p>

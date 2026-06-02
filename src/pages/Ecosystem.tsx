@@ -57,7 +57,7 @@ export function Ecosystem() {
         <div className="ecosystem-orbit ecosystem-orbit-a" />
         <div className="ecosystem-orbit ecosystem-orbit-b" />
         <div className="ecosystem-orbit ecosystem-orbit-c" />
-        <div className="absolute left-1/2 top-7 z-20 -translate-x-1/2 rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.34em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl">
+        <div className="relative z-30 mx-auto w-fit rounded-full border border-cyanMist/20 bg-midnight/70 px-4 py-2 text-center text-[0.64rem] font-bold uppercase tracking-[0.26em] text-cyanMist/90 shadow-[0_0_28px_rgba(91,168,245,.14)] backdrop-blur-xl sm:tracking-[0.34em] lg:absolute lg:left-1/2 lg:top-7 lg:-translate-x-1/2">
           {t(copy.ecosystemPage.systemLabel)}
         </div>
 
@@ -83,17 +83,17 @@ export function Ecosystem() {
           </defs>
           <path className="ecosystem-dash" d="M58 245 C250 240 292 285 430 330" stroke="url(#ecosystemLineViolet)" strokeWidth="2" fill="none" />
           <path className="ecosystem-dash ecosystem-delay" d="M165 550 C280 440 340 430 520 410" stroke="url(#ecosystemLineViolet)" strokeWidth="2" fill="none" />
-          <path className="ecosystem-dash" d="M595 326 C710 245 750 165 900 120" stroke="url(#ecosystemLineBlue)" strokeWidth="2" fill="none" />
+          <path className="ecosystem-dash" d="M595 326 C700 260 750 190 820 172" stroke="url(#ecosystemLineBlue)" strokeWidth="2" fill="none" />
           <path className="ecosystem-dash ecosystem-delay" d="M600 360 C770 430 860 405 1045 385" stroke="url(#ecosystemLineBlue)" strokeWidth="2" fill="none" />
           <path className="ecosystem-dash" d="M560 432 C560 510 578 560 606 628" stroke="url(#ecosystemLineBlue)" strokeWidth="2" fill="none" />
           <circle className="ecosystem-spark" cx="430" cy="330" r="5" fill="#B26CFF" filter="url(#ecosystemGlow)" />
           <circle className="ecosystem-spark ecosystem-delay" cx="520" cy="410" r="5" fill="#D77BFF" filter="url(#ecosystemGlow)" />
-          <circle className="ecosystem-spark" cx="900" cy="120" r="5" fill="#6FD6FF" filter="url(#ecosystemGlow)" />
+          <circle className="ecosystem-spark" cx="820" cy="172" r="5" fill="#6FD6FF" filter="url(#ecosystemGlow)" />
           <circle className="ecosystem-spark ecosystem-delay" cx="1045" cy="385" r="5" fill="#5BA8F5" filter="url(#ecosystemGlow)" />
           <circle className="ecosystem-spark" cx="606" cy="628" r="5" fill="#8AA4FF" filter="url(#ecosystemGlow)" />
         </svg>
 
-        <div className="relative z-10 mx-auto grid max-w-5xl gap-5 lg:block lg:min-h-[37rem]">
+        <div className="relative z-10 mx-auto mt-6 grid max-w-5xl gap-5 lg:mt-0 lg:block lg:min-h-[37rem]">
           {satelliteNodes.map((node, index) => {
             const Icon = node.icon
             const isCool = index === 1 || index === 2
