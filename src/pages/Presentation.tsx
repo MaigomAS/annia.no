@@ -137,10 +137,10 @@ function MiniCard({ card }: { card: Card }) {
   const Icon = card.icon
 
   return (
-    <article className="group rounded-[1.25rem] border border-cyanMist/20 bg-white/[0.07] p-4 shadow-[0_18px_55px_rgba(3,9,20,0.22)] transition duration-300 hover:-translate-y-1 hover:border-auroraViolet/55 hover:bg-auroraViolet/12">
-      <Icon className="h-6 w-6 text-auroraSky transition group-hover:text-auroraViolet" />
-      <h3 className="mt-4 text-base font-semibold text-bone">{t(card.title)}</h3>
-      <p className="mt-2 text-sm font-medium leading-6 text-arctic/85">{t(card.description)}</p>
+    <article className="group rounded-[1.25rem] border border-cyanMist/20 bg-white/[0.07] p-4 shadow-[0_18px_55px_rgba(3,9,20,0.22)] transition duration-300 hover:-translate-y-1 hover:border-cyanMist/70 hover:bg-slateNordic/55 hover:shadow-[0_22px_70px_rgba(91,168,245,0.2)]">
+      <Icon className="h-6 w-6 text-auroraSky transition group-hover:text-cyanMist" />
+      <h3 className="mt-4 text-base font-semibold text-bone transition group-hover:text-white">{t(card.title)}</h3>
+      <p className="mt-2 text-sm font-medium leading-6 text-arctic/85 transition group-hover:text-arctic">{t(card.description)}</p>
     </article>
   )
 }
