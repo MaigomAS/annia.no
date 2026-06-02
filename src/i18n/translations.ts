@@ -337,9 +337,20 @@ export const copy = {
       en: 'Tell us about the strategic context, challenge or collaboration interest.',
     },
     send: { es: 'Enviar interés', en: 'Send interest' },
-    newsletter: { es: 'Newsletter y actualizaciones ejecutivas', en: 'Newsletter and executive updates' },
+    newsletter: { es: 'Canal directo con ANNïA', en: 'Direct channel with ANNiA' },
+    newsletterDescription: {
+      es: 'Para una respuesta rápida, abrimos WhatsApp con un mensaje identificado desde esta página. Las novedades ejecutivas las gestionamos desde el contacto principal.',
+      en: 'For a quick response, we open WhatsApp with a message identified from this page. Executive updates are handled through the main contact form.',
+    },
+    whatsappCta: { es: 'Iniciar conversación', en: 'Start conversation' },
+    whatsappNote: { es: 'Abre WhatsApp solo al confirmar; no usamos widgets externos dentro de la página.', en: 'Opens WhatsApp only when confirmed; we do not load external widgets inside the page.' },
+    whatsappPanelTitle: { es: 'Mensaje listo', en: 'Message ready' },
+    whatsappPanelIntro: {
+      es: 'Hola, vengo desde contacto de ANNïA y quiero conversar con el equipo.',
+      en: 'Hi, I am coming from ANNiA contact and would like to talk with the team.',
+    },
     emailPlaceholder: { es: 'Dirección de correo', en: 'Email address' },
-    subscribe: { es: 'Suscribirse', en: 'Subscribe' },
+    subscribe: { es: 'Recibir actualizaciones', en: 'Receive updates' },
     options: [
       { es: 'Aplicar como aliado', en: 'Apply as a partner' },
       { es: 'Enviar un reto', en: 'Submit a challenge' },
