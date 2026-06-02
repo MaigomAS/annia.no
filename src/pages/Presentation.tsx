@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type TouchEvent } from 'react'
 import { ArrowLeft, ArrowRight, Boxes, Building2, CheckCircle2, Factory, Fish, Gauge, Hammer, Handshake, Landmark, Map, Mountain, Network, PackageCheck, Route, ShieldCheck, Target, TimerReset, Users, Zap, type LucideIcon } from 'lucide-react'
 import { CTAButton } from '../components/CTAButton'
 import { GlassPanel } from '../components/GlassPanel'
@@ -18,6 +18,8 @@ const copy = {
     next: { es: 'Siguiente', en: 'Next' },
     finish: { es: 'Empezar conversación', en: 'Start the conversation' },
     progress: { es: 'Diapositiva', en: 'Slide' },
+    navigationHint: { es: 'Desliza horizontalmente o usa Siguiente / Anterior', en: 'Swipe horizontally or use Next / Previous' },
+    readingCue: { es: 'Idea clave', en: 'Key idea' },
   },
   slides: [
     {
@@ -130,20 +132,15 @@ const startCards: Card[] = [
   { title: { es: '3. Entrada', en: '3. Entry point' }, description: { es: 'Sprint, validación, mapa o piloto.', en: 'Sprint, validation, map or pilot.' }, icon: ArrowRight },
 ]
 
-const slideLabels = {
-  es: ['Problema', 'Core', 'Empezar', 'Automotriz', 'Replicable', 'Valor híbrido', 'Siguiente paso'],
-  en: ['Problem', 'Core', 'Start', 'Automotive', 'Replicable', 'Hybrid value', 'Next step'],
-}
-
 function MiniCard({ card }: { card: Card }) {
   const { t } = useI18n()
   const Icon = card.icon
 
   return (
-    <article className="group rounded-[1.25rem] border border-white/10 bg-white/[0.045] p-4 transition duration-300 hover:-translate-y-1 hover:border-auroraViolet/50 hover:bg-auroraViolet/10">
-      <Icon className="h-6 w-6 text-cyanMist transition group-hover:text-auroraViolet" />
-      <h3 className="mt-4 text-base font-semibold text-bone">{t(card.title)}</h3>
-      <p className="mt-2 text-sm leading-6 text-steel">{t(card.description)}</p>
+    <article className="group rounded-[1.25rem] border border-cyanMist/20 bg-white/[0.07] p-4 shadow-[0_18px_55px_rgba(3,9,20,0.22)] transition duration-300 hover:-translate-y-1 hover:border-cyanMist/70 hover:bg-slateNordic/55 hover:shadow-[0_22px_70px_rgba(91,168,245,0.2)]">
+      <Icon className="h-6 w-6 text-auroraSky transition group-hover:text-cyanMist" />
+      <h3 className="mt-4 text-base font-semibold text-bone transition group-hover:text-white">{t(card.title)}</h3>
+      <p className="mt-2 text-sm font-medium leading-6 text-arctic/85 transition group-hover:text-arctic">{t(card.description)}</p>
     </article>
   )
 }
@@ -211,14 +208,28 @@ function SlideVisual({ index }: { index: number }) {
 }
 
 export function Presentation() {
-  const { locale, t } = useI18n()
+  const { t } = useI18n()
   const [active, setActive] = useState(0)
+  const touchStartX = useRef<number | null>(null)
   const slide = copy.slides[active]
   const isLast = active === copy.slides.length - 1
   const progress = `${active + 1}/${copy.slides.length}`
 
   const goNext = () => setActive((current) => Math.min(current + 1, copy.slides.length - 1))
   const goPrevious = () => setActive((current) => Math.max(current - 1, 0))
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null
+  }
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return
+
+    const deltaX = touchStartX.current - (event.changedTouches[0]?.clientX ?? touchStartX.current)
+    touchStartX.current = null
+
+    if (Math.abs(deltaX) < 48) return
+    if (deltaX > 0) goNext()
+    else goPrevious()
+  }
 
   return (
     <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden px-5 py-8 lg:px-8 lg:py-12">
@@ -243,15 +254,18 @@ export function Presentation() {
           </div>
         </div>
 
-        <GlassPanel className="relative overflow-hidden p-6 md:p-8 lg:p-10">
+        <GlassPanel className="relative overflow-hidden p-6 md:p-8 lg:p-10" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           <div className="absolute inset-0 bg-grid bg-[length:28px_28px] opacity-15" />
           <div className="relative grid min-h-[34rem] gap-8 lg:grid-cols-[.92fr_1.08fr] lg:items-center">
             <div className="flex h-full flex-col justify-between gap-8">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.34em] text-cyanMist">{t(slide.eyebrow)}</p>
                 <h1 className="mt-5 text-4xl font-semibold tracking-[-0.05em] text-bone md:text-6xl">{t(slide.title)}</h1>
-                <p className="mt-6 max-w-3xl text-base leading-8 text-steel md:text-lg">{t(slide.description)}</p>
-                <div className="mt-7 rounded-[1.35rem] border border-auroraViolet/35 bg-auroraViolet/10 p-5 text-base font-semibold leading-8 text-arctic">
+                <div className="mt-6 max-w-3xl rounded-[1.5rem] border border-cyanMist/25 bg-midnight/30 p-5 shadow-[0_18px_60px_rgba(91,168,245,0.08)]">
+                  <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-auroraSky">{t(copy.controls.readingCue)}</p>
+                  <p className="mt-3 text-base font-medium leading-8 text-arctic md:text-lg">{t(slide.description)}</p>
+                </div>
+                <div className="mt-5 rounded-[1.35rem] border border-auroraViolet/50 bg-auroraViolet/15 p-5 text-base font-bold leading-8 text-bone shadow-aurora">
                   {t(slide.insight)}
                 </div>
               </div>
@@ -285,12 +299,13 @@ export function Presentation() {
           </div>
         </GlassPanel>
 
-        <div className="flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-steel">
-          {slideLabels[locale].map((label, index) => (
-            <button key={label} type="button" onClick={() => setActive(index)} className={`rounded-full border px-3 py-2 transition ${active === index ? 'border-cyanMist/45 bg-cyanMist/10 text-cyanMist' : 'border-white/10 bg-white/[0.03] hover:border-auroraViolet/40 hover:text-bone'}`}>
-              {label}
-            </button>
-          ))}
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[1.25rem] border border-white/10 bg-white/[0.035] px-4 py-3 text-center sm:flex-row sm:justify-between">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-arctic/85">{t(copy.controls.navigationHint)}</p>
+          <div className="flex items-center gap-2" aria-hidden="true">
+            {copy.slides.map((item, index) => (
+              <span key={t(item.eyebrow)} className={`h-1.5 rounded-full transition-all ${active === index ? 'w-8 bg-auroraSky shadow-[0_0_18px_rgba(111,214,255,0.7)]' : 'w-1.5 bg-white/25'}`} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
