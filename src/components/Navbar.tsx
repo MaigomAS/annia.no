@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { NavLink } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
 import { copy, navigation } from '../i18n/translations'
@@ -14,29 +15,105 @@ const brandLogoSources = [
 function BrandMark() {
   const [sourceIndex, setSourceIndex] = useState(0)
   const [showFallback, setShowFallback] = useState(false)
+  const [showLogoMoment, setShowLogoMoment] = useState(false)
+
+  useEffect(() => {
+    if (!showLogoMoment) {
+      return undefined
+    }
+
+    const closeTimer = window.setTimeout(() => setShowLogoMoment(false), 3200)
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowLogoMoment(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleEscape)
+
+    return () => {
+      window.clearTimeout(closeTimer)
+      window.removeEventListener('keydown', handleEscape)
+    }
+  }, [showLogoMoment])
+
+  const openLogoMoment = (event: ReactMouseEvent | ReactKeyboardEvent) => {
+    event.preventDefault()
+    event.stopPropagation()
+    setShowLogoMoment(true)
+  }
 
   return (
-    <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora">
-      {showFallback ? (
-        'A'
-      ) : (
-        <img
-          src={brandLogoSources[sourceIndex]}
-          alt=""
-          className="h-8 w-8 object-contain"
-          onError={() => {
-            const nextIndex = sourceIndex + 1
+    <>
+      <span
+        className="group flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora transition duration-300 hover:scale-105 hover:border-auroraSky/70 hover:shadow-[0_0_34px_rgba(178,108,255,0.52)] focus:outline-none focus:ring-2 focus:ring-auroraSky/70"
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label="Expand ANNiA logo"
+        onClick={openLogoMoment}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            openLogoMoment(event)
+          }
+        }}
+      >
+        {showFallback ? (
+          'A'
+        ) : (
+          <img
+            src={brandLogoSources[sourceIndex]}
+            alt=""
+            className="h-8 w-8 object-contain transition duration-300 group-hover:scale-110"
+            onError={() => {
+              const nextIndex = sourceIndex + 1
 
-            if (nextIndex < brandLogoSources.length) {
-              setSourceIndex(nextIndex)
-              return
-            }
+              if (nextIndex < brandLogoSources.length) {
+                setSourceIndex(nextIndex)
+                return
+              }
 
-            setShowFallback(true)
+              setShowFallback(true)
+            }}
+          />
+        )}
+      </span>
+      {showLogoMoment ? createPortal(
+        <div
+          className="annia-logo-moment fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-midnight/88 px-6 backdrop-blur-xl"
+          role="dialog"
+          aria-modal="true"
+          aria-label="ANNiA logo signal"
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            setShowLogoMoment(false)
           }}
-        />
-      )}
-    </span>
+        >
+          <div className="annia-logo-field" aria-hidden="true">
+            <span className="annia-logo-node annia-logo-node-a" />
+            <span className="annia-logo-node annia-logo-node-b" />
+            <span className="annia-logo-node annia-logo-node-c" />
+            <span className="annia-logo-node annia-logo-node-d" />
+          </div>
+          <div className="relative flex flex-col items-center" onClick={(event) => event.stopPropagation()}>
+            <div className="annia-logo-orbit annia-logo-orbit-outer" aria-hidden="true" />
+            <div className="annia-logo-orbit annia-logo-orbit-inner" aria-hidden="true" />
+            <div className="annia-logo-core">
+              {showFallback ? (
+                <span className="text-7xl font-bold text-auroraViolet sm:text-8xl">A</span>
+              ) : (
+                <img src={brandLogoSources[sourceIndex]} alt="ANNiA logo" className="h-[min(52vw,20rem)] w-[min(52vw,20rem)] object-contain" />
+              )}
+            </div>
+            <p className="annia-logo-signal mt-8 text-center text-xs font-semibold uppercase tracking-[0.38em] text-auroraSky sm:text-sm">
+              ANNiA is happening
+            </p>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
+    </>
   )
 }
 
