@@ -100,7 +100,7 @@ export const copy = {
     primaryCta: { es: 'Explorar el ecosistema', en: 'Explore the ecosystem' },
     secondaryCta: { es: 'Ver Retos Spring', en: 'View Spring Challenges' },
     panelTitle: { es: 'Capa operativa ANNiA', en: 'ANNiA operating layer' },
-    live: { es: 'Vista en vivo', en: 'Live preview' },
+    live: { es: 'Vista en vivo', en: 'Live view' },
     metrics: [
       { value: '18', label: { es: 'Pilotos activos', en: 'Active pilots' } },
       { value: '7', label: { es: 'Países', en: 'Countries' } },
@@ -111,7 +111,7 @@ export const copy = {
       { label: { es: 'Laboratorio de resiliencia territorial', en: 'Territorial resilience lab' }, icon: 'Globe2' },
       { label: { es: 'Revisión de ruta de capital', en: 'Capital pathway review' }, icon: 'Activity' },
     ],
-    matching: { es: 'Conectando', en: 'Matching' },
+    matching: { es: 'Conectando', en: 'Connecting' },
   },
   home: {
     what: {
@@ -148,7 +148,7 @@ export const copy = {
         },
         {
           title: { es: 'ANNiA', en: 'ANNiA' },
-          label: { es: 'Capa de Integración', en: 'Coordination layer' },
+          label: { es: 'Capa de Integración', en: 'Integration Layer' },
           description: {
             es: 'Integra actores, datos e inteligencia para convertir prioridades compartidas en rutas ejecutables.',
             en: 'Integrates actors, data and intelligence to convert shared priorities into executable pathways.',
@@ -167,7 +167,7 @@ export const copy = {
           label: { es: 'Decisión', en: 'Decision' },
           description: {
             es: 'Lectura analítica y prospectiva para orientar decisiones con impacto medible.',
-            en: 'Analytical and foresight reading to guide decisions with measurable impact.',
+            en: 'Analytical and forward-looking insight to guide decisions with measurable impact.',
           },
         },
       ],
@@ -187,8 +187,8 @@ export const copy = {
         en: 'ANNiA is designed as infrastructure: repeatable enough to scale, bespoke enough for complex real-world systems.',
       },
       cards: [
-        { title: { es: 'Detectar demanda estratégica', en: 'Sense strategic demand' }, description: { es: 'Identificar retos institucionales, territoriales e industriales reales con relevancia ejecutiva.', en: 'Identify real institutional, territorial and industry challenges with executive-level relevance.' } },
-        { title: { es: 'Componer coaliciones piloto', en: 'Compose pilot coalitions' }, description: { es: 'Reunir decisores, talento, operadores y capital alrededor de briefs operativos compartidos.', en: 'Bring together decision-makers, talent, operators and capital around shared operating briefs.' } },
+        { title: { es: 'Detectar demanda estratégica', en: 'Detect strategic demand' }, description: { es: 'Identificar retos institucionales, territoriales e industriales reales con relevancia ejecutiva.', en: 'Identify real institutional, territorial and industry challenges with executive-level relevance.' } },
+        { title: { es: 'Componer coaliciones piloto', en: 'Build pilot coalitions' }, description: { es: 'Reunir decisores, talento, operadores y capital alrededor de briefs operativos compartidos.', en: 'Bring together decision-makers, talent, operators and capital around shared operating briefs.' } },
         { title: { es: 'Validar rutas', en: 'Validate pathways' }, description: { es: 'Convertir exploración en pilotos, compras, casos de inversión y modelos de gobernanza.', en: 'Convert exploration into pilots, procurement routes, investment cases and governance models.' } },
       ],
       core: {
@@ -220,7 +220,7 @@ export const copy = {
         },
         {
           title: { es: 'Capital', en: 'Capital' },
-          description: { es: 'Recursos y mecanismos para viabilizar y acelerar.', en: 'Resources and mechanisms to enable and accelerate.' },
+          description: { es: 'Recursos y mecanismos para viabilizar y acelerar.', en: 'Resources and mechanisms to make action viable and accelerate it.' },
         },
         {
           title: { es: 'Escala', en: 'Scale' },
@@ -237,7 +237,7 @@ export const copy = {
     },
     spring: {
       eyebrow: { es: 'Retos Spring', en: 'Spring Challenges' },
-      title: { es: 'Pilotos de innovación aplicada para retos del mundo real', en: 'Applied Innovation Pilots for Real-World Challenges' },
+      title: { es: 'Pilotos de innovación aplicada para retos del mundo real', en: 'Applied innovation pilots for real-world challenges' },
       description: {
         es: 'Los Retos Spring son el primer mecanismo de activación de ANNiA: pilotos colaborativos donde empresas, instituciones y talento internacional exploran soluciones concretas para sostenibilidad, industria y transformación territorial.',
         en: 'Spring Challenges are ANNiA’s first activation mechanism: collaborative innovation pilots where companies, institutions and international talent explore concrete solutions for sustainability, industry and territorial transformation.',
@@ -251,7 +251,7 @@ export const copy = {
         en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
       },
       systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
-      coreLabel: { es: 'Capa de Integración', en: 'Coordination Layer' },
+      coreLabel: { es: 'Capa de Integración', en: 'Integration Layer' },
       coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
     },
     preview: {
@@ -273,15 +273,15 @@ export const copy = {
         es: 'Aplica como aliado, envía un reto o únete a la red de talento para los próximos Retos Spring.',
         en: 'Apply as a partner, submit a challenge, or join the talent network for upcoming Spring Challenges.',
       },
-      apply: { es: 'Aplicar como aliado', en: 'Apply as Partner' },
-      submit: { es: 'Enviar un reto', en: 'Submit a Challenge' },
-      join: { es: 'Unirse a la red de talento', en: 'Join Talent Network' },
+      apply: { es: 'Aplicar como aliado', en: 'Apply as a partner' },
+      submit: { es: 'Enviar un reto', en: 'Submit a challenge' },
+      join: { es: 'Unirse a la red de talento', en: 'Join the talent network' },
     },
   },
   springPage: {
     header: {
       eyebrow: { es: 'Retos Spring', en: 'Spring Challenges' },
-      title: { es: 'Pilotos de innovación aplicada para retos del mundo real', en: 'Applied Innovation Pilots for Real-World Challenges' },
+      title: { es: 'Pilotos de innovación aplicada para retos del mundo real', en: 'Applied innovation pilots for real-world challenges' },
       description: {
         es: 'Un portafolio estructurado de pilotos de sostenibilidad, industria y territorio para instituciones y empresas que necesitan rutas reales de implementación — no eventos aislados.',
         en: 'A structured portfolio of sustainability, industry and territorial pilots designed for institutions and companies that need real implementation pathways — not one-off events.',
@@ -289,16 +289,16 @@ export const copy = {
     },
     filterAria: { es: 'Filtrar retos por categoría', en: 'Filter challenges by category' },
     searchLabel: { es: 'Buscar retos por palabra clave', en: 'Search challenges by keyword' },
-    searchPlaceholder: { es: 'Buscar por keyword, territorio o resultado', en: 'Search keyword, territory or outcome' },
+    searchPlaceholder: { es: 'Buscar por keyword, territorio o resultado', en: 'Search by keyword, territory or outcome' },
     carouselEyebrow: { es: 'Explorador de retos', en: 'Challenge explorer' },
-    carouselCount: { es: '{count} retos detectados en el portafolio', en: '{count} challenges detected in the portfolio' },
+    carouselCount: { es: '{count} retos detectados en el portafolio', en: '{count} challenges found in the portfolio' },
     emptyState: { es: 'No encontramos retos con esos filtros.', en: 'No challenges match those filters.' },
     previousAria: { es: 'Ver retos anteriores', en: 'View previous challenges' },
     nextAria: { es: 'Ver retos siguientes', en: 'View next challenges' },
     submitTitle: { es: 'Envía un reto estratégico para la próxima cohorte.', en: 'Submit a strategic challenge for the next cohort.' },
     submitDescription: {
       es: 'ANNiA ayuda a dar forma a briefs de reto, coaliciones de aliados, equipos de talento y hojas de ruta piloto con gobernanza y rutas de capital creíbles.',
-      en: 'ANNiA helps shape challenge briefs, partner coalitions, talent teams and pilot roadmaps with credible governance and capital pathways.',
+      en: 'ANNiA helps shape challenge briefs, partner coalitions, talent teams and pilot roadmaps with credible governance and capital routes.',
     },
   },
   ecosystemPage: {
@@ -309,7 +309,7 @@ export const copy = {
       en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
     },
     systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
-    coreLabel: { es: 'Capa de Integración', en: 'Coordination Layer' },
+    coreLabel: { es: 'Capa de Integración', en: 'Integration Layer' },
     coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
   },
   insightsPage: {
@@ -325,7 +325,7 @@ export const copy = {
     title: { es: 'Aplica, envía o únete a la red.', en: 'Apply, submit or join the network.' },
     description: {
       es: 'Usa esta interfaz estática para expresar interés. Los flujos backend para cuentas, envíos, tableros y matchmaking quedan preparados como trabajo futuro de plataforma.',
-      en: 'Use this static interface to express interest. Backend workflows for accounts, submissions, dashboards and matchmaking are prepared as future platform work.',
+      en: 'Use this static interface to express interest. Backend workflows for accounts, submissions, dashboards and matchmaking remain prepared as future platform work.',
     },
     name: { es: 'Nombre', en: 'Name' },
     namePlaceholder: { es: 'Tu nombre', en: 'Your name' },
@@ -341,9 +341,9 @@ export const copy = {
     emailPlaceholder: { es: 'Dirección de correo', en: 'Email address' },
     subscribe: { es: 'Suscribirse', en: 'Subscribe' },
     options: [
-      { es: 'Aplicar como aliado', en: 'Apply as Partner' },
-      { es: 'Enviar un reto', en: 'Submit a Challenge' },
-      { es: 'Unirse a la red de talento', en: 'Join Talent Network' },
+      { es: 'Aplicar como aliado', en: 'Apply as a partner' },
+      { es: 'Enviar un reto', en: 'Submit a challenge' },
+      { es: 'Unirse a la red de talento', en: 'Join the talent network' },
       { es: 'Solicitar un briefing ejecutivo', en: 'Request an executive briefing' },
     ],
   },
@@ -371,7 +371,7 @@ export const copy = {
 export const localizedChallenges: LocalizedChallenge[] = [
   {
     id: 'circular-nordic-industry',
-    title: { es: 'Corredores de industria circular nórdica', en: 'Circular Nordic Industry Corridors' },
+    title: { es: 'Corredores de industria circular nórdica', en: 'Nordic circular industry corridors' },
     category: 'Industry',
     status: 'Partnering',
     region: { es: 'Noruega · Suecia · Dinamarca', en: 'Norway · Sweden · Denmark' },
@@ -387,7 +387,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     },
     outcomes: [
       { es: 'Inteligencia de flujos materiales', en: 'Material flow intelligence' },
-      { es: 'Tesis de piloto con aliados', en: 'Partner pilot thesis' },
+      { es: 'Tesis de piloto con aliados', en: 'Pilot thesis with partners' },
       { es: 'Hoja de ruta lista para inversión', en: 'Investment-ready roadmap' },
     ],
     keywords: [
@@ -400,7 +400,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
   },
   {
     id: 'territorial-resilience',
-    title: { es: 'Laboratorios de resiliencia territorial', en: 'Territorial Resilience Labs' },
+    title: { es: 'Laboratorios de resiliencia territorial', en: 'Territorial resilience labs' },
     category: 'Territory',
     status: 'Scoping',
     region: { es: 'Municipios costeros nórdicos', en: 'Nordic coastal municipalities' },
@@ -417,7 +417,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     outcomes: [
       { es: 'Dossier del reto', en: 'Challenge dossier' },
       { es: 'Diseño de piloto público-privado', en: 'Public-private pilot design' },
-      { es: 'Marco de medición de impacto', en: 'Impact measurement frame' },
+      { es: 'Marco de medición de impacto', en: 'Impact measurement framework' },
     ],
     keywords: [
       { es: 'adaptación climática', en: 'climate adaptation' },
@@ -429,7 +429,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
   },
   {
     id: 'blue-energy',
-    title: { es: 'Puertos de transición de energía azul', en: 'Blue Energy Transition Ports' },
+    title: { es: 'Puertos de transición de energía azul', en: 'Blue energy transition ports' },
     category: 'Sustainability',
     status: 'Pilot active',
     region: { es: 'Red portuaria del Atlántico Norte', en: 'North Atlantic port network' },
@@ -458,7 +458,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
   },
   {
     id: 'ai-territorial-intelligence',
-    title: { es: 'Capa de inteligencia territorial con IA', en: 'AI Territorial Intelligence Layer' },
+    title: { es: 'Capa de inteligencia territorial con IA', en: 'AI territorial intelligence layer' },
     category: 'Technology',
     status: 'Scoping',
     region: { es: 'Regiones europeas', en: 'European regions' },
@@ -486,7 +486,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
   },
   {
     id: 'transition-capital',
-    title: { es: 'Rutas de capital para transición', en: 'Transition Capital Pathways' },
+    title: { es: 'Rutas de capital para transición', en: 'Capital routes for transition' },
     category: 'Capital',
     status: 'Partnering',
     region: { es: 'Red nórdica de inversión', en: 'Nordic investment network' },
@@ -497,7 +497,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     updatedAt: '2026-05-12',
     summary: {
       es: 'Traducir pilotos aplicados en rutas creíbles de financiación combinada, compras públicas y oportunidades de venture.',
-      en: 'Translate applied pilots into credible blended-finance, procurement and venture pathways.',
+      en: 'Translate applied pilots into credible routes for blended finance, public procurement and venture opportunities.',
     },
     outcomes: [
       { es: 'Revisión de preparación de capital', en: 'Capital readiness review' },
@@ -514,7 +514,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
   },
   {
     id: 'talent-residency',
-    title: { es: 'Residencia internacional de talento', en: 'International Talent Residency' },
+    title: { es: 'Residencia internacional de talento', en: 'International talent residency' },
     category: 'Talent',
     status: 'Scoping',
     region: { es: 'Nórdicos + talento global', en: 'Nordics + global talent' },
@@ -525,12 +525,12 @@ export const localizedChallenges: LocalizedChallenge[] = [
     updatedAt: '2026-05-10',
     summary: {
       es: 'Conectar talento internacional de alta señal con retos institucionales y proyectos aplicados de transformación.',
-      en: 'Match high-signal international talent with institutional challenges and applied transformation projects.',
+      en: 'Connect high-caliber international talent with institutional challenges and applied transformation projects.',
     },
     outcomes: [
       { es: 'Perfiles de talento', en: 'Talent profiles' },
       { es: 'Red de mentores', en: 'Mentor network' },
-      { es: 'Matchmaking reto-equipo', en: 'Challenge-team matchmaking' },
+      { es: 'Matchmaking reto-equipo', en: 'Challenge-team matching' },
     ],
     keywords: [
       { es: 'talento', en: 'talent' },
@@ -548,17 +548,17 @@ export const localizedEcosystemNodes: LocalizedEcosystemNode[] = [
   { label: { es: 'Territorios', en: 'Territories' }, description: { es: 'Regiones y lugares con agendas concretas de transición.', en: 'Regions and places with concrete transition agendas.' }, iconKey: 'territories', x: '78%', y: '62%' },
   { label: { es: 'Talento', en: 'Talent' }, description: { es: 'Talento internacional activado alrededor de misiones reales.', en: 'International talent activated around real missions.' }, iconKey: 'talent', x: '22%', y: '70%' },
   { label: { es: 'Capital', en: 'Capital' }, description: { es: 'Financiación, compras y rutas de inversión.', en: 'Funding, procurement and investment pathways.' }, iconKey: 'capital', x: '46%', y: '82%' },
-  { label: { es: 'Innovación aplicada', en: 'Applied Innovation' }, description: { es: 'Pilotos, prototipos y modelos operativos.', en: 'Pilots, prototypes and operating models.' }, iconKey: 'innovation', x: '46%', y: '40%' },
+  { label: { es: 'Innovación aplicada', en: 'Applied innovation' }, description: { es: 'Pilotos, prototipos y modelos operativos.', en: 'Pilots, prototypes and operating models.' }, iconKey: 'innovation', x: '46%', y: '40%' },
 ]
 
 export const localizedInsights: LocalizedInsight[] = [
   {
-    title: { es: 'Infraestructura estratégica de colaboración: un modelo operativo nórdico', en: 'Strategic Collaboration Infrastructure: a Nordic operating model' },
+    title: { es: 'Infraestructura estratégica de colaboración: un modelo operativo nórdico', en: 'Strategic collaboration infrastructure: a Nordic operating model' },
     eyebrow: { es: 'Brief de plataforma', en: 'Platform brief' },
     image: '/assets/insights/report-1.svg',
     excerpt: {
       es: 'Un marco práctico para coordinar instituciones, capital, talento y territorios alrededor de transformación aplicada.',
-      en: 'A practical frame for coordinating institutions, capital, talent and territories around applied transformation.',
+      en: 'A practical framework for coordinating institutions, capital, talent and territories around applied transformation.',
     },
     readTime: { es: '8 min de lectura', en: '8 min read' },
   },
@@ -568,7 +568,7 @@ export const localizedInsights: LocalizedInsight[] = [
     image: '/assets/insights/report-2.svg',
     excerpt: {
       es: 'Cómo la definición del reto, el mapeo de ecosistemas y las señales de demanda pueden reducir la fragmentación de pilotos.',
-      en: 'How challenge definition, ecosystem mapping and demand signals can reduce pilot fragmentation.',
+      en: 'How challenge framing, ecosystem mapping and demand signals can reduce pilot fragmentation.',
     },
     readTime: { es: '6 min de lectura', en: '6 min read' },
   },
@@ -578,7 +578,7 @@ export const localizedInsights: LocalizedInsight[] = [
     image: '/assets/insights/report-3.svg',
     excerpt: {
       es: 'Diseñar pilotos de innovación aplicada que puedan convertirse en compras, inversión y oportunidades de escala.',
-      en: 'Designing applied innovation pilots that can become procurement, investment and scale opportunities.',
+      en: 'Designing applied innovation pilots that can become procurement, investment and scaling opportunities.',
     },
     readTime: { es: '10 min de lectura', en: '10 min read' },
   },
@@ -592,7 +592,7 @@ export const localizedPartners: LocalizedPartner[] = [
     logo: '/assets/partners/logos/nordic-council-studio.svg',
     description: {
       es: 'Convocatoria de política pública y diseño de colaboración transfronteriza para sistemas nórdicos resilientes.',
-      en: 'Policy convening and cross-border collaboration design for resilient Nordic systems.',
+      en: 'Public policy convening and cross-border collaboration design for resilient Nordic systems.',
     },
   },
   {
@@ -612,7 +612,7 @@ export const localizedPartners: LocalizedPartner[] = [
     logo: '/assets/partners/logos/arctic-university-network.svg',
     description: {
       es: 'Investigadores internacionales y talento de posgrado alineados con necesidades de transformación territorial.',
-      en: 'International researchers and graduate talent aligned to territorial transformation needs.',
+      en: 'International researchers and graduate talent aligned with territorial transformation needs.',
     },
   },
   {
@@ -629,7 +629,7 @@ export const localizedPartners: LocalizedPartner[] = [
 
 export const localizedStats = [
   { value: '18', label: { es: 'oportunidades piloto activas', en: 'active pilot opportunities' } },
-  { value: '7', label: { es: 'países en la red temprana', en: 'countries in early network' } },
+  { value: '7', label: { es: 'países en la red temprana', en: 'countries in the early network' } },
   { value: '42', label: { es: 'aliados institucionales e industriales', en: 'institutional and industry partners' } },
-  { value: '120+', label: { es: 'perfiles de talento en pipeline', en: 'talent profiles in pipeline' } },
+  { value: '120+', label: { es: 'perfiles de talento en pipeline', en: 'talent profiles in the pipeline' } },
 ]
