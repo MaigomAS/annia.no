@@ -34,6 +34,7 @@ export type LocalizedInsight = {
 }
 
 export type LocalizedPartner = {
+  id: string
   name: string
   type: LocalizedString
   logo: string
@@ -562,36 +563,40 @@ export const localizedInsights: LocalizedInsight[] = [
 
 export const localizedPartners: LocalizedPartner[] = [
   {
+    id: 'nordic-council-studio',
     name: 'Nordic Council Studio',
     type: { es: 'Aliado institucional', en: 'Institutional partner' },
-    logo: '/assets/logos/nordic-council.svg',
+    logo: '/assets/partners/logos/nordic-council-studio.svg',
     description: {
       es: 'Convocatoria de política pública y diseño de colaboración transfronteriza para sistemas nórdicos resilientes.',
       en: 'Policy convening and cross-border collaboration design for resilient Nordic systems.',
     },
   },
   {
+    id: 'fjord-labs',
     name: 'Fjord Labs',
     type: { es: 'Investigación aplicada', en: 'Applied research' },
-    logo: '/assets/logos/fjord-labs.svg',
+    logo: '/assets/partners/logos/fjord-labs.svg',
     description: {
       es: 'Investigación de sistemas, validación de campo y metodología de innovación para equipos piloto.',
       en: 'Systems research, field validation and innovation methodology for pilot teams.',
     },
   },
   {
+    id: 'arctic-university-network',
     name: 'Arctic University Network',
     type: { es: 'Aliado de talento', en: 'Talent partner' },
-    logo: '/assets/logos/arctic-university.svg',
+    logo: '/assets/partners/logos/arctic-university-network.svg',
     description: {
       es: 'Investigadores internacionales y talento de posgrado alineados con necesidades de transformación territorial.',
       en: 'International researchers and graduate talent aligned to territorial transformation needs.',
     },
   },
   {
+    id: 'green-capital-port',
     name: 'Green Capital Port',
     type: { es: 'Clúster industrial', en: 'Industry cluster' },
-    logo: '/assets/logos/green-capital-port.svg',
+    logo: '/assets/partners/logos/green-capital-port.svg',
     description: {
       es: 'Operadores industriales y autoridades portuarias construyendo pilotos creíbles de transición.',
       en: 'Industrial operators and port authorities building credible transition pilots.',
