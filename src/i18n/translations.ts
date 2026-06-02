@@ -79,10 +79,10 @@ export const copy = {
     aria: { es: 'Navegación principal', en: 'Primary navigation' },
     home: { es: 'Inicio de ANNiA', en: 'ANNiA home' },
     partnerCta: { es: 'Eventos importantes', en: 'Key events' },
-    partnerInviteTitle: { es: 'No te pierdas: System Thinking', en: 'Don’t miss: System Thinking' },
+    partnerInviteTitle: { es: 'System Thinking: encuentro fundacional', en: 'System Thinking: foundational gathering' },
     partnerInviteDescription: {
-      es: 'Una invitación rápida para conocer agenda, speakers y oportunidades de colaboración.',
-      en: 'A quick invitation to discover the agenda, speakers, and collaboration opportunities.',
+      es: 'Conoce el liderazgo sistémico, revisa la agenda e inscríbete para participar.',
+      en: 'Discover systemic leadership, review the agenda, and register to join.',
     },
     partnerInvitePrimary: { es: 'Explorar evento', en: 'Explore event' },
     partnerInviteSecondary: { es: 'Abrir en nueva ventana', en: 'Open in new window' },
