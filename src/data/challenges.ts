@@ -20,6 +20,7 @@ export type Challenge = ChallengeOrdering & {
   timeframe: string
   image: string
   imageKey?: ChallengeImageKey
+  imageTitle: string
   summary: string
   outcomes: string[]
   keywords: string[]

@@ -14,6 +14,7 @@ export type LocalizedChallenge = ChallengeOrdering & {
   timeframe: LocalizedString
   image?: string
   imageKey?: ChallengeImageKey
+  imageTitle: LocalizedString
   summary: LocalizedString
   outcomes: LocalizedString[]
   keywords: LocalizedString[]
@@ -377,6 +378,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Noruega · Suecia · Dinamarca', en: 'Norway · Sweden · Denmark' },
     timeframe: { es: 'Sprint piloto de 12 semanas', en: '12-week pilot sprint' },
     imageKey: 'circularIndustry',
+    imageTitle: { es: 'Piloto de industria circular', en: 'Circular industry pilot' },
     featured: true,
     priority: 10,
     publishDate: '2026-03-01',
@@ -406,6 +408,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Municipios costeros nórdicos', en: 'Nordic coastal municipalities' },
     timeframe: { es: 'Cohorte de primavera', en: 'Spring cohort' },
     imageKey: 'territorialResilience',
+    imageTitle: { es: 'Piloto de resiliencia territorial', en: 'Territorial resilience pilot' },
     featured: true,
     priority: 20,
     publishDate: '2026-03-01',
@@ -435,6 +438,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Red portuaria del Atlántico Norte', en: 'North Atlantic port network' },
     timeframe: { es: 'Validación de 90 días', en: '90-day validation' },
     imageKey: 'blueEnergy',
+    imageTitle: { es: 'Corredor de energía azul', en: 'Blue energy corridor' },
     featured: true,
     priority: 30,
     publishDate: '2026-03-01',
@@ -464,6 +468,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Regiones europeas', en: 'European regions' },
     timeframe: { es: 'Ruta de descubrimiento', en: 'Discovery track' },
     imageKey: 'aiTerritorialIntelligence',
+    imageTitle: { es: 'Explorador de ecosistemas', en: 'Ecosystem explorer' },
     priority: 40,
     publishDate: '2026-03-01',
     updatedAt: '2026-05-14',
@@ -492,6 +497,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Red nórdica de inversión', en: 'Nordic investment network' },
     timeframe: { es: 'Mesa redonda de aliados', en: 'Partner roundtable' },
     imageKey: 'transitionCapital',
+    imageTitle: { es: 'Rutas de capital', en: 'Capital pathways' },
     priority: 50,
     publishDate: '2026-03-01',
     updatedAt: '2026-05-12',
@@ -520,6 +526,7 @@ export const localizedChallenges: LocalizedChallenge[] = [
     region: { es: 'Nórdicos + talento global', en: 'Nordics + global talent' },
     timeframe: { es: 'Diseño de cohorte', en: 'Cohort design' },
     imageKey: 'talentResidency',
+    imageTitle: { es: 'Paisaje nórdico de sistemas', en: 'Nordic systems landscape' },
     priority: 60,
     publishDate: '2026-03-01',
     updatedAt: '2026-05-10',
