@@ -1,272 +1,232 @@
-import { ArrowRight, Boxes, Building2, CheckCircle2, Factory, Fish, GraduationCap, Hammer, Mountain, Network, PackageCheck, Recycle, ShieldCheck, TimerReset, Waves, Zap, type LucideIcon } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Boxes, Building2, CheckCircle2, Factory, Fish, GraduationCap, Hammer, Handshake, Landmark, Mountain, Network, PackageCheck, Recycle, ShieldCheck, TimerReset, Users, Waves, Zap, type LucideIcon } from 'lucide-react'
 import { CTAButton } from '../components/CTAButton'
 import { GlassPanel } from '../components/GlassPanel'
-import { SectionHeader } from '../components/SectionHeader'
 import { useI18n } from '../i18n/I18nProvider'
 import type { LocalizedString } from '../i18n/translations'
 
-type Activation = {
-  title: LocalizedString
-  description: LocalizedString
-  deliverable: LocalizedString
-  icon: LucideIcon
-}
-
-type Sector = {
+type Card = {
   title: LocalizedString
   description: LocalizedString
   icon: LucideIcon
 }
 
-const presentationCopy = {
-  hero: {
+const copy = {
+  controls: {
     eyebrow: { es: 'Presentación ejecutiva', en: 'Executive presentation' },
-    title: { es: 'ANNiA convierte retos complejos en pilotos, evidencia y decisiones.', en: 'ANNiA turns complex challenges into pilots, evidence and decisions.' },
-    description: {
-      es: 'Una infraestructura estratégica de colaboración para empresas, instituciones y territorios que necesitan pasar de intención a ejecución sin crear otro comité, clúster o manual.',
-      en: 'A strategic collaboration infrastructure for companies, institutions and territories that need to move from intent to execution without creating another committee, cluster or manual.',
+    previous: { es: 'Anterior', en: 'Previous' },
+    next: { es: 'Siguiente', en: 'Next' },
+    finish: { es: 'Contactar', en: 'Contact' },
+    progress: { es: 'Diapositiva', en: 'Slide' },
+  },
+  slides: [
+    {
+      eyebrow: { es: '01 / Qué es ANNiA', en: '01 / What ANNiA is' },
+      title: { es: 'Una capa operativa para pasar de intención a ejecución.', en: 'An operating layer to move from intent to execution.' },
+      description: {
+        es: 'ANNiA conecta demanda real, capacidades, instituciones, talento y capital para convertir retos complejos en pilotos, evidencia y decisiones.',
+        en: 'ANNiA connects real demand, capabilities, institutions, talent and capital to turn complex challenges into pilots, evidence and decisions.',
+      },
+      insight: { es: 'No otro comité. No otro clúster. No otro manual.', en: 'Not another committee. Not another cluster. Not another manual.' },
     },
-    primary: { es: 'Agendar conversación', en: 'Schedule a conversation' },
-    secondary: { es: 'Ver ejemplo automotriz', en: 'View automotive example' },
-  },
-  definition: {
-    eyebrow: { es: 'Qué somos', en: 'What we are' },
-    title: { es: 'ANNiA es la capa operativa entre demanda real y ecosistema.', en: 'ANNiA is the operating layer between real demand and ecosystem.' },
-    description: {
-      es: 'Tomamos una necesidad concreta, encontramos capacidades, estructuramos un producto de activación y lo llevamos a piloto con métricas, responsables y una decisión clara: compra, inversión, alianza, escalamiento o rediseño.',
-      en: 'We take a concrete need, find capabilities, structure an activation product and move it into a pilot with metrics, owners and a clear decision: procurement, investment, partnership, scaling or redesign.',
+    {
+      eyebrow: { es: '02 / Cómo se usa', en: '02 / How to use it' },
+      title: { es: 'Cuatro entradas concretas para activar ANNiA.', en: 'Four concrete entry points to activate ANNiA.' },
+      description: {
+        es: 'Un directivo no necesita comprar una visión abstracta: puede iniciar con un sprint, una validación, un mapa de capacidades o una sala de evidencia.',
+        en: 'An executive does not need to buy an abstract vision: they can start with a sprint, validation, capability map or evidence room.',
+      },
+      insight: { es: 'Reto → capacidades → validación → evidencia → decisión.', en: 'Challenge → capabilities → validation → evidence → decision.' },
     },
-  },
-  automotive: {
-    eyebrow: { es: 'Ejemplo / Industria automotriz', en: 'Example / Automotive industry' },
-    title: { es: 'De sostenibilidad declarativa a proveeduría sostenible.', en: 'From declarative sustainability to sustainable supply.' },
-    description: {
-      es: 'ANNiA ayuda a empresas ancla, OEMs, Tier 1 e instituciones a desarrollar proveedores, validar soluciones y activar pilotos que puedan convertirse en compras, inversión o capacidades industriales.',
-      en: 'ANNiA helps anchor companies, OEMs, Tier 1 suppliers and institutions develop suppliers, validate solutions and activate pilots that can become procurement, investment or industrial capabilities.',
+    {
+      eyebrow: { es: '03 / Ejemplo automotriz', en: '03 / Automotive example' },
+      title: { es: 'De sostenibilidad declarativa a proveeduría sostenible.', en: 'From declarative sustainability to sustainable supply.' },
+      description: {
+        es: 'ANNiA ayuda a empresas ancla, OEMs, Tier 1 e instituciones a desarrollar proveedores, validar soluciones y activar pilotos que puedan convertirse en compras, inversión o capacidades industriales.',
+        en: 'ANNiA helps anchor companies, OEMs, Tier 1 suppliers and institutions develop suppliers, validate solutions and activate pilots that can become procurement, investment or industrial capabilities.',
+      },
+      insight: { es: 'La pregunta clave: ¿qué capacidad debe validarse para que la cadena compre, invierta o escale?', en: 'The key question: what capability must be validated so the chain can procure, invest or scale?' },
     },
-    hook: { es: 'La pregunta no es “¿cómo hacemos otro clúster?”, sino “¿qué capacidad necesitamos validar para que la cadena compre, invierta o escale?”', en: 'The question is not “how do we create another cluster?”, but “what capability must we validate so the chain can procure, invest or scale?”' },
-  },
-  activations: {
-    eyebrow: { es: 'Cómo usar ANNiA', en: 'How to use ANNiA' },
-    title: { es: 'Cuatro formas concretas de empezar.', en: 'Four concrete ways to start.' },
-    description: {
-      es: 'Cada entrada está diseñada para ser accionable, medible y útil para una conversación ejecutiva.',
-      en: 'Each entry point is designed to be actionable, measurable and useful for an executive conversation.',
+    {
+      eyebrow: { es: '04 / Valor público-privado', en: '04 / Public-private value' },
+      title: { es: 'ANNiA sirve a industria y a gobiernos híbridos.', en: 'ANNiA serves industry and hybrid governments.' },
+      description: {
+        es: 'Para empresas reduce fricción, riesgo y tiempo de validación. Para gobiernos e instituciones convierte política industrial y sostenibilidad en pilotos, proveedores y evidencia territorial.',
+        en: 'For companies, it reduces friction, risk and validation time. For governments and institutions, it turns industrial policy and sustainability into pilots, suppliers and territorial evidence.',
+      },
+      insight: { es: 'Una misma ruta puede servir a compras, inversión, desarrollo económico y legitimidad territorial.', en: 'One pathway can serve procurement, investment, economic development and territorial legitimacy.' },
     },
-  },
-  path: {
-    title: { es: 'La ruta de trabajo es corta.', en: 'The working path is short.' },
-    description: { es: 'Reto → capacidades → validación → evidencia → decisión.', en: 'Challenge → capabilities → validation → evidence → decision.' },
-  },
-  sectors: {
-    eyebrow: { es: 'Si eres de otra industria', en: 'If you are in another industry' },
-    title: { es: 'El modelo aplica donde hay actores separados y necesidad de ejecución.', en: 'The model applies where actors are separated and execution is needed.' },
-    description: {
-      es: 'Automotriz es solo el ejemplo. ANNiA puede estructurar pilotos y capacidades en minería, acuicultura, energía, construcción, ciudades, circularidad, talento y territorios productivos.',
-      en: 'Automotive is only the example. ANNiA can structure pilots and capabilities in mining, aquaculture, energy, construction, cities, circularity, talent and productive territories.',
+    {
+      eyebrow: { es: '05 / Invitación', en: '05 / Invitation' },
+      title: { es: 'Si tu industria trabaja fragmentada, ANNiA puede encajar.', en: 'If your industry works in fragments, ANNiA can fit.' },
+      description: {
+        es: 'Automotriz es solo el ejemplo. El modelo también aplica a minería, acuicultura, alimentos, energía, construcción, ciudades, circularidad, talento y territorios productivos.',
+        en: 'Automotive is only the example. The model also applies to mining, aquaculture, food, energy, construction, cities, circularity, talent and productive territories.',
+      },
+      insight: { es: 'Empecemos con una conversación: sprint, validación, mapa de capacidades o piloto de co-desarrollo.', en: 'Start with one conversation: sprint, validation, capability map or co-development pilot.' },
     },
-  },
-  final: {
-    title: { es: 'Si tienes una industria, reto o solución, usemos ANNiA como capa de activación.', en: 'If you have an industry, challenge or solution, use ANNiA as the activation layer.' },
-    description: { es: 'En una primera conversación podemos definir si conviene un sprint, una validación, un mapa de capacidades o un piloto de co-desarrollo.', en: 'In a first conversation we can define whether a sprint, validation, capability map or co-development pilot makes sense.' },
-    primary: { es: 'Contactar a ANNiA', en: 'Contact ANNiA' },
-  },
+  ],
 }
 
-const activations: Activation[] = [
-  {
-    title: { es: 'Sprint de proveeduría', en: 'Supplier sprint' },
-    description: { es: 'Para una empresa ancla que necesita mapear y activar proveedores alrededor de una demanda concreta.', en: 'For an anchor company that needs to map and activate suppliers around a concrete demand.' },
-    deliverable: { es: 'Entrega: shortlist, brechas, pilotos priorizados y ruta de decisión.', en: 'Deliverable: shortlist, gaps, prioritized pilots and decision pathway.' },
-    icon: TimerReset,
-  },
-  {
-    title: { es: 'Validación de producto o servicio', en: 'Product or service validation' },
-    description: { es: 'Para startups, proveedores o instituciones que necesitan saber si una solución encaja en una cadena real.', en: 'For startups, suppliers or institutions that need to know whether a solution fits a real chain.' },
-    deliverable: { es: 'Entrega: diagnóstico de encaje, requisitos y ruta de piloto.', en: 'Deliverable: fit diagnosis, requirements and pilot pathway.' },
-    icon: CheckCircle2,
-  },
-  {
-    title: { es: 'Mapa de capacidades', en: 'Capability map' },
-    description: { es: 'Para identificar actores, brechas, capacidades locales y oportunidades de colaboración.', en: 'To identify actors, gaps, local capabilities and collaboration opportunities.' },
-    deliverable: { es: 'Entrega: mapa accionable para compras, inversión o desarrollo.', en: 'Deliverable: actionable map for procurement, investment or development.' },
-    icon: Network,
-  },
-  {
-    title: { es: 'Evidence Room + Readiness', en: 'Evidence Room + Readiness' },
-    description: { es: 'Para convertir sostenibilidad, calidad o trazabilidad en evidencia usable ante clientes y financiadores.', en: 'To turn sustainability, quality or traceability into usable evidence for customers and funders.' },
-    deliverable: { es: 'Entrega: evidencias, gaps y plan de preparación del proveedor.', en: 'Deliverable: evidence, gaps and supplier readiness plan.' },
-    icon: PackageCheck,
-  },
+const entryPoints: Card[] = [
+  { title: { es: 'Sprint', en: 'Sprint' }, description: { es: '90 días para mapear, diagnosticar y activar proveedores.', en: '90 days to map, diagnose and activate suppliers.' }, icon: TimerReset },
+  { title: { es: 'Validación', en: 'Validation' }, description: { es: 'Probar si una solución encaja en una cadena real.', en: 'Test whether a solution fits a real chain.' }, icon: CheckCircle2 },
+  { title: { es: 'Mapa', en: 'Map' }, description: { es: 'Identificar capacidades, brechas y aliados.', en: 'Identify capabilities, gaps and partners.' }, icon: Network },
+  { title: { es: 'Evidencia', en: 'Evidence' }, description: { es: 'Convertir sostenibilidad en datos útiles para decidir.', en: 'Turn sustainability into useful decision evidence.' }, icon: PackageCheck },
 ]
 
-const automotiveUses: Activation[] = [
-  {
-    title: { es: 'Desarrollar Tier 2/Tier 3', en: 'Develop Tier 2/Tier 3' },
-    description: { es: 'Detectar capacidades mexicanas para componentes, procesos, materiales, logística o trazabilidad.', en: 'Detect Mexican capabilities for components, processes, materials, logistics or traceability.' },
-    deliverable: { es: 'Útil para OEMs, Tier 1, empresas ancla y gobiernos industriales.', en: 'Useful for OEMs, Tier 1s, anchor companies and industrial governments.' },
-    icon: Factory,
-  },
-  {
-    title: { es: 'Validar una solución', en: 'Validate a solution' },
-    description: { es: 'Probar si una tecnología, servicio o componente puede entrar en la cadena automotriz.', en: 'Test whether a technology, service or component can enter the automotive chain.' },
-    deliverable: { es: 'Útil para proveedores, startups, universidades y fondos.', en: 'Useful for suppliers, startups, universities and funds.' },
-    icon: ShieldCheck,
-  },
-  {
-    title: { es: 'Crear una línea sostenible', en: 'Create a sustainable line' },
-    description: { es: 'Co-desarrollar componentes, materiales o servicios con criterios de costo, calidad y sostenibilidad.', en: 'Co-develop components, materials or services with cost, quality and sustainability criteria.' },
-    deliverable: { es: 'Útil para electromovilidad, movilidad urbana y cadenas locales.', en: 'Useful for electromobility, urban mobility and local chains.' },
-    icon: Boxes,
-  },
+const automotiveCards: Card[] = [
+  { title: { es: 'Tier 2/Tier 3', en: 'Tier 2/Tier 3' }, description: { es: 'Desarrollar proveedores locales con calidad, costo y trazabilidad.', en: 'Develop local suppliers with quality, cost and traceability.' }, icon: Factory },
+  { title: { es: 'Soluciones', en: 'Solutions' }, description: { es: 'Validar tecnología, componente o servicio ante una demanda real.', en: 'Validate technology, component or service against real demand.' }, icon: ShieldCheck },
+  { title: { es: 'Líneas sostenibles', en: 'Sustainable lines' }, description: { es: 'Co-crear materiales, componentes o servicios comprables.', en: 'Co-create purchasable materials, components or services.' }, icon: Boxes },
 ]
 
-const sectors: Sector[] = [
-  { title: { es: 'Minería', en: 'Mining' }, description: { es: 'Agua, energía, restauración y proveeduría local.', en: 'Water, energy, restoration and local supply.' }, icon: Mountain },
-  { title: { es: 'Acuicultura y alimentos', en: 'Aquaculture and food' }, description: { es: 'Trazabilidad, residuos, cadenas de frío y mercado.', en: 'Traceability, waste, cold chains and market.' }, icon: Fish },
-  { title: { es: 'Energía', en: 'Energy' }, description: { es: 'Eficiencia, electrificación y descarbonización.', en: 'Efficiency, electrification and decarbonization.' }, icon: Zap },
-  { title: { es: 'Construcción', en: 'Construction' }, description: { es: 'Materiales, circularidad y eficiencia.', en: 'Materials, circularity and efficiency.' }, icon: Hammer },
-  { title: { es: 'Ciudades', en: 'Cities' }, description: { es: 'Movilidad, residuos, datos y resiliencia.', en: 'Mobility, waste, data and resilience.' }, icon: Building2 },
-  { title: { es: 'Circularidad', en: 'Circularity' }, description: { es: 'Residuos como insumos y simbiosis industrial.', en: 'Waste as inputs and industrial symbiosis.' }, icon: Recycle },
+const valueCards: Card[] = [
+  { title: { es: 'Para industria', en: 'For industry' }, description: { es: 'Reduce riesgo de proveedores, acelera pilotos y aterriza sostenibilidad en compras.', en: 'Reduces supplier risk, accelerates pilots and lands sustainability in procurement.' }, icon: Building2 },
+  { title: { es: 'Para gobierno', en: 'For government' }, description: { es: 'Convierte agenda pública en capacidades, evidencia, inversión y desarrollo territorial.', en: 'Turns public agenda into capabilities, evidence, investment and territorial development.' }, icon: Landmark },
+  { title: { es: 'Para ecosistemas híbridos', en: 'For hybrid ecosystems' }, description: { es: 'Alinea empresas, instituciones, talento y capital sin forzar un clúster nuevo.', en: 'Aligns companies, institutions, talent and capital without forcing a new cluster.' }, icon: Handshake },
+]
+
+const sectorCards: Card[] = [
+  { title: { es: 'Minería', en: 'Mining' }, description: { es: 'Agua, energía y proveeduría local.', en: 'Water, energy and local supply.' }, icon: Mountain },
+  { title: { es: 'Acuicultura', en: 'Aquaculture' }, description: { es: 'Trazabilidad, residuos y mercado.', en: 'Traceability, waste and market.' }, icon: Fish },
+  { title: { es: 'Energía', en: 'Energy' }, description: { es: 'Eficiencia y descarbonización.', en: 'Efficiency and decarbonization.' }, icon: Zap },
+  { title: { es: 'Construcción', en: 'Construction' }, description: { es: 'Materiales y circularidad.', en: 'Materials and circularity.' }, icon: Hammer },
+  { title: { es: 'Ciudades', en: 'Cities' }, description: { es: 'Movilidad, residuos y datos.', en: 'Mobility, waste and data.' }, icon: Waves },
   { title: { es: 'Talento', en: 'Talent' }, description: { es: 'Retos aplicados y empleabilidad.', en: 'Applied challenges and employability.' }, icon: GraduationCap },
-  { title: { es: 'Territorios', en: 'Territories' }, description: { es: 'Empresas, instituciones, capital y comunidades.', en: 'Companies, institutions, capital and communities.' }, icon: Waves },
+  { title: { es: 'Circularidad', en: 'Circularity' }, description: { es: 'Residuos como insumos.', en: 'Waste as inputs.' }, icon: Recycle },
+  { title: { es: 'Territorios', en: 'Territories' }, description: { es: 'Capital, empresas y comunidades.', en: 'Capital, companies and communities.' }, icon: Users },
 ]
 
-function ActivationCard({ item }: { item: Activation }) {
+function MiniCard({ card }: { card: Card }) {
   const { t } = useI18n()
-  const Icon = item.icon
+  const Icon = card.icon
 
   return (
-    <article className="group flex min-h-full flex-col rounded-[1.4rem] border border-white/10 bg-white/[0.045] p-5 transition duration-300 hover:-translate-y-1 hover:border-auroraViolet/55 hover:bg-auroraViolet/10">
-      <div className="flex items-center justify-between gap-4">
-        <div className="rounded-2xl border border-cyanMist/25 bg-cyanMist/10 p-3 text-cyanMist transition group-hover:border-auroraViolet/45 group-hover:text-auroraViolet">
-          <Icon className="h-6 w-6" />
-        </div>
-        <ArrowRight className="h-5 w-5 text-steel transition group-hover:translate-x-1 group-hover:text-auroraViolet" />
-      </div>
-      <h3 className="mt-5 text-xl font-semibold tracking-[-0.03em] text-bone">{t(item.title)}</h3>
-      <p className="mt-3 text-sm leading-7 text-steel">{t(item.description)}</p>
-      <p className="mt-4 rounded-2xl border border-white/8 bg-midnight/35 p-3 text-sm leading-6 text-arctic">{t(item.deliverable)}</p>
+    <article className="group rounded-[1.25rem] border border-white/10 bg-white/[0.045] p-4 transition duration-300 hover:-translate-y-1 hover:border-auroraViolet/50 hover:bg-auroraViolet/10">
+      <Icon className="h-6 w-6 text-cyanMist transition group-hover:text-auroraViolet" />
+      <h3 className="mt-4 text-base font-semibold text-bone">{t(card.title)}</h3>
+      <p className="mt-2 text-sm leading-6 text-steel">{t(card.description)}</p>
     </article>
   )
 }
 
-function PathLine() {
-  const { locale, t } = useI18n()
-  const steps = locale === 'es' ? ['Reto', 'Capacidades', 'Validación', 'Evidencia', 'Decisión'] : ['Challenge', 'Capabilities', 'Validation', 'Evidence', 'Decision']
+function SlideVisual({ index }: { index: number }) {
+  const { locale } = useI18n()
 
-  return (
-    <GlassPanel className="p-6 md:p-8">
-      <div className="grid gap-6 lg:grid-cols-[.65fr_1.35fr] lg:items-center">
-        <div>
-          <h3 className="text-2xl font-semibold tracking-[-0.04em] text-bone">{t(presentationCopy.path.title)}</h3>
-          <p className="mt-3 leading-7 text-steel">{t(presentationCopy.path.description)}</p>
+  if (index === 0) {
+    const nodes = locale === 'es' ? ['Demanda real', 'Capacidades', 'Talento', 'Capital', 'Pilotos'] : ['Real demand', 'Capabilities', 'Talent', 'Capital', 'Pilots']
+    return (
+      <div className="relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-white/10 bg-midnight/45 p-6">
+        <div className="absolute inset-0 bg-grid bg-[length:26px_26px] opacity-20" />
+        <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-auroraViolet/45 bg-auroraViolet/15 shadow-aurora" />
+        <div className="relative z-10 grid h-full place-items-center">
+          <div className="rounded-[1.4rem] border border-cyanMist/35 bg-fjord/80 px-7 py-5 text-center shadow-aurora">
+            <Network className="mx-auto h-8 w-8 text-cyanMist" />
+            <p className="mt-3 text-2xl font-semibold text-bone">ANNiA</p>
+            <p className="mt-1 text-xs font-bold uppercase tracking-[0.24em] text-auroraViolet">Operating layer</p>
+          </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-5">
-          {steps.map((step, index) => (
-            <div key={step} className="rounded-2xl border border-white/10 bg-midnight/45 px-4 py-4 text-center text-sm font-semibold text-bone">
-              <span className="mb-2 block text-xs font-bold tracking-[0.24em] text-auroraViolet">0{index + 1}</span>
-              {step}
-            </div>
-          ))}
-        </div>
+        {nodes.map((node, nodeIndex) => (
+          <div key={node} className={`absolute rounded-full border border-white/10 bg-white/[0.07] px-4 py-2 text-xs font-semibold text-arctic ${['left-6 top-8', 'right-6 top-12', 'left-10 bottom-12', 'right-8 bottom-14', 'left-1/2 top-8 -translate-x-1/2'][nodeIndex]}`}>
+            {node}
+          </div>
+        ))}
       </div>
-    </GlassPanel>
-  )
-}
+    )
+  }
 
-function SectorInvite() {
-  const { t } = useI18n()
-
-  return (
-    <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-      <div className="grid gap-8">
-        <SectionHeader eyebrow={t(presentationCopy.sectors.eyebrow)} title={t(presentationCopy.sectors.title)} description={t(presentationCopy.sectors.description)} />
-        <div className="grid gap-4 md:grid-cols-4">
-          {sectors.map((sector) => {
-            const Icon = sector.icon
-            return (
-              <article key={t(sector.title)} className="rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-4 transition hover:border-cyanMist/45 hover:bg-cyanMist/10">
-                <Icon className="h-6 w-6 text-cyanMist" />
-                <h3 className="mt-4 text-base font-semibold text-bone">{t(sector.title)}</h3>
-                <p className="mt-2 text-sm leading-6 text-steel">{t(sector.description)}</p>
-              </article>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
+  const datasets = [entryPoints, automotiveCards, valueCards, sectorCards]
+  const grid = index === 4 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'
+  return <div className={`grid gap-4 ${grid}`}>{datasets[index - 1].map((card) => <MiniCard key={locale === 'es' ? card.title.es : card.title.en} card={card} />)}</div>
 }
 
 export function Presentation() {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
+  const [active, setActive] = useState(0)
+  const slide = copy.slides[active]
+  const isLast = active === copy.slides.length - 1
+  const progress = `${active + 1}/${copy.slides.length}`
+
+  const goNext = () => setActive((current) => Math.min(current + 1, copy.slides.length - 1))
+  const goPrevious = () => setActive((current) => Math.max(current - 1, 0))
 
   return (
-    <>
-      <section className="relative overflow-hidden px-5 pb-10 pt-20 lg:px-8 lg:pt-28">
-        <div className="absolute inset-0 bg-grid bg-[length:34px_34px] opacity-20" />
-        <div className="absolute left-1/2 top-16 h-80 w-80 -translate-x-1/2 rounded-full bg-auroraViolet/20 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-8 border-b border-white/10 pb-8 lg:grid-cols-[1fr_.72fr] lg:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.42em] text-auroraViolet">{t(presentationCopy.hero.eyebrow)}</p>
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-bone md:text-6xl">{t(presentationCopy.hero.title)}</h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-steel md:text-lg">{t(presentationCopy.hero.description)}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <CTAButton to="/contact">{t(presentationCopy.hero.primary)}</CTAButton>
-              <CTAButton to="#automotive" variant="secondary">{t(presentationCopy.hero.secondary)}</CTAButton>
-            </div>
+    <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden px-5 py-8 lg:px-8 lg:py-12">
+      <div className="absolute inset-0 bg-grid bg-[length:34px_34px] opacity-20" />
+      <div className="absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-auroraViolet/20 blur-3xl" />
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-6">
+        <div className="flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.42em] text-auroraViolet">{t(copy.controls.eyebrow)}</p>
+            <p className="mt-2 text-sm font-semibold text-steel">{t(copy.controls.progress)} {progress}</p>
+          </div>
+          <div className="flex gap-2">
+            {copy.slides.map((item, index) => (
+              <button
+                key={t(item.eyebrow)}
+                type="button"
+                aria-label={`${t(copy.controls.progress)} ${index + 1}`}
+                onClick={() => setActive(index)}
+                className={`h-2.5 rounded-full transition-all ${active === index ? 'w-10 bg-auroraViolet shadow-aurora' : 'w-2.5 bg-white/20 hover:bg-cyanMist/70'}`}
+              />
+            ))}
           </div>
         </div>
-      </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
-        <GlassPanel className="p-6 md:p-8">
-          <SectionHeader eyebrow={t(presentationCopy.definition.eyebrow)} title={t(presentationCopy.definition.title)} description={t(presentationCopy.definition.description)} />
-        </GlassPanel>
-      </section>
+        <GlassPanel className="relative overflow-hidden p-6 md:p-8 lg:p-10">
+          <div className="absolute inset-0 bg-grid bg-[length:28px_28px] opacity-15" />
+          <div className="relative grid min-h-[34rem] gap-8 lg:grid-cols-[.92fr_1.08fr] lg:items-center">
+            <div className="flex h-full flex-col justify-between gap-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.34em] text-cyanMist">{t(slide.eyebrow)}</p>
+                <h1 className="mt-5 text-4xl font-semibold tracking-[-0.05em] text-bone md:text-6xl">{t(slide.title)}</h1>
+                <p className="mt-6 max-w-3xl text-base leading-8 text-steel md:text-lg">{t(slide.description)}</p>
+                <div className="mt-7 rounded-[1.35rem] border border-auroraViolet/35 bg-auroraViolet/10 p-5 text-base font-semibold leading-8 text-arctic">
+                  {t(slide.insight)}
+                </div>
+              </div>
 
-      <section id="automotive" className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
-        <div className="grid gap-8">
-          <GlassPanel className="p-6 md:p-8">
-            <div className="grid gap-7 lg:grid-cols-[1fr_.72fr] lg:items-center">
-              <SectionHeader eyebrow={t(presentationCopy.automotive.eyebrow)} title={t(presentationCopy.automotive.title)} description={t(presentationCopy.automotive.description)} />
-              <div className="rounded-[1.35rem] border border-auroraViolet/35 bg-auroraViolet/10 p-5 text-base font-semibold leading-8 text-arctic">
-                {t(presentationCopy.automotive.hook)}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={goPrevious}
+                  disabled={active === 0}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-bone transition hover:border-auroraViolet/50 hover:bg-slateNordic/35 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  {t(copy.controls.previous)}
+                </button>
+                {isLast ? (
+                  <CTAButton to="/contact">{t(copy.controls.finish)}</CTAButton>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-auroraViolet/70 bg-aurora-action bg-[length:140%_140%] px-5 py-3 text-sm font-semibold text-midnight shadow-aurora transition hover:border-arctic hover:bg-[position:100%_50%]"
+                  >
+                    {t(copy.controls.next)}
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
-          </GlassPanel>
-          <div className="grid gap-4 md:grid-cols-3">
-            {automotiveUses.map((item) => <ActivationCard key={t(item.title)} item={item} />)}
-          </div>
-        </div>
-      </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
-        <div className="grid gap-8">
-          <SectionHeader eyebrow={t(presentationCopy.activations.eyebrow)} title={t(presentationCopy.activations.title)} description={t(presentationCopy.activations.description)} />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {activations.map((item) => <ActivationCard key={t(item.title)} item={item} />)}
-          </div>
-          <PathLine />
-        </div>
-      </section>
-
-      <SectorInvite />
-
-      <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-        <GlassPanel className="p-7 md:p-10">
-          <div className="grid gap-6 lg:grid-cols-[1fr_.45fr] lg:items-center">
-            <div>
-              <h2 className="text-3xl font-semibold tracking-[-0.04em] text-bone md:text-4xl">{t(presentationCopy.final.title)}</h2>
-              <p className="mt-4 leading-8 text-steel">{t(presentationCopy.final.description)}</p>
-            </div>
-            <CTAButton to="/contact">{t(presentationCopy.final.primary)}</CTAButton>
+            <SlideVisual index={active} />
           </div>
         </GlassPanel>
-      </section>
-    </>
+
+        <div className="flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+          {(locale === 'es'
+            ? ['Qué somos', 'Cómo usarlo', 'Automotriz', 'Industria + gobierno', 'Otras industrias']
+            : ['What we are', 'How to use it', 'Automotive', 'Industry + government', 'Other industries']
+          ).map((label, index) => (
+            <button key={label} type="button" onClick={() => setActive(index)} className={`rounded-full border px-3 py-2 transition ${active === index ? 'border-cyanMist/45 bg-cyanMist/10 text-cyanMist' : 'border-white/10 bg-white/[0.03] hover:border-auroraViolet/40 hover:text-bone'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
