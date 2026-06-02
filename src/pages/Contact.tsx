@@ -23,6 +23,44 @@ const initialFormState: ContactFormState = {
   website: '',
 }
 
+
+type ContactApiResponse = {
+  ok?: boolean
+  error?: string
+  user_confirmation_sent?: boolean
+}
+
+async function postContactForm(payload: ContactFormState & { intent: string; language: string; submittedAt: string; formStartedAt: number }) {
+  const endpoints = ['/api/contact', '/api/contact.php']
+  let lastError: Error | null = null
+
+  for (const endpoint of endpoints) {
+    let response: Response
+
+    try {
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error('Could not send')
+      continue
+    }
+
+    const result = await response.json().catch(() => null) as ContactApiResponse | null
+
+    if (response.ok && result?.ok) return result
+
+    lastError = new Error(result?.error || response.statusText || 'Could not send')
+    if ([404, 405].includes(response.status) || result === null) continue
+
+    throw lastError
+  }
+
+  throw lastError || new Error('Could not send')
+}
+
 const contactFormCopy = {
   description: {
     es: 'Usa este formulario para expresar interés. Recibiremos tu mensaje en info@annia.no y te enviaremos una confirmación automática.',
@@ -63,23 +101,13 @@ export function Contact() {
     setFeedback(t(contactFormCopy.sending))
 
     try {
-      const response = await fetch('/api/contact.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          intent: selectedIntent,
-          language: locale,
-          submittedAt: new Date().toISOString(),
-          formStartedAt,
-        }),
+      const result = await postContactForm({
+        ...form,
+        intent: selectedIntent,
+        language: locale,
+        submittedAt: new Date().toISOString(),
+        formStartedAt,
       })
-
-      const result = await response.json().catch(() => null) as { ok?: boolean; error?: string; user_confirmation_sent?: boolean } | null
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.error || t(contactFormCopy.error))
-      }
 
       const message = result.user_confirmation_sent
         ? t(contactFormCopy.successWithConfirmation)
