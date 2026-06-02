@@ -1,17 +1,19 @@
-import type { ChallengeCategory } from '../data/challenges'
+import type { ChallengeCategory, ChallengeOrdering, ChallengeStatus } from '../data/challenges'
+import type { ChallengeImageKey } from '../data/challengeMedia'
 
 export type Locale = 'es' | 'en'
 
 export type LocalizedString = Record<Locale, string>
 
-export type LocalizedChallenge = {
+export type LocalizedChallenge = ChallengeOrdering & {
   id: string
   title: LocalizedString
   category: ChallengeCategory
-  status: 'Scoping' | 'Partnering' | 'Pilot active'
+  status: ChallengeStatus
   region: LocalizedString
   timeframe: LocalizedString
-  image: string
+  image?: string
+  imageKey?: ChallengeImageKey
   summary: LocalizedString
   outcomes: LocalizedString[]
   keywords: LocalizedString[]
@@ -374,7 +376,11 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Partnering',
     region: { es: 'Noruega · Suecia · Dinamarca', en: 'Norway · Sweden · Denmark' },
     timeframe: { es: 'Sprint piloto de 12 semanas', en: '12-week pilot sprint' },
-    image: '/assets/challenges/circular-industry.svg',
+    imageKey: 'circularIndustry',
+    featured: true,
+    priority: 10,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-20',
     summary: {
       es: 'Mapear flujos secundarios industriales, necesidades de proveedores y rutas de política pública hacia pilotos ejecutables de economía circular.',
       en: 'Map industrial side streams, supplier needs and policy pathways into executable circular economy pilots.',
@@ -399,7 +405,11 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Scoping',
     region: { es: 'Municipios costeros nórdicos', en: 'Nordic coastal municipalities' },
     timeframe: { es: 'Cohorte de primavera', en: 'Spring cohort' },
-    image: '/assets/challenges/territorial-resilience.svg',
+    imageKey: 'territorialResilience',
+    featured: true,
+    priority: 20,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-18',
     summary: {
       es: 'Conectar municipios, investigadores y talento para prototipar soluciones de adaptación en territorios vulnerables al clima.',
       en: 'Connect municipalities, researchers and talent to prototype adaptation solutions for climate-vulnerable territories.',
@@ -424,7 +434,11 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Pilot active',
     region: { es: 'Red portuaria del Atlántico Norte', en: 'North Atlantic port network' },
     timeframe: { es: 'Validación de 90 días', en: '90-day validation' },
-    image: '/assets/challenges/blue-energy.svg',
+    imageKey: 'blueEnergy',
+    featured: true,
+    priority: 30,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-16',
     summary: {
       es: 'Impulsar la descarbonización portuaria mediante agregación de demanda, conexión tecnológica y financiación compartida de transición.',
       en: 'Advance port decarbonisation through demand aggregation, technology matching and shared transition finance.',
@@ -449,7 +463,10 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Scoping',
     region: { es: 'Regiones europeas', en: 'European regions' },
     timeframe: { es: 'Ruta de descubrimiento', en: 'Discovery track' },
-    image: '/assets/ecosystem/explorer.svg',
+    imageKey: 'aiTerritorialIntelligence',
+    priority: 40,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-14',
     summary: {
       es: 'Crear una capa de apoyo a decisiones para mapeo de ecosistema, descubrimiento de oportunidades y ajuste reto-mercado.',
       en: 'Create a decision-support layer for ecosystem mapping, opportunity discovery and challenge-market fit.',
@@ -474,7 +491,10 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Partnering',
     region: { es: 'Red nórdica de inversión', en: 'Nordic investment network' },
     timeframe: { es: 'Mesa redonda de aliados', en: 'Partner roundtable' },
-    image: '/assets/insights/report-3.svg',
+    imageKey: 'transitionCapital',
+    priority: 50,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-12',
     summary: {
       es: 'Traducir pilotos aplicados en rutas creíbles de financiación combinada, compras públicas y oportunidades de venture.',
       en: 'Translate applied pilots into credible blended-finance, procurement and venture pathways.',
@@ -499,7 +519,10 @@ export const localizedChallenges: LocalizedChallenge[] = [
     status: 'Scoping',
     region: { es: 'Nórdicos + talento global', en: 'Nordics + global talent' },
     timeframe: { es: 'Diseño de cohorte', en: 'Cohort design' },
-    image: '/assets/hero/fjord-network.svg',
+    imageKey: 'talentResidency',
+    priority: 60,
+    publishDate: '2026-03-01',
+    updatedAt: '2026-05-10',
     summary: {
       es: 'Conectar talento internacional de alta señal con retos institucionales y proyectos aplicados de transformación.',
       en: 'Match high-signal international talent with institutional challenges and applied transformation projects.',

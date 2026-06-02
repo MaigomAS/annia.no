@@ -7,6 +7,7 @@ import { Hero } from '../components/Hero'
 import { PartnerCard } from '../components/PartnerCard'
 import { SectionHeader } from '../components/SectionHeader'
 import { OperateConstellation } from '../components/OperateConstellation'
+import { sortChallengesForExplorer } from '../data/challenges'
 import { useI18n } from '../i18n/I18nProvider'
 import { localizeChallenge, localizeEcosystemNode, localizePartner } from '../i18n/localize'
 import { copy, localizedChallenges, localizedEcosystemNodes, localizedPartners, type LocalizedString } from '../i18n/translations'
@@ -92,7 +93,7 @@ function PlatformLayer({ layer, icon: Icon, featured = false }: PlatformLayerPro
 
 export function Home() {
   const { locale, t } = useI18n()
-  const challenges = localizedChallenges.map((challenge) => localizeChallenge(challenge, locale))
+  const challenges = sortChallengesForExplorer(localizedChallenges).map((challenge) => localizeChallenge(challenge, locale))
   const ecosystemNodes = localizedEcosystemNodes
     .filter((node) => node.iconKey !== 'innovation')
     .map((node) => localizeEcosystemNode(node, locale))
