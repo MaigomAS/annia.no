@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
 import './styles.css'
-import { Action } from './pages/Action'
+import { Presentation } from './pages/Presentation'
 import { Contact } from './pages/Contact'
 import { Ecosystem } from './pages/Ecosystem'
 import { Home } from './pages/Home'
@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     errorElement: <NotFound />,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/accion', element: <Action /> },
+      { path: '/presentacion', element: <Presentation /> },
       { path: '/spring-challenges', element: <SpringChallenges /> },
       { path: '/ecosystem', element: <Ecosystem /> },
       { path: '/insights', element: <Insights /> },

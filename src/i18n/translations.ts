@@ -68,7 +68,6 @@ export const statusLabels: Record<LocalizedChallenge['status'], LocalizedString>
 
 export const navigation = [
   { to: '/', label: { es: 'Plataforma', en: 'Platform' } },
-  { to: '/accion', label: { es: 'ANNiA en Acción', en: 'ANNiA in Action' } },
   { to: '/spring-challenges', label: { es: 'Retos Spring', en: 'Spring Challenges' } },
   { to: '/ecosystem', label: { es: 'Ecosistema', en: 'Ecosystem' } },
   { to: '/insights', label: { es: 'Podcasts', en: 'Podcasts' } },
