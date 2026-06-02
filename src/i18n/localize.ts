@@ -1,5 +1,6 @@
 import { Building2, CircleDollarSign, FlaskConical, Landmark, Map, Users } from 'lucide-react'
 import type { Challenge } from '../data/challenges'
+import { resolveChallengeImage } from '../data/challengeMedia'
 import type { EcosystemNodeData } from '../data/ecosystem'
 import type { Insight } from '../data/insights'
 import type { Partner } from '../data/partners'
@@ -21,6 +22,7 @@ export function localizeText(value: LocalizedString, locale: Locale) {
 export function localizeChallenge(challenge: LocalizedChallenge, locale: Locale): Challenge {
   return {
     ...challenge,
+    image: resolveChallengeImage(challenge),
     title: localizeText(challenge.title, locale),
     region: localizeText(challenge.region, locale),
     timeframe: localizeText(challenge.timeframe, locale),

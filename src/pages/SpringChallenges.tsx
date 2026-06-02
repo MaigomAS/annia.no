@@ -4,7 +4,7 @@ import { ChallengeCard } from '../components/ChallengeCard'
 import { CTAButton } from '../components/CTAButton'
 import { GlassPanel } from '../components/GlassPanel'
 import { SectionHeader } from '../components/SectionHeader'
-import { challengeCategories, type ChallengeCategory } from '../data/challenges'
+import { challengeCategories, sortChallengesForExplorer, type ChallengeCategory } from '../data/challenges'
 import { useI18n } from '../i18n/I18nProvider'
 import { localizeChallenge } from '../i18n/localize'
 import { categoryLabels, copy, localizedChallenges } from '../i18n/translations'
@@ -16,7 +16,7 @@ export function SpringChallenges() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [query, setQuery] = useState('')
   const { locale, t } = useI18n()
-  const challenges = useMemo(() => localizedChallenges.map((challenge) => localizeChallenge(challenge, locale)), [locale])
+  const challenges = useMemo(() => sortChallengesForExplorer(localizedChallenges).map((challenge) => localizeChallenge(challenge, locale)), [locale])
   const normalizedQuery = query.trim().toLowerCase()
   const filtered = useMemo(() => {
     const categoryMatches = active === 'All' ? challenges : challenges.filter((challenge) => challenge.category === active)
