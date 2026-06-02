@@ -15,5 +15,5 @@
   <g fill="#BDEBFF" opacity=".7">
     <circle cx="180" cy="240" r="5"/><circle cx="410" cy="180" r="5"/><circle cx="620" cy="270" r="5"/><circle cx="870" cy="160" r="5"/><circle cx="1020" cy="250" r="5"/><circle cx="500" cy="420" r="5"/><circle cx="760" cy="380" r="5"/>
   </g>
-  <text x="72" y="108" fill="#F2EFE7" font-family="Inter,Arial" font-size="42" font-weight="600">Capital pathways</text>
+  <text x="72" y="156" fill="#F2EFE7" font-family="Inter,Arial" font-size="42" font-weight="600">Capital pathways</text>
 </svg>

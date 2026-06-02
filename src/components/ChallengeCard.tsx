@@ -9,7 +9,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
   return (
     <GlassPanel className="group overflow-hidden transition hover:-translate-y-1 hover:border-auroraViolet/35">
-      <img src={challenge.image} alt={challenge.title} className="h-48 w-full object-cover opacity-80 transition group-hover:scale-[1.03]" />
+      <img src={challenge.image} alt={challenge.title} className="h-48 w-full object-cover object-top opacity-80 transition group-hover:scale-[1.03]" />
       <div className="p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]">
           <span className="rounded-full border border-auroraViolet/35 bg-auroraViolet/12 px-3 py-1 text-auroraViolet">{t(categoryLabels[challenge.category])}</span>
