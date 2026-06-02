@@ -19,7 +19,7 @@ const copy = {
     finish: { es: 'Empezar conversación', en: 'Start the conversation' },
     progress: { es: 'Diapositiva', en: 'Slide' },
     navigationHint: { es: 'Desliza horizontalmente o usa Siguiente / Anterior', en: 'Swipe horizontally or use Next / Previous' },
-    readingCue: { es: 'Idea clave para leer primero', en: 'Key idea to read first' },
+    readingCue: { es: 'Idea clave', en: 'Key idea' },
   },
   slides: [
     {
