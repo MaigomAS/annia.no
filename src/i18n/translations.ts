@@ -89,27 +89,80 @@ export const copy = {
     autoLabel: { es: 'Detección inteligente', en: 'Smart detection' },
   },
   hero: {
-    eyebrow: { es: 'Infraestructura estratégica de colaboración', en: 'Strategic collaboration infrastructure' },
-    title: { es: 'Conectando sistemas. Acelerando el cambio real.', en: 'Connecting systems. Accelerating real change.' },
+    eyebrow: { es: 'Infraestructura para innovación regenerativa', en: 'Infrastructure for regenerative innovation' },
+    title: { es: 'Capacidades que viajan. Impacto que regresa y transforma.', en: 'Capabilities that travel. Impact that returns and transforms.' },
     description: {
-      es: 'ANNiA es una infraestructura estratégica de colaboración que vincula personas, instituciones y territorios para impulsar innovación aplicada, sostenibilidad y transformación sistémica.',
-      en: 'ANNiA is a strategic collaboration infrastructure linking people, institutions and territories to drive applied innovation, sustainability and systemic transformation.',
+      es: 'ANNiA coordina talento, instituciones, capital y territorios entre ecosistemas para transformar oportunidades estratégicas en pilotos, inversión y capacidades duraderas.',
+      en: 'ANNiA coordinates talent, institutions, capital and territories across ecosystems to transform strategic opportunities into pilots, investment and lasting capability.',
     },
+    routes: [
+      { es: 'Conectando sistemas nórdicos', en: 'Connecting Nordic systems' },
+      { es: 'Volviendo más fuertes mediante ejecución', en: 'Returning stronger through execution' },
+    ],
     primaryCta: { es: 'Explorar el ecosistema', en: 'Explore the ecosystem' },
     secondaryCta: { es: 'Ver Retos Spring', en: 'View Spring Challenges' },
     panelTitle: { es: 'Capa operativa ANNiA', en: 'ANNiA operating layer' },
     live: { es: 'Vista en vivo', en: 'Live preview' },
     metrics: [
       { value: '18', label: { es: 'Pilotos activos', en: 'Active pilots' } },
-      { value: '7', label: { es: 'Países', en: 'Countries' } },
-      { value: '42', label: { es: 'Aliados', en: 'Partners' } },
+      { value: '7', label: { es: 'Países conectados', en: 'Connected countries' } },
+      { value: '42', label: { es: 'Aliados estratégicos', en: 'Strategic partners' } },
+    ],
+    poles: [
+      {
+        label: { es: 'Noruega', en: 'Norway' },
+        description: { es: 'Conocimiento, tecnología e instituciones de clase mundial.', en: 'World-class knowledge, technology and institutions.' },
+      },
+      {
+        label: { es: 'Motor LATAM', en: 'LATAM engine' },
+        description: { es: 'Ejecución, talento y adaptabilidad para transformar.', en: 'Execution, talent and adaptability to transform.' },
+      },
+    ],
+    principles: [
+      {
+        label: { es: 'Humano', en: 'Human' },
+        description: { es: 'Personas y propósito en el centro.', en: 'People and purpose at the center.' },
+        icon: 'Users',
+      },
+      {
+        label: { es: 'Conectado', en: 'Connected' },
+        description: { es: 'Ecosistemas que se complementan.', en: 'Ecosystems that complement one another.' },
+        icon: 'Link2',
+      },
+      {
+        label: { es: 'Adaptativo', en: 'Adaptive' },
+        description: { es: 'Soluciones diseñadas para contextos reales.', en: 'Solutions designed for real contexts.' },
+        icon: 'Sprout',
+      },
+      {
+        label: { es: 'Regenerativo', en: 'Regenerative' },
+        description: { es: 'Cada ciclo fortalece al sistema.', en: 'Each cycle strengthens the system.' },
+        icon: 'Activity',
+      },
     ],
     signals: [
-      { label: { es: 'Corredor industrial circular', en: 'Circular industry corridor' }, icon: 'Network' },
-      { label: { es: 'Laboratorio de resiliencia territorial', en: 'Territorial resilience lab' }, icon: 'Globe2' },
-      { label: { es: 'Revisión de ruta de capital', en: 'Capital pathway review' }, icon: 'Activity' },
+      {
+        label: { es: 'Corredor industrial circular', en: 'Circular industry corridor' },
+        detail: { es: 'Vinculando sectores y territorios.', en: 'Linking sectors and territories.' },
+        icon: 'Link2',
+      },
+      {
+        label: { es: 'Laboratorio de resiliencia territorial', en: 'Territorial resilience lab' },
+        detail: { es: 'Diseñando soluciones para contextos reales.', en: 'Designing solutions for real contexts.' },
+        icon: 'FlaskConical',
+      },
+      {
+        label: { es: 'Revisión de ruta de capital', en: 'Capital pathway review' },
+        detail: { es: 'Alineando inversión con impacto sistémico.', en: 'Aligning investment with systemic impact.' },
+        icon: 'Activity',
+      },
+      {
+        label: { es: 'Inteligencia de ecosistema', en: 'Ecosystem intelligence' },
+        detail: { es: 'Señales, datos y oportunidades estratégicas.', en: 'Signals, data and strategic opportunities.' },
+        icon: 'Network',
+      },
     ],
-    matching: { es: 'Conectando', en: 'Matching' },
+    matching: { es: 'Conectando', en: 'Connecting' },
   },
   home: {
     what: {
