@@ -23,6 +23,26 @@ const initialFormState: ContactFormState = {
   website: '',
 }
 
+const contactFormCopy = {
+  description: {
+    es: 'Usa este formulario para expresar interés. Recibiremos tu mensaje en info@annia.no y te enviaremos una confirmación automática.',
+    en: 'Use this form to express interest. We will receive your message at info@annia.no and send you an automatic confirmation.',
+  },
+  sending: { es: 'Enviando…', en: 'Sending…' },
+  successWithConfirmation: {
+    es: 'Gracias. Tu mensaje fue enviado y también te mandamos una confirmación por correo. Te contestaremos en breve.',
+    en: 'Thank you. Your message was sent and we also emailed you a confirmation. We will reply shortly.',
+  },
+  successNoConfirmation: {
+    es: 'Gracias. Tu mensaje fue enviado a ANNiA. No pudimos confirmar el envío automático a tu correo, pero te contestaremos en breve.',
+    en: 'Thank you. Your message was sent to ANNiA. We could not confirm the automatic email to you, but we will reply shortly.',
+  },
+  error: {
+    es: 'No se pudo enviar el mensaje. Por favor intenta de nuevo o escríbenos a info@annia.no.',
+    en: 'Could not send the message. Please try again or email us at info@annia.no.',
+  },
+}
+
 export function Contact() {
   const { locale, t } = useI18n()
   const intentOptions = useMemo(() => copy.contactPage.options.map((option) => t(option)), [t])
@@ -40,7 +60,7 @@ export function Contact() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setStatus('sending')
-    setFeedback(t(copy.contactPage.sending))
+    setFeedback(t(contactFormCopy.sending))
 
     try {
       const response = await fetch('/api/contact.php', {
@@ -58,12 +78,12 @@ export function Contact() {
       const result = await response.json().catch(() => null) as { ok?: boolean; error?: string; user_confirmation_sent?: boolean } | null
 
       if (!response.ok || !result?.ok) {
-        throw new Error(result?.error || t(copy.contactPage.error))
+        throw new Error(result?.error || t(contactFormCopy.error))
       }
 
       const message = result.user_confirmation_sent
-        ? t(copy.contactPage.successWithConfirmation)
-        : t(copy.contactPage.successNoConfirmation)
+        ? t(contactFormCopy.successWithConfirmation)
+        : t(contactFormCopy.successNoConfirmation)
 
       setStatus('success')
       setFeedback(message)
@@ -71,14 +91,14 @@ export function Contact() {
       setFormStartedAt(Date.now())
     } catch (error) {
       setStatus('error')
-      setFeedback(error instanceof Error ? error.message : t(copy.contactPage.error))
+      setFeedback(error instanceof Error ? error.message : t(contactFormCopy.error))
     }
   }
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
-        <SectionHeader eyebrow={t(copy.contactPage.eyebrow)} title={t(copy.contactPage.title)} description={t(copy.contactPage.description)} />
+        <SectionHeader eyebrow={t(copy.contactPage.eyebrow)} title={t(copy.contactPage.title)} description={t(contactFormCopy.description)} />
         <GlassPanel className="p-6 md:p-8">
           <form className="grid gap-5" onSubmit={handleSubmit}>
             <input
@@ -140,7 +160,7 @@ export function Contact() {
               disabled={status === 'sending'}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-auroraViolet/70 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight transition hover:bg-[position:100%_50%] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              <Send className="h-4 w-4" /> {status === 'sending' ? t(copy.contactPage.sending) : t(copy.contactPage.send)}
+              <Send className="h-4 w-4" /> {status === 'sending' ? t(contactFormCopy.sending) : t(copy.contactPage.send)}
             </button>
             {feedback !== '' && (
               <p className={`rounded-2xl border px-4 py-3 text-sm ${status === 'error' ? 'border-red-300/40 bg-red-950/30 text-red-100' : 'border-white/10 bg-white/10 text-bone'}`} role="status">
