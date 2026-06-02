@@ -15,5 +15,5 @@ export const ecosystemNodes: EcosystemNodeData[] = [
   { label: 'Territories', description: 'Regions and places with concrete transition agendas.', icon: Map, x: '78%', y: '62%' },
   { label: 'Talent', description: 'International talent activated around real missions.', icon: Building2, x: '22%', y: '70%' },
   { label: 'Capital', description: 'Funding, procurement and investment pathways.', icon: CircleDollarSign, x: '46%', y: '82%' },
-  { label: 'Applied Innovation', description: 'Pilots, prototypes and operating models.', icon: FlaskConical, x: '46%', y: '40%' },
+  { label: 'Applied innovation', description: 'Pilots, prototypes and operating models.', icon: FlaskConical, x: '46%', y: '40%' },
 ]
