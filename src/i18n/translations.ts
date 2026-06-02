@@ -148,7 +148,7 @@ export const copy = {
         },
         {
           title: { es: 'ANNiA', en: 'ANNiA' },
-          label: { es: 'Capa de coordinación', en: 'Coordination layer' },
+          label: { es: 'Capa de Integración', en: 'Coordination layer' },
           description: {
             es: 'Integra actores, datos e inteligencia para convertir prioridades compartidas en rutas ejecutables.',
             en: 'Integrates actors, data and intelligence to convert shared priorities into executable pathways.',
@@ -251,7 +251,7 @@ export const copy = {
         en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
       },
       systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
-      coreLabel: { es: 'Capa de coordinación', en: 'Coordination Layer' },
+      coreLabel: { es: 'Capa de Integración', en: 'Coordination Layer' },
       coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
     },
     preview: {
@@ -309,7 +309,7 @@ export const copy = {
       en: 'ANNiA coordinates talent, institutions, territories and capital between Norway and Latin America to turn shared opportunities into pilots, capabilities and lasting impact.',
     },
     systemLabel: { es: 'ECOSISTEMA NÓRDICO ↔ MOTOR LATAM', en: 'NORDIC ECOSYSTEM ↔ LATAM ENGINE' },
-    coreLabel: { es: 'Capa de coordinación', en: 'Coordination Layer' },
+    coreLabel: { es: 'Capa de Integración', en: 'Coordination Layer' },
     coreSubLabel: { es: 'Innovación aplicada', en: 'Applied innovation' },
   },
   insightsPage: {
