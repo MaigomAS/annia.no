@@ -28,6 +28,7 @@ export function SpringChallenges() {
     return categoryMatches.filter((challenge) => {
       const searchableContent = [
         challenge.title,
+        challenge.imageTitle,
         challenge.summary,
         challenge.region,
         challenge.timeframe,

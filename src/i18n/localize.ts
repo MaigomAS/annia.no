@@ -24,6 +24,7 @@ export function localizeChallenge(challenge: LocalizedChallenge, locale: Locale)
     ...challenge,
     image: resolveChallengeImage(challenge),
     title: localizeText(challenge.title, locale),
+    imageTitle: localizeText(challenge.imageTitle, locale),
     region: localizeText(challenge.region, locale),
     timeframe: localizeText(challenge.timeframe, locale),
     summary: localizeText(challenge.summary, locale),
