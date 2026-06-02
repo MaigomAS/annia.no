@@ -5,6 +5,41 @@ import { useI18n } from '../i18n/I18nProvider'
 import { copy, navigation } from '../i18n/translations'
 import { LanguageSwitch } from './LanguageSwitch'
 
+const brandLogoSources = [
+  '/assets/brand/annia-logo.png',
+  '/assets/brand/annia-logo.jpg',
+  '/assets/brand/annia-logo.jpeg',
+]
+
+function BrandMark() {
+  const [sourceIndex, setSourceIndex] = useState(0)
+  const [showFallback, setShowFallback] = useState(false)
+
+  return (
+    <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora">
+      {showFallback ? (
+        'A'
+      ) : (
+        <img
+          src={brandLogoSources[sourceIndex]}
+          alt=""
+          className="h-8 w-8 object-contain"
+          onError={() => {
+            const nextIndex = sourceIndex + 1
+
+            if (nextIndex < brandLogoSources.length) {
+              setSourceIndex(nextIndex)
+              return
+            }
+
+            setShowFallback(true)
+          }}
+        />
+      )}
+    </span>
+  )
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [showPartnerInvite, setShowPartnerInvite] = useState(false)
@@ -15,7 +50,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-midnight/75 backdrop-blur-2xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label={t(copy.nav.aria)}>
         <NavLink to="/" className="flex items-center gap-3" aria-label={t(copy.nav.home)}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-auroraViolet/45 bg-auroraViolet/12 text-sm font-bold text-auroraViolet shadow-aurora">A</span>
+          <BrandMark />
           <span className="text-lg font-semibold tracking-[0.24em] text-bone">ANNiA</span>
         </NavLink>
         <div className="hidden items-center gap-1 lg:flex">
