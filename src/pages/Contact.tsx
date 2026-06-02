@@ -90,15 +90,12 @@ export function Contact() {
   const [formStartedAt, setFormStartedAt] = useState(() => Date.now())
   const [status, setStatus] = useState<FormStatus>('idle')
   const [feedback, setFeedback] = useState('')
-  const defaultWhatsappMessage = useMemo(() => locale === 'en'
-    ? 'Hi, I am coming from the ANNiA contact page and would like to talk with the team.'
-    : 'Hola, vengo desde la página de contacto de ANNiA y quiero conversar con el equipo.', [locale])
-  const [isWhatsappComposerOpen, setIsWhatsappComposerOpen] = useState(false)
-  const [whatsappDrafts, setWhatsappDrafts] = useState<Record<string, string>>({})
 
   const selectedIntent = intentOptions.includes(form.intent) ? form.intent : intentOptions[0] ?? ''
-  const whatsappDraft = whatsappDrafts[locale] ?? defaultWhatsappMessage
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappDraft)}`
+  const whatsappMessage = locale === 'en'
+    ? 'Hi, I am coming from ANNiA contact and would like to talk with the team. Source: contact page.'
+    : 'Hola, vengo desde contacto de ANNïA y quiero conversar con el equipo. Fuente: página de contacto.'
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
 
   const updateField = (field: keyof ContactFormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -207,77 +204,33 @@ export function Contact() {
           </form>
         </GlassPanel>
       </div>
-      <GlassPanel className="mt-10 overflow-hidden p-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex max-w-2xl gap-4">
+      <GlassPanel className="mt-10 p-5">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-auroraViolet/40 bg-auroraViolet/15 text-auroraViolet shadow-glow">
               <MessageCircle className="h-6 w-6" aria-hidden="true" />
             </div>
-            <div>
+            <div className="max-w-3xl">
               <p className="text-lg font-semibold text-bone">{t(copy.contactPage.newsletter)}</p>
               <p className="mt-2 text-sm leading-6 text-steel">{t(copy.contactPage.newsletterDescription)}</p>
-              <p className="mt-2 text-xs text-cyanMist/80">{t(copy.contactPage.whatsappNote)}</p>
+              <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-2 text-xs text-cyanMist/80">
+                <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
+                <span className="truncate">{t(copy.contactPage.whatsappPanelTitle)}: {t(copy.contactPage.whatsappPanelIntro)}</span>
+              </div>
             </div>
           </div>
 
-          <div className="grid gap-3 lg:min-w-[34rem]">
-            <button
+          <div className="grid gap-2 md:min-w-72">
+            <a
               className="inline-flex items-center justify-center gap-2 rounded-full border border-cyanMist/40 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight shadow-glow transition hover:-translate-y-0.5 hover:bg-[position:100%_50%]"
-              type="button"
-              aria-expanded={isWhatsappComposerOpen}
-              onClick={() => setIsWhatsappComposerOpen((isOpen) => !isOpen)}
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {t(copy.contactPage.whatsappCta)}
-            </button>
-
-            {isWhatsappComposerOpen && (
-              <div className="rounded-[1.75rem] border border-cyanMist/20 bg-midnight/70 p-4 shadow-panel">
-                <div className="mb-4 flex items-start gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-aurora-action text-midnight">
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-bone">{t(copy.contactPage.whatsappPanelTitle)}</p>
-                    <p className="text-xs text-cyanMist/80">{t(copy.contactPage.whatsappPanelStatus)}</p>
-                  </div>
-                </div>
-                <div className="mb-4 max-w-[85%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/10 px-4 py-3 text-sm leading-6 text-bone">
-                  {t(copy.contactPage.whatsappPanelIntro)}
-                </div>
-                <label className="grid gap-2 text-sm text-bone">
-                  {t(copy.contactPage.whatsappInputLabel)}
-                  <textarea
-                    className="min-h-28 rounded-2xl border border-white/10 bg-slateNordic/30 px-4 py-3 text-bone outline-none transition focus:border-auroraViolet"
-                    value={whatsappDraft}
-                    onChange={(event) => setWhatsappDrafts((drafts) => ({ ...drafts, [locale]: event.target.value }))}
-                  />
-                </label>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-cyanMist/40 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight transition hover:bg-[position:100%_50%]"
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    {t(copy.contactPage.whatsappSend)}
-                  </a>
-                  <p className="text-xs leading-5 text-steel">{t(copy.contactPage.whatsappPrivacy)}</p>
-                </div>
-              </div>
-            )}
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <input
-                className="min-w-0 flex-1 rounded-full border border-white/10 bg-slateNordic/20 px-4 py-3 text-bone outline-none transition focus:border-auroraViolet"
-                placeholder={t(copy.contactPage.emailPlaceholder)}
-                type="email"
-              />
-              <button className="rounded-full border border-white/10 bg-white/10 px-5 py-3 font-semibold text-bone transition hover:border-auroraViolet/60 hover:bg-auroraViolet/20">
-                {t(copy.contactPage.subscribe)}
-              </button>
-            </div>
+            </a>
+            <p className="text-center text-xs leading-5 text-steel">{t(copy.contactPage.whatsappNote)}</p>
           </div>
         </div>
       </GlassPanel>
