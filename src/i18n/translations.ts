@@ -337,9 +337,15 @@ export const copy = {
       en: 'Tell us about the strategic context, challenge or collaboration interest.',
     },
     send: { es: 'Enviar interés', en: 'Send interest' },
-    newsletter: { es: 'Newsletter y actualizaciones ejecutivas', en: 'Newsletter and executive updates' },
+    newsletter: { es: 'Canal directo y actualizaciones ejecutivas', en: 'Direct channel and executive updates' },
+    newsletterDescription: {
+      es: 'Habla con el equipo de ANNiA por WhatsApp si quieres una respuesta rápida, o deja tu correo para recibir novedades, eventos y oportunidades del ecosistema.',
+      en: 'Talk to the ANNiA team on WhatsApp if you want a quick response, or leave your email to receive ecosystem news, events and opportunities.',
+    },
+    whatsappCta: { es: 'Conversar por WhatsApp', en: 'Chat on WhatsApp' },
+    whatsappNote: { es: 'Mensaje prellenado: vengo desde la web de ANNiA.', en: 'Prefilled message: I am coming from the ANNiA website.' },
     emailPlaceholder: { es: 'Dirección de correo', en: 'Email address' },
-    subscribe: { es: 'Suscribirse', en: 'Subscribe' },
+    subscribe: { es: 'Recibir actualizaciones', en: 'Receive updates' },
     options: [
       { es: 'Aplicar como aliado', en: 'Apply as a partner' },
       { es: 'Enviar un reto', en: 'Submit a challenge' },

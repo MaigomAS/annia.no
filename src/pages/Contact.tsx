@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Mail, Send } from 'lucide-react'
+import { MessageCircle, Send } from 'lucide-react'
 import { GlassPanel } from '../components/GlassPanel'
 import { SectionHeader } from '../components/SectionHeader'
 import { useI18n } from '../i18n/I18nProvider'
@@ -61,6 +61,8 @@ async function postContactForm(payload: ContactFormState & { intent: string; lan
   throw lastError || new Error('Could not send')
 }
 
+const WHATSAPP_NUMBER = '4741348586'
+
 const contactFormCopy = {
   description: {
     es: 'Usa este formulario para expresar interés. Recibiremos tu mensaje en info@annia.no y te enviaremos una confirmación automática.',
@@ -90,6 +92,10 @@ export function Contact() {
   const [feedback, setFeedback] = useState('')
 
   const selectedIntent = intentOptions.includes(form.intent) ? form.intent : intentOptions[0] ?? ''
+  const whatsappMessage = locale === 'en'
+    ? 'Hi, I am coming from the ANNiA contact page and would like to talk with the team.'
+    : 'Hola, vengo desde la página de contacto de ANNiA y quiero conversar con el equipo.'
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
 
   const updateField = (field: keyof ContactFormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -198,8 +204,41 @@ export function Contact() {
           </form>
         </GlassPanel>
       </div>
-      <GlassPanel className="mt-10 p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div className="flex items-center gap-3"><Mail className="text-auroraViolet" /><span className="text-bone">{t(copy.contactPage.newsletter)}</span></div><div className="flex flex-1 gap-3 md:max-w-xl"><input className="min-w-0 flex-1 rounded-full border border-white/10 bg-slateNordic/20 px-4 py-3 text-bone outline-none" placeholder={t(copy.contactPage.emailPlaceholder)} /><button className="rounded-full bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight">{t(copy.contactPage.subscribe)}</button></div></div>
+      <GlassPanel className="mt-10 overflow-hidden p-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex max-w-2xl gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-auroraViolet/40 bg-auroraViolet/15 text-auroraViolet shadow-glow">
+              <MessageCircle className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-lg font-semibold text-bone">{t(copy.contactPage.newsletter)}</p>
+              <p className="mt-2 text-sm leading-6 text-steel">{t(copy.contactPage.newsletterDescription)}</p>
+              <p className="mt-2 text-xs text-cyanMist/80">{t(copy.contactPage.whatsappNote)}</p>
+            </div>
+          </div>
+
+          <div className="grid gap-3 lg:min-w-[34rem]">
+            <a
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-cyanMist/40 bg-aurora-action bg-[length:140%_140%] px-5 py-3 font-semibold text-midnight shadow-glow transition hover:-translate-y-0.5 hover:bg-[position:100%_50%]"
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t(copy.contactPage.whatsappCta)}
+            </a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                className="min-w-0 flex-1 rounded-full border border-white/10 bg-slateNordic/20 px-4 py-3 text-bone outline-none transition focus:border-auroraViolet"
+                placeholder={t(copy.contactPage.emailPlaceholder)}
+                type="email"
+              />
+              <button className="rounded-full border border-white/10 bg-white/10 px-5 py-3 font-semibold text-bone transition hover:border-auroraViolet/60 hover:bg-auroraViolet/20">
+                {t(copy.contactPage.subscribe)}
+              </button>
+            </div>
+          </div>
+        </div>
       </GlassPanel>
     </div>
   )
